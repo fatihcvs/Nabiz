@@ -17,7 +17,7 @@ namespace Nabiz
 
         private void Dashboard()
         {
-            actions.Children.Add(Ui.Space(Ui.Button(L.T("Maintenance"), delegate { Navigate(8); }, "\uE9D5", false, true),0,0,16));
+            actions.Children.Add(Ui.Space(Ui.Button(L.T("Why is it slow?"), OpenDiagnosis, "\uE9D9", false, true),0,0,16));
             actions.Children.Add(Switch(new[] { L.T("Simple"), L.T("Advanced") }, technical ? 1 : 0, delegate(int index)
             {
                 technical = index == 1;

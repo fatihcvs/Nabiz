@@ -17,6 +17,7 @@ namespace Nabiz
         private static readonly Dictionary<string, SolidColorBrush> brushes = new Dictionary<string, SolidColorBrush>();
         public static SolidColorBrush Brush(string color)
         {
+            color = Palette.Resolve(color);
             SolidColorBrush brush;
             if (brushes.TryGetValue(color, out brush)) return brush;
             brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(color));

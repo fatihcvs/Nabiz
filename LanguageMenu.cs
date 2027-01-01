@@ -62,9 +62,9 @@ namespace Nabiz
 
         private void SetLabels()
         {
-            Window.Title = "Nabız 1.3 · " + L.Names[L.Index];
+            Window.Title = "Nabız 1.4 · " + L.Names[L.Index];
             var controls = (StackPanel)Window.FindName("Caption");
-            var labels = new[] { L.T("Minimize"), L.T("Resize"), L.T("Close") };
+            var labels = new[] { L.T("Switch theme"), L.T("Hide in tray"), L.T("Minimize"), L.T("Resize"), L.T("Close") };
             for (int i = 0; i < labels.Length; i++)
             {
                 var item = (Button)controls.Children[i];

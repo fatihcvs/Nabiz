@@ -100,7 +100,7 @@ Sort by memory. Close unused tabs and check the chart again.|Bellek sütununa g�
 Try a lower frame rate cap or graphics quality and measure the same scene again.|Oyun takılıyorsa kare hızı sınırını veya grafik kalitesini düşürüp aynı sahnede tekrar ölç.|Bildrate oder Grafikqualität senken und dieselbe Szene erneut messen.|Reduce el límite de FPS o la calidad gráfica y vuelve a medir la misma escena.|Réduisez la limite d’images par seconde ou la qualité graphique et mesurez la même scène.
 Pause any downloads or copies and compare disk activity. I/O also includes network traffic.|Devam eden bir indirme veya kopyalama varsa duraklatıp disk etkinliğini karşılaştır. G/Ç sütununda ağ trafiği de bulunur.|Downloads oder Kopien pausieren und die Laufwerkslast vergleichen. E/A umfasst auch das Netzwerk.|Pausa las descargas o copias y compara la actividad del disco. La E/S incluye la red.|Suspendez les téléchargements ou copies et comparez le disque. Les E/S incluent le réseau.
 Brief stutters can fall between samples. Mark another one and compare the top processes.|Kısa takılmalar iki ölçüm arasına denk gelebilir. Tekrarlarsa yeniden işaretleyip aynı işlemin öne çıkıp çıkmadığını karşılaştır.|Kurze Ruckler können zwischen Messungen liegen. Markiere den nächsten und vergleiche die Prozesse.|Los tirones breves pueden pasar entre muestras. Marca otro y compara los procesos.|Les à-coups brefs peuvent survenir entre deux mesures. Signalez le suivant et comparez les processus.
-Nabız 1.3  •  Session report|Nabız 1.3  •  Oturum raporu|Nabız 1.3  •  Sitzungsbericht|Nabız 1.3  •  Informe de sesión|Nabız 1.3  •  Rapport de session
+Nabız 1.4  •  Session report|Nabız 1.4  •  Oturum raporu|Nabız 1.4  •  Sitzungsbericht|Nabız 1.4  •  Informe de sesión|Nabız 1.4  •  Rapport de session
 Values show peaks up to 30 seconds before each event. Concurrent activity alone cannot identify the cause.|Değerler, olaydan önceki en fazla 30 saniyenin en yüksek ölçümleridir. Eşzamanlı yük, takılmanın nedenini tek başına göstermez.|Spitzenwerte der letzten 30 Sekunden vor dem Ereignis. Gleichzeitige Last belegt keine Ursache.|Picos de hasta 30 segundos antes del evento. La actividad simultánea no demuestra la causa.|Pics sur les 30 secondes précédant l’événement. Une activité simultanée ne prouve pas la cause.
 Startup|Başlangıç|Autostart|Inicio|Démarrage
 Manage in Windows|Windows’ta yönet|In Windows öffnen|Abrir en Windows|Gérer dans Windows
@@ -321,3 +321,41 @@ Finish scanning or file operations before updating.|Güncellemeden önce taraman
 Download and verify {0}, then install it and restart Nabız? Unsaved session data will be lost.|{0} indirilip doğrulandıktan sonra kurulsun ve Nabız yeniden açılsın mı? Kaydedilmemiş oturum verileri kaybolacak.|{0} laden, prüfen, installieren und Nabız neu starten? Ungespeicherte Sitzungsdaten gehen verloren.|¿Descargar, verificar e instalar {0} y reiniciar Nabız? Se perderán los datos de sesión sin guardar.|Télécharger, vérifier et installer {0} puis redémarrer Nabız ? Les données de session non enregistrées seront perdues.
 Download or verification failed. Nothing was installed.|İndirme veya doğrulama başarısız. Kurulum başlatılmadı.|Abruf oder Prüfung fehlgeschlagen. Nichts installiert.|Error de descarga o verificación. No se instaló nada.|Échec du téléchargement ou de la vérification. Aucune installation.
 Could not start Setup. Download it from GitHub.|Kurulum başlatılamadı. GitHub’dan indirebilirsin.|Setup konnte nicht starten. Lade es von GitHub herunter.|No se pudo iniciar el instalador. Descárgalo de GitHub.|L’installation n’a pas démarré. Téléchargez le fichier sur GitHub.
+
+Diagnostics|Performans|Diagnose|Diagnóstico|Diagnostic
+Why is it slow?|Neden yavaş?|Warum langsam?|¿Por qué va lento?|Pourquoi ça rame ?
+Switch theme|Temayı değiştir|Design wechseln|Cambiar tema|Changer de thème
+Hide in tray|Sistem tepsisine gizle|Im Infobereich ausblenden|Ocultar en la bandeja|Réduire dans la zone de notification
+Open Nabız|Nabız’ı aç|Nabız öffnen|Abrir Nabız|Ouvrir Nabız
+Exit|Çıkış|Beenden|Salir|Quitter
+Tray unavailable.|Sistem tepsisi kullanılamıyor.|Infobereich nicht verfügbar.|Bandeja no disponible.|Zone de notification indisponible.
+Stutter marked|Takılma işaretlendi|Ruckler markiert|Tirón marcado|À-coup signalé
+Recording|Kayıt|Aufnahme|Registro|Enregistrement
+Exit and discard this recording?|Kayıt silinsin ve uygulama kapatılsın mı?|Aufnahme verwerfen und beenden?|¿Descartar este registro y salir?|Quitter et abandonner cet enregistrement ?
+{0} samples|{0} ölçüm|{0} Messwerte|{0} mediciones|{0} mesures
+{0} pp|{0} puan|{0} Pkt.|{0} pp|{0} pts
+Before|Önce|Vorher|Antes|Avant
+After|Sonra|Nachher|Después|Après
+Change|Fark|Differenz|Cambio|Écart
+At peak · {0}|Zirve anı · {0}|Spitze · {0}|En el pico · {0}|Au pic · {0}
+Time|Saat|Uhrzeit|Hora|Heure
+Healthy|Sağlıklı|Fehlerfrei|Correcto|Bon état
+Warning|Uyarı|Warnung|Advertencia|Alerte
+Unhealthy|Sorun bildirildi|Fehler gemeldet|Problema detectado|Problème signalé
+Temperatures|Sıcaklıklar|Temperaturen|Temperaturas|Températures
+Physical drives|Fiziksel diskler|Physische Laufwerke|Discos físicos|Disques physiques
+Windows reports drive health. A dash means no sensor data. CPU temperature requires a running LibreHardwareMonitor provider. Refresh for CPU and disk readings.|Disk durumunu Windows bildirir. Çizgi, sensör verisinin alınamadığını gösterir. İşlemci sıcaklığı için LibreHardwareMonitor sağlayıcısı çalışıyor olmalı. İşlemci ve disk değerlerini Yenile ile güncelleyebilirsin.|Windows meldet den Laufwerkszustand. Ein Strich bedeutet fehlende Sensordaten. Die CPU-Temperatur benötigt einen aktiven LibreHardwareMonitor-Anbieter. CPU und Laufwerke manuell aktualisieren.|Windows informa del estado del disco. Un guion indica falta de datos. Para la temperatura de CPU se requiere LibreHardwareMonitor activo. Actualiza las lecturas de CPU y disco manualmente.|Windows signale l’état des disques. Un tiret indique l’absence de mesure. La température CPU nécessite un fournisseur LibreHardwareMonitor actif. Actualisez pour le processeur et les disques.
+Fewer than three samples. The previous recording was kept.|Üç ölçüm tamamlanmadı. Önceki kayıt korundu.|Weniger als drei Messwerte. Vorige Aufnahme beibehalten.|Menos de tres mediciones. Se conserva el registro anterior.|Moins de trois mesures. L’enregistrement précédent est conservé.
+Analysis|Analiz|Analyse|Análisis|Analyse
+Start recording|Kaydı başlat|Aufnahme starten|Iniciar registro|Enregistrer
+Stop recording|Kaydı durdur|Aufnahme stoppen|Detener registro|Arrêter
+Stop recording before updating.|Güncellemeden önce performans kaydını durdur.|Beende die Aufnahme vor dem Update.|Detén el registro antes de actualizar.|Arrêtez l’enregistrement avant la mise à jour.
+Record a game or task|Oyun veya çalışma sırasında ölçüm yap|Spiel oder Aufgabe messen|Mide un juego o una tarea|Mesurer un jeu ou une tâche
+Record for up to one hour. Mark a stutter from the tray. Repeat the same task after one change to compare both runs.|Bir saate kadar ölçüm kaydet. Takılma olursa sistem tepsisinden işaretle. Tek bir ayarı değiştirip aynı işlemi yeniden kaydederek iki sonucu karşılaştır.|Bis zu einer Stunde messen. Ruckler im Infobereich markieren. Ändere eine Einstellung und wiederhole die Aufgabe zum Vergleich.|Registra hasta una hora. Marca los tirones desde la bandeja. Cambia un ajuste y repite la misma tarea para comparar.|Mesurez jusqu’à une heure. Signalez les à-coups dans la zone de notification. Modifiez un réglage et répétez la même tâche pour comparer.
+System readings every two seconds. No video, audio or FPS capture. Only the last two runs stay in memory.|Yaklaşık iki saniyede bir sistem ölçümü alınır. Görüntü, ses veya FPS kaydedilmez. Yalnızca son iki kayıt oturum belleğinde tutulur.|Systemmessung alle zwei Sekunden. Keine Video-, Ton- oder FPS-Aufnahme. Nur die letzten zwei Läufe bleiben im Speicher.|Mediciones del sistema cada dos segundos. Sin vídeo, audio ni FPS. Solo se guardan los últimos dos registros en memoria.|Mesures système toutes les deux secondes. Aucun enregistrement vidéo, audio ou FPS. Seules les deux dernières sessions restent en mémoire.
+Recording stopped after a gap in readings.|Ölçüm kesintisi nedeniyle kayıt durdu.|Aufnahme nach Messlücke beendet.|Registro detenido por una pausa en las mediciones.|Enregistrement arrêté après une interruption des mesures.
+Full recording|Tüm kayıt|Gesamte Aufnahme|Registro completo|Enregistrement complet
+Select a marker to inspect the preceding 30 seconds.|İşaretten önceki 30 saniyeyi incelemek için bir kayıt noktası seç.|Wähle eine Markierung für die vorherigen 30 Sekunden.|Selecciona una marca para ver los 30 segundos anteriores.|Sélectionnez un repère pour examiner les 30 secondes précédentes.
+Include app names in the report|Uygulama adlarını rapora ekle|App-Namen in den Bericht aufnehmen|Incluir nombres de aplicaciones en el informe|Inclure les noms des applications dans le rapport
+Compare averages|Ortalamaları karşılaştır|Durchschnittswerte vergleichen|Comparar promedios|Comparer les moyennes
+Changes are percentage points. Compare similar tasks and durations.|Farklar yüzde puanıdır. Benzer işlemleri ve süreleri karşılaştır.|Differenzen in Prozentpunkten. Vergleiche ähnliche Aufgaben und Zeiträume.|El cambio se mide en puntos porcentuales. Compara tareas y duraciones similares.|Les écarts sont en points de pourcentage. Comparez des tâches et des durées similaires.

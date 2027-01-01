@@ -52,6 +52,9 @@ namespace Nabiz
             Picture("demo-tr",1240,842);
             ChangeLanguage(0);
             Picture("demo-en",1240,842);
+            ToggleTheme();
+            Picture("day-en",1240,842);
+            ToggleTheme();
             ChangeLanguage(1);
             history.Latest.Drives[0].Free = 40 * gb;
             refresh();

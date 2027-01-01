@@ -38,12 +38,18 @@ for ($round = 1; $round -le $Runs; $round++) {
     $lines = @(Get-Content -LiteralPath $log -Encoding utf8)
     $passed = @($lines | Where-Object { $_ -like 'OK *' })
     $required = @(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Tests\expected.txt') -Encoding utf8)
-    if ($code -ne 0 -or $passed.Count -lt 119 -or ($lines -match '^SKIP ') -or
+    if ($code -ne 0 -or $passed.Count -lt 144 -or ($lines -match '^SKIP ') -or
         (Compare-Object -ReferenceObject $required -DifferenceObject $passed) -or
         $passed -notcontains 'OK English default' -or
         $passed -notcontains 'OK invalid language falls back to English' -or
         @($passed | Where-Object { $_ -match '^OK UI language and compact layout (en|tr|de|es|fr)$' } | Sort-Object -Unique).Count -ne 5 -or
         $passed -notcontains 'OK session reports in all languages' -or
+        $passed -notcontains 'OK recording export defaults to private' -or
+        $passed -notcontains 'OK comparison deltas and missing sensors' -or
+        $passed -notcontains 'OK live recording and stutter marker while hidden' -or
+        $passed -notcontains 'OK restore from tray and finish live recording' -or
+        $passed -notcontains 'OK tray disposed on exit' -or
+        @($passed | Where-Object { $_ -match '^OK diagnostics theme and tabs (en|tr|de|es|fr)$' } | Sort-Object -Unique).Count -ne 5 -or
         $passed -notcontains 'OK low space opens map without starting scan' -or
         $passed -notcontains 'OK high load opens corresponding chart' -or
         $passed -notcontains 'OK duplicate restored intact' -or

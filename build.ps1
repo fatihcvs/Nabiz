@@ -16,6 +16,8 @@ $arguments = @('/nologo','/platform:x64','/optimize+','/codepage:65001','/warn:4
     "/reference:$framework\System.Xaml.dll",
     "/reference:$framework\System.Runtime.Serialization.dll",
     "/reference:$framework\System.Windows.Forms.dll",
+    "/reference:$framework\System.Drawing.dll",
+    "/reference:$framework\System.Management.dll",
     "/resource:$PSScriptRoot\Shell.xaml,Shell.xaml",
     "/resource:$PSScriptRoot\Languages.txt,Languages.txt",
     "/resource:$PSScriptRoot\ReleaseKey.xml,ReleaseKey.xml",

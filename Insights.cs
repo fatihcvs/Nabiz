@@ -99,7 +99,7 @@ namespace Nabiz
             return notes.ToString().Trim();
         }
 
-        private static string Advice(int review)
+        internal static string Advice(int review)
         {
             string[] advice = {
                 L.T("If a background app stays near the top, try lowering its priority in Focus mode and repeat the task."),
@@ -112,7 +112,7 @@ namespace Nabiz
 
         public string Export()
         {
-            return L.T("Nabız 1.3  •  Session report") + Environment.NewLine +
+            return L.T("Nabız 1.4  •  Session report") + Environment.NewLine +
                 L.T("Values show peaks up to 30 seconds before each event. Concurrent activity alone cannot identify the cause.") +
                 Environment.NewLine + Environment.NewLine +
                 string.Join(Environment.NewLine + Environment.NewLine, Incidents.Select(i => i.Report()));

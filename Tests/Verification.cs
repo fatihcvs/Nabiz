@@ -96,11 +96,28 @@ namespace Nabiz
                 }
                 if (step == 1)
                 {
-                    ((Button)menu.Children[8]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    ActionButton(menu,L.T("Mark stutter")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     if (page != 4 || history.Incidents.Count == 0) throw new Exception("Mark failed");
-                    ((Button)menu.Children[3]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    ActionButton(menu,L.T("Cleanup")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     ((Button)actions.Children[0]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     step++;
+                    return;
+                }
+                if (step == 10)
+                {
+                    if(recording.Points.Count<3) return;
+                    trayMenu.Items[1].PerformClick();
+                    if(recording.Marks.Count!=1 || Window.IsVisible) throw new Exception("Tray mark failed");
+                    Console.WriteLine("OK live recording and stutter marker while hidden");
+                    trayMenu.Items[0].PerformClick();
+                    if(!Window.IsVisible || tray.Visible) throw new Exception("Tray restore failed");
+                    ActionButton(actions,L.T("Stop recording")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    if(recording!=null || completed==null || completed.Points.Count<3) throw new Exception("Live stop failed");
+                    Console.WriteLine("OK restore from tray and finish live recording");
+                    timer.Stop();
+                    Window.Close();
+                    if(tray!=null) throw new Exception("Tray not released");
+                    Console.WriteLine("OK tray disposed on exit");
                     return;
                 }
                 if (step >= 7)
@@ -126,8 +143,12 @@ namespace Nabiz
                     if (priorCare == null || priorCare == care || priorCare.Time > care.Time || !File.Exists(example))
                         throw new Exception("Missing earlier snapshot");
                     Console.WriteLine("OK care refresh keeps prior comparison");
-                    timer.Stop();
-                    Window.Close();
+                    ActionButton(menu,L.T("Diagnostics")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    ActionButton(content,L.T("Recording")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    ActionButton(actions,L.T("Start recording")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    HideToTray();
+                    if(tray==null || !tray.Visible || Window.IsVisible) throw new Exception("Tray unavailable");
+                    step++;
                     return;
                 }
                 if (step >= 3)
@@ -157,7 +178,7 @@ namespace Nabiz
                     Explore(entries[0]);
                     if (selectedFile == null || selectedFile.FullPath != example || !File.Exists(example)) throw new Exception("File preview failed");
                     Console.WriteLine("OK live disk scan, folder, type drill-down and non-destructive preview");
-                    ((Button)menu.Children[1]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    ActionButton(menu,L.T("Maintenance")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     step++;
                     return;
                 }
@@ -174,7 +195,7 @@ namespace Nabiz
                     if (remove.IsEnabled) throw new Exception("Deselection failed");
                 }
                 Console.WriteLine("OK live window, timer, navigation, marking, scan and selection");
-                ((Button)menu.Children[2]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                ActionButton(menu,L.T("Disk map")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 LoadSpace(diskFixture);
                 step++;
             };
@@ -334,6 +355,7 @@ namespace Nabiz
                 ui.VerifyScreens(samples);
                 ui.VerifyLanguages();
                 new MainWindow().VerifyDashboardActions();
+                new MainWindow().VerifyPerformance();
                 ui.VerifyCare();
                 ui.VerifyUpdates();
                 MaintenanceTests.Run(ui);

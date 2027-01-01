@@ -11,6 +11,28 @@ OK UI language and compact layout tr
 OK session reports in all languages
 OK low space opens map without starting scan
 OK high load opens corresponding chart
+OK empty run cannot mark
+OK one marker per sample
+OK sustained load ranked above spike
+OK CPU and RAM leaders at distinct peaks
+OK marker excludes later readings and stays within thirty seconds
+OK recording export defaults to private
+OK comparison deltas and missing sensors
+OK one minute snapshot and stale exclusion
+OK recording memory and marker bounds
+OK suspend gap stops recording
+OK memory diagnosis independent of GPU
+OK hardware query tolerates unavailable counters
+OK sensor sentinels hidden
+OK disk health states
+OK diagnose shortcut opens recent analysis
+OK diagnostics theme and tabs en
+OK diagnostics theme and tabs de
+OK diagnostics theme and tabs es
+OK diagnostics theme and tabs fr
+OK diagnostics theme and tabs tr
+OK short run preserves comparison
+OK two most recent completed runs
 OK care ignores brief spikes
 OK care sustained CPU load including threshold
 OK missing reading breaks load streak
@@ -106,6 +128,9 @@ OK live disk scan, folder, type drill-down and non-destructive preview
 OK live care report and read-only scan
 OK care cancellation preserves last report
 OK care refresh keeps prior comparison
+OK live recording and stutter marker while hidden
+OK restore from tray and finish live recording
+OK tray disposed on exit
 OK thresholds, allowlist and opt-in
 OK care and cleanup agree on candidates
 OK care excludes protected folders without modifying files

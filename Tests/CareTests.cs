@@ -74,7 +74,7 @@ namespace Nabiz
                 normal.Overview(rareApps)[4] == L.F("{0} listed  ·  {1} at least 1 GB",4,3), "startup states and inclusive size threshold");
             care = normal;
             Navigate(0);
-            ActionButton(actions,L.T("Maintenance")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            ActionButton(menu,L.T("Maintenance")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             AssertCare(page == 8 && !includeNames && careJob == null, "overview opens maintenance privately");
             var reports = new HashSet<string>();
             foreach (int index in new[] { 0,2,3,4,1 })

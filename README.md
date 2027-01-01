@@ -20,9 +20,10 @@
 
 1. [Download Nabiz-Setup.exe](https://github.com/fatihcvs/Nabiz/releases/latest/download/Nabiz-Setup.exe) and run it. One installer includes the app and all five languages.
 2. Open **Nabız** from Start. Choose the globe at the bottom left to switch between English, Türkçe, Deutsch, Español and Français. English is the default.
-3. Open **Maintenance** to review your PC. Nothing is deleted by the check.
-4. If your PC freezes briefly, choose **Mark stutter** as soon as it responds. Open **Event log** to see which resources were busy.
-5. If a drive is almost full, open **Disk map** and choose a folder or drive. Select a large rectangle to look inside.
+3. When your PC slows down, select **Why is it slow?** to review the last minute. Select a resource to see its chart.
+4. If your PC freezes briefly, choose **Mark stutter** as soon as it responds. Open **Event log** to review the preceding 30 seconds.
+5. Open **Maintenance** to review your PC. Nothing is deleted by the check.
+6. If a drive is almost full, open **Disk map** and choose a folder or drive. Select a large rectangle to look inside.
 
 > [!IMPORTANT]
 > The Windows installer has no Authenticode publisher certificate. Windows may show an unknown-publisher warning. Get the installer from this repository and check the SHA-256 value on the release page before running it.
@@ -44,9 +45,40 @@ If a previous portable preview is open, save its reports and close it before swi
 
 ## Detailed guide
 
+The screenshots use example data. Select the sun or moon at the top right to switch themes. Nabız remembers your choice.
+
+### Diagnose a slowdown
+
+**Diagnostics → Analysis** shows a snapshot of the last minute. It highlights sustained load, shows average and peak readings, and lists up to three apps at the CPU and memory peaks. The two peaks can occur at different times. Choose **Refresh** to capture a new snapshot.
+
+<p align="center"><img src="docs/images/diagnostics.png" width="870" alt="Diagnostics showing a CPU load spike and the apps active at peak usage" /></p>
+
+<details>
+<summary><b>Record a game or task and compare two runs</b></summary>
+
+1. Open **Diagnostics → Recording → Start recording**. Play a game or repeat the task that felt slow.
+2. Use the down arrow at the top right to hide Nabız in the system tray. Right-click its icon to mark a stutter. Double-click to reopen the window.
+3. Choose **Stop recording**. Select a marker for the preceding 30 seconds, or select **Full recording** to see the entire run.
+4. Change one setting and repeat the same task for a similar duration. Compare the averages of both full recordings. A drop from 75% to 60% is a change of −15 percentage points.
+
+Nabız samples system usage about every two seconds for up to one hour per run. It records no video, audio or FPS. A gap over six seconds ends the recording. The two latest runs with at least three readings stay in memory until exit. Choose **Save report** before closing or updating. App names are optional and off by default in these reports.
+
+Repeated activity near a stutter is a clue. Compare several runs before drawing conclusions.
+
+</details>
+
+<details>
+<summary><b>Check hardware readings and use the light theme</b></summary>
+
+Open **Diagnostics → Hardware** to see the health status Windows reports for each physical drive. Choose **Refresh** for CPU and drive temperatures. CPU temperature requires a running LibreHardwareMonitor provider. GPU temperature requires a supported NVIDIA sensor. Drive temperature depends on the Windows storage provider and permissions. A dash means that a reading is unavailable.
+
+<p align="center"><img src="docs/images/light.png" width="870" alt="Overview in the light theme with the moon button near the top right" /></p>
+
+</details>
+
 ### Maintenance
 
-Choose **Summary** for the next step or **Details** for the numbers behind it. Use **Refresh** after making a change to compare free space during the same session. Both screenshots in this guide use example data.
+Choose **Summary** for the next step or **Details** for the numbers behind it. Use **Refresh** after making a change to compare free space during the same session.
 
 <p align="center"><img src="docs/images/maintenance.png" width="870" alt="Maintenance summary with a low-space warning and five independent checks" /></p>
 
@@ -69,7 +101,7 @@ Maintenance reports leave out app names and installed versions by default. The o
 
 </details>
 
-### Find a slowdown
+### Explore live charts
 
 Select any resource card on **Overview**. In **Advanced**, compare the last 1, 5 or 15 minutes and hover over the graph for individual values.
 
@@ -78,7 +110,7 @@ Select any resource card on **Overview**. In **Advanced**, compare the last 1, 5
 
 Readings are taken about every two seconds. A marker records peaks during the preceding 30 seconds. Shorter spikes can fall between readings. Activity during a slowdown can help you decide what to investigate next.
 
-The chart holds up to 15 minutes and the event log holds up to 100 events in memory. Event log exports can include process names. Graphics readings depend on drivers and available counters. Temperature requires a supported NVIDIA sensor.
+The chart holds up to 15 minutes and the event log holds up to 100 events in memory. Event log exports can include process names. Graphics readings depend on drivers and available counters.
 
 **Focus mode** temporarily lowers CPU priority for selected supported background apps. Voice or streaming apps may respond more slowly. Stop Focus mode or exit normally to restore priorities. After a forced exit you may need to restart the affected apps.
 
@@ -101,7 +133,7 @@ The chart holds up to 15 minutes and the event log holds up to 100 events in mem
 
 ## Updates
 
-If you installed 1.3.0, [run the latest Setup once](https://github.com/fatihcvs/Nabiz/releases/latest/download/Nabiz-Setup.exe) to get the update connection fix in 1.3.1.
+If you installed 1.3.0, [run the latest Setup once](https://github.com/fatihcvs/Nabiz/releases/latest/download/Nabiz-Setup.exe) to get the connection fix introduced in 1.3.1. From 1.3.1 onward, you can update inside Nabız.
 
 A banner appears when a newer release is available. Select **Update now** and confirm to download, verify, install and reopen Nabız. Save any reports first. Choose **Later** to keep working. Go to **About → Check for updates** to check again.
 

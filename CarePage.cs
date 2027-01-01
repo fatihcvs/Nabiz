@@ -66,7 +66,7 @@ namespace Nabiz
             actions.Children.Add(Ui.Button(L.T("Save report"), delegate
             {
                 string report = data.Export(rareApps, priorCare, includeNames);
-                SaveText(report,"Nabiz-1.3-",L.T("Save report"),L.T("Report saved."));
+                SaveText(report,"Nabiz-1.4-",L.T("Save report"),L.T("Report saved."));
             }, "\uE74E"));
             actions.Children.Add(Ui.Space(Ui.Button(L.T("Refresh"), StartCare, "\uE72C", true), 10));
             bool warning = data.Concern >= 0 || data.LowSpace;

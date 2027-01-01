@@ -17,9 +17,9 @@ using System.Windows.Threading;
 [assembly: AssemblyTitle("Nabız")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 [assembly: AssemblyProduct("Nabız")]
-[assembly: AssemblyVersion("1.3.1.0")]
-[assembly: AssemblyFileVersion("1.3.1.0")]
-[assembly: AssemblyInformationalVersion("1.3.1")]
+[assembly: AssemblyVersion("1.4.0.0")]
+[assembly: AssemblyFileVersion("1.4.0.0")]
+[assembly: AssemblyInformationalVersion("1.4.0")]
 [assembly: DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
 namespace Nabiz
 {
@@ -56,9 +56,9 @@ namespace Nabiz
         private readonly ScrollViewer scroll;
         private readonly TextBlock heading, statusText, statusTime;
         private readonly StackPanel statusPanel;
-        private string[] pages { get { return new[] { L.T("Overview"), L.T("Cleanup"), L.T("Focus mode"), L.T("Applications"), L.T("Event log"), L.T("About"), L.T("Disk map"), L.T("Duplicates"), L.T("Maintenance") }; } }
+        private string[] pages { get { return new[] { L.T("Overview"), L.T("Cleanup"), L.T("Focus mode"), L.T("Applications"), L.T("Event log"), L.T("About"), L.T("Disk map"), L.T("Duplicates"), L.T("Maintenance"), L.T("Diagnostics") }; } }
         private readonly ProtectedFolders protection = new ProtectedFolders();
-        private readonly string[] glyphs = { "\uE80F", "\uEA99", "\uE9D9", "\uE71D", "\uE81C", "\uE946", "\uEDA2", "\uE8C8", "\uE9D5" };
+        private readonly string[] glyphs = { "\uE80F", "\uEA99", "\uE9D9", "\uE71D", "\uE81C", "\uE946", "\uEDA2", "\uE8C8", "\uE9D5", "\uE9D2" };
         private readonly History history = new History();
         private readonly FocusSession focus = new FocusSession();
         private readonly DispatcherTimer clock = new DispatcherTimer();
@@ -72,7 +72,7 @@ namespace Nabiz
         {
             using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Shell.xaml"))
                 Window = (Window)XamlReader.Load(stream);
-            Window.Title = "Nabız 1.3";
+            Window.Title = "Nabız 1.4";
             var area = SystemParameters.WorkArea;
             Window.MinWidth = Math.Min(Window.MinWidth, area.Width);
             Window.MinHeight = Math.Min(Window.MinHeight, area.Height);
@@ -91,6 +91,8 @@ namespace Nabiz
             actions = (StackPanel)Window.FindName("Actions");
             scroll = (ScrollViewer)Window.FindName("Scroll");
             var caption = (StackPanel)Window.FindName("Caption");
+            caption.Children.Add(CaptionButton("\uE708", L.T("Switch theme"), ToggleTheme));
+            caption.Children.Add(CaptionButton("\uE74B", L.T("Hide in tray"), HideToTray));
             Action maximize = delegate { Window.WindowState = Window.WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized; };
             var max = CaptionButton("\uE922", L.T("Resize"), maximize);
             caption.Children.Add(CaptionButton("\uE921", L.T("Minimize"), delegate { Window.WindowState = WindowState.Minimized; }));
@@ -106,17 +108,26 @@ namespace Nabiz
             Window.Closing += delegate(object sender, System.ComponentModel.CancelEventArgs e)
             {
                 if (working) { e.Cancel = true; Tell(L.T("Wait for the file operation to finish before closing.")); return; }
+                if (recording != null && PendingSetup == null && !Confirm(L.T("Recording"), L.T("Exit and discard this recording?"))) { e.Cancel = true; return; }
                 if (focus.Active && focus.Restore() > 0 && !Confirm(L.T("Focus mode"), L.T("Some priorities could not be restored. You may need to restart those apps. Exit anyway?"))) { e.Cancel = true; return; }
                 closing = true;
                 stopped.Cancel();
                 clock.Stop();
+                ReleaseTray();
                 focus.Dispose();
             };
             Window.Activated += delegate { if (page == 3 && !closing) Render(false); };
-            Window.Loaded += delegate { StartSampling(); };
+            bool samplingStarted=false;
+            Window.Loaded += delegate
+            {
+                if(samplingStarted) return;
+                samplingStarted=true;
+                StartSampling();
+            };
             clock.Interval = TimeSpan.FromSeconds(1);
             clock.Tick += delegate { UpdateStatus(); };
             SetLabels();
+            ApplyPalette();
             clock.Start();
             Navigate(0);
         }
@@ -156,12 +167,13 @@ namespace Nabiz
                                     int count = history.Incidents.Count;
                                     var last = history.Incidents.FirstOrDefault();
                                     history.Add(sample);
+                                    RecordPoint(sample);
                                     if (count != history.Incidents.Count || history.Incidents.FirstOrDefault() != last)
                                     {
                                         Sidebar();
                                         if (page == 4) Render(false);
                                     }
-                                    if (Window.WindowState != WindowState.Minimized && refresh != null) refresh();
+                                    if (Window.IsVisible && Window.WindowState != WindowState.Minimized && refresh != null) refresh();
                                 }
                                 UpdateStatus();
                             });
@@ -189,11 +201,11 @@ namespace Nabiz
             var label = Ui.Inline(Ui.Space(Ui.Icon(glyphs[index], 18, color), 0, 0, 13), Ui.Text(pages[index], 14, color, active));
             var button = Ui.Button(pages[index], delegate { Navigate(index); });
             button.Content = label;
-            if (index == 2 && focus.Active) label.Children.Add(Ui.Space(Ui.Text("●", 12, Ui.Mint), 10));
+            if (index == 2 && focus.Active || index == 9 && recording != null) label.Children.Add(Ui.Space(Ui.Text("●", 12, index == 9 ? Ui.Amber : Ui.Mint), 7));
             if (index == 4 && history.Incidents.Count > 0) label.Children.Add(Ui.Space(Ui.Text(history.Incidents.Count.ToString(), 12, Ui.Mint, true), 9));
             button.Background = active ? (Brush)new LinearGradientBrush(Ui.Brush("#1A4849").Color, Ui.Brush("#173040").Color, 15) : Ui.Brush(Ui.Clear);
             button.Padding = new Thickness(15, 0, 5, 0);
-            button.Height = 39;
+            button.Height = 36;
             button.HorizontalContentAlignment = HorizontalAlignment.Left;
             return Ui.Space(button, 0, 0, 0, 2);
         }
@@ -202,7 +214,7 @@ namespace Nabiz
         {
             menu.Children.Clear();
             sideBottom.Children.Clear();
-            foreach (var index in new[] { 0, 8, 6, 1, 7, 2, 3, 4 }) menu.Children.Add(Nav(index));
+            foreach (var index in new[] { 0, 9, 8, 6, 1, 7, 2, 3, 4 }) menu.Children.Add(Nav(index));
             var mark = Ui.Button(L.T("Mark stutter"), Mark, "\uE7C1");
             mark.Padding = new Thickness(5, 11, 5, 11);
             mark.ToolTip = L.T("Log peak readings from the last 30 seconds");
@@ -220,12 +232,15 @@ namespace Nabiz
                 Tell(L.T("Waiting for a fresh sample. Try again in a few seconds.")); return;
             }
             history.Record(-1);
-            Navigate(4);
+            if (recording != null) recording.Mark();
+            if (page == 9 && labTab == 1 && recording != null) Render(false);
+            else Navigate(4);
         }
         internal void Navigate(int index)
         {
             if (working) return;
             if (page == 8 && index != 8) includeNames = false;
+            if (index == 9 && page != 9 && labTab == 0) CaptureRecent();
             notification = null;
             page = index;
             if (page == 8 && care == null && careJob == null) { StartCare(); return; }
@@ -252,6 +267,7 @@ namespace Nabiz
                 case 6: SpacePage(); break;
                 case 7: DuplicatePage(); break;
                 case 8: CarePage(); break;
+                case 9: LabPage(); break;
             }
             if (reset) scroll.ScrollToHome();
             if (refresh != null) refresh();
