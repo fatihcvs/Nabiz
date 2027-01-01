@@ -1,0 +1,158 @@
+<p align="center">
+  <img src="docs/images/logo.png" width="108" alt="Nabız pulse icon" />
+</p>
+
+<h1 align="center">Nabız</h1>
+<p align="center">
+  Find out what slowed down your PC and where your disk space went.<br />
+  A free Windows desktop app with live charts, a disk map and cleanup tools you control.
+</p>
+<p align="center">
+  <a href="https://github.com/fatihcvs/Nabiz/releases/latest/download/Nabiz-Setup.exe"><img src="https://img.shields.io/badge/Download_Setup-Windows_x64-55e4be?style=for-the-badge" alt="Download Nabız Setup for 64-bit Windows" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/fatihcvs/Nabiz/releases/latest">Release notes and checksums</a> · <a href="#quick-start">Quick start</a> · <a href="#detailed-guide">Detailed guide</a> · <a href="#updates">Updates</a> · <a href="#build-and-test">Build and test</a>
+</p>
+
+<p align="center"><img src="docs/images/overview.png" width="870" alt="Nabız showing processor, memory, graphics and storage charts with sample readings" /></p>
+
+## Quick start
+
+1. [Download Nabiz-Setup.exe](https://github.com/fatihcvs/Nabiz/releases/latest/download/Nabiz-Setup.exe) and run it. One installer includes the app and all five languages.
+2. Open **Nabız** from Start. Choose the globe at the bottom left to switch between English, Türkçe, Deutsch, Español and Français. English is the default.
+3. Open **Maintenance** to review your PC. Nothing is deleted by the check.
+4. If your PC freezes briefly, choose **Mark stutter** as soon as it responds. Open **Event log** to see which resources were busy.
+5. If a drive is almost full, open **Disk map** and choose a folder or drive. Select a large rectangle to look inside.
+
+> [!IMPORTANT]
+> The Windows installer has no Authenticode publisher certificate. Windows may show an unknown-publisher warning. Get the installer from this repository and check the SHA-256 value on the release page before running it.
+
+<details>
+<summary><b>Installation, requirements and file verification</b></summary>
+
+Use a 64-bit Windows PC with .NET Framework 4.8. The installer targets Windows 10 build 19041 or later. Local release testing was performed on Windows 11 x64. Setup installs under `%LOCALAPPDATA%\Programs\Nabiz\Desktop` for the current user. It creates a Start menu shortcut. It does not add a startup task or a service.
+
+From PowerShell in your download folder, run the following command and compare the value with the one on the [release page](https://github.com/fatihcvs/Nabiz/releases/latest).
+
+```powershell
+Get-FileHash .\Nabiz-Setup.exe -Algorithm SHA256
+```
+
+If a previous portable preview is open, save its reports and close it before switching. Its language and protected-folder preferences carry over. The preview files stay in place.
+
+</details>
+
+## Detailed guide
+
+### Maintenance
+
+Choose **Summary** for the next step or **Details** for the numbers behind it. Use **Refresh** after making a change to compare free space during the same session. Both screenshots in this guide use example data.
+
+<p align="center"><img src="docs/images/maintenance.png" width="870" alt="Maintenance summary with a low-space warning and five independent checks" /></p>
+
+<details>
+<summary><b>How Nabız decides what to flag</b></summary>
+
+| Check | What it measures | What you can do |
+| --- | --- | --- |
+| Storage | Less than 10% of a listed drive is free | Inspect the largest folders |
+| Recent load | Three consecutive high readings during the last minute | Open the chart for the affected resource |
+| Temporary files | Eligible old temporary files, logs and crash dumps | Review paths before selecting files |
+| Startup | Enabled, disabled and unknown Run entries for this account | Review other startup sources in Windows Settings |
+| Installed apps | Estimated install sizes and recorded versions | Tick apps you rarely use to review their combined known size |
+
+CPU, memory, GPU and disk activity thresholds are 85%, 90%, 95% and 95%. Missing readings and long gaps interrupt a streak. A few seconds of monitoring may be needed before a result is available.
+
+Installed sizes come from the Windows uninstall registry. The list can be incomplete. You decide which apps are rarely used. Ticking an app only adds it to the current review. Uninstalling stays in Windows Settings.
+
+Maintenance reports leave out app names and installed versions by default. The optional checkbox adds startup names and the apps you marked, or the three largest known installations if none were marked.
+
+</details>
+
+### Find a slowdown
+
+Select any resource card on **Overview**. In **Advanced**, compare the last 1, 5 or 15 minutes and hover over the graph for individual values.
+
+<details>
+<summary><b>Sampling, event history and Focus mode</b></summary>
+
+Readings are taken about every two seconds. A marker records peaks during the preceding 30 seconds. Shorter spikes can fall between readings. Activity during a slowdown can help you decide what to investigate next.
+
+The chart holds up to 15 minutes and the event log holds up to 100 events in memory. Event log exports can include process names. Graphics readings depend on drivers and available counters. Temperature requires a supported NVIDIA sensor.
+
+**Focus mode** temporarily lowers CPU priority for selected supported background apps. Voice or streaming apps may respond more slowly. Stop Focus mode or exit normally to restore priorities. After a forced exit you may need to restart the affected apps.
+
+</details>
+
+### Review files safely
+
+**Disk map** and **Duplicates** move eligible individual files to the Windows Recycle Bin after confirmation. **Cleanup** permanently deletes selected items after a separate confirmation. Use **Cleanup → Protected folders** to exclude important folders and their contents.
+
+<details>
+<summary><b>Scan limits, duplicate checks and browser data</b></summary>
+
+- The map uses logical file sizes. Compression and hard links can affect actual disk use. Select **Largest 100** or **File types** to explore. The map stops at 1.2 million items and marks incomplete scans.
+- Duplicate scans start at 1 MB by default and stop at 250,000 items. Matching sizes are checked with SHA-256 and a byte comparison. Choose the file to keep before moving another copy. Nabız checks the pair again before moving it.
+- Moving a file to the Recycle Bin typically leaves space in use until that file leaves the bin. The move action is restricted to eligible files on fixed NTFS drives and to your profile on the system drive. Links and protected items are excluded.
+- Temporary file rules use age limits of 7 days for .tmp, 14 days for .log and 30 days for .dmp. Logs and crash dumps may help with troubleshooting.
+- Browser cleanup covers recognized JavaScript and WebAssembly code cache entries in closed Chrome, Edge and Brave profiles. Cookies, history and saved passwords are outside this scan. Pick a 7, 14 or 30 day threshold.
+
+</details>
+
+## Updates
+
+A banner appears when a newer release is available. Select **Update now** and confirm to download, verify, install and reopen Nabız. Save any reports first. Choose **Later** to keep working. Go to **About → Check for updates** to check again.
+
+<details>
+<summary><b>Network access, update verification and privacy</b></summary>
+
+Automatic checks contact the public GitHub Releases API shortly after startup and every 12 hours while the app is open. Switch them off in **About**. GitHub receives normal connection metadata such as the IP address and the Nabız version in the user agent. Measurements, app lists and file paths stay on the PC. Setup and its detached signature are downloaded only after confirmation.
+
+The updater accepts a newer stable version from this repository. It verifies the exact download locations, size, SHA-256 digest and an RSA signature binding the version and installer digest to the embedded release key. The detached signature protects the in-app update path. Windows publisher signing is separate.
+
+If the check fails, retry later or use the [latest release](https://github.com/fatihcvs/Nabiz/releases/latest). Offline monitoring still works.
+
+</details>
+
+## Uninstall
+
+Close Nabız normally, then open **Settings → Apps → Installed apps → Nabız → Uninstall**. Preferences are kept under `%LOCALAPPDATA%\Nabiz`. Delete that folder only if you also want to remove local preferences and cached installers.
+
+## Build and test
+
+<details>
+<summary><b>Build from source with PowerShell</b></summary>
+
+Use Windows x64 with .NET Framework 4.8, the Framework64 C# compiler and Windows PowerShell or PowerShell 7. No external NuGet packages are required.
+
+```powershell
+.\build.ps1
+.\bin\Nabiz-dev.exe
+```
+
+</details>
+
+<details>
+<summary><b>Repeat the checks and build a local installer</b></summary>
+
+Run in a local NTFS folder under your Windows profile with a functioning Recycle Bin. Close other copies of the verifier first.
+
+```powershell
+.\verify-candidate.ps1 -Runs 5
+```
+
+Each run checks live readings and the desktop UI. File removal, restore and priority checks use disposable fixtures and the verifier process. The suite stops on a failed or skipped check or a change to the inputs. Keep the generated logs and screenshots private because they can contain real process names and paths.
+
+With Inno Setup 6 installed, pass the evidence directory printed by the verifier.
+
+```powershell
+.\package.ps1 -Evidence .\checks\YOUR-RUN-DIRECTORY -Compiler "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+```
+
+Local builds cannot sign official releases. The optional maintainer signing step requires the matching private key in the Windows key store. Only the public key belongs in this repository.
+
+</details>
+
+## Feedback
+
+[Report a problem](https://github.com/fatihcvs/Nabiz/issues) with your Windows version, the Nabız version and the steps to reproduce it. Remove identifying information from screenshots and reports before sharing.

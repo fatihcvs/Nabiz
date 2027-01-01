@@ -1,0 +1,13 @@
+/bin/
+/dist/
+/checks/
+/test-config/
+/*.png
+*.user
+*.pfx
+*.p12
+*.key
+*.pem
+*.log
+*.tmp
+.vs/

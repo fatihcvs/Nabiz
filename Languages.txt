@@ -1,0 +1,323 @@
+Scanning…|Taranıyor…|Suche läuft…|Analizando…|Analyse…
+Start scan|Taramayı başlat|Suche starten|Iniciar análisis|Analyser
+Checking selected files|Seçilen dosyalar kontrol ediliyor|Auswahl wird geprüft|Comprobando la selección|Vérification de la sélection
+Looking for old files|Eski dosyalar aranıyor|Suche nach alten Dateien|Buscando archivos antiguos|Recherche des anciens fichiers
+Changed files and files in use are skipped.|Değişen veya kullanımda olan dosyalar atlanır.|Geänderte oder verwendete Dateien werden übersprungen.|Se omiten archivos modificados o en uso.|Les fichiers modifiés ou ouverts sont ignorés.
+Scanning does not change files.|Tarama sırasında dosyalarda değişiklik yapılmaz.|Die Suche ändert keine Dateien.|El análisis conserva los archivos intactos.|L’analyse préserve les fichiers.
+What gets scanned?|Hangi dosyalar taranır?|Was wird geprüft?|¿Qué se analiza?|Quels fichiers analyser ?
+found|bulundu|gefunden|encontrados|détectés
+Review temporary files and crash dumps in your user profile, then choose what to delete.|Nabız yalnızca kullanıcı hesabındaki Temp ve CrashDumps klasörlerini inceler. Önce sonuçları görür, sonra silmek istediklerini seçersin.|Prüfe temporäre Dateien und Absturzabbilder in deinem Profil und wähle aus, was du löschen möchtest.|Revisa los archivos temporales y volcados de tu perfil. Elige cuáles eliminar.|Vérifiez les fichiers temporaires et les rapports de plantage de votre profil avant de faire votre choix.
+No files match these rules.|Yaş ve dosya türü koşullarına uyan dosya bulunamadı.|Keine passenden Dateien.|Ningún archivo cumple las reglas.|Aucun fichier ne correspond aux règles.
+Review the paths first. Logs and crash dumps can help diagnose problems.|Dosya adlarını ve konumlarını incele. Günlükler ve dökümler sorun giderirken işe yarayabilir.|Prüfe die Pfade. Protokolle und Absturzabbilder können bei der Diagnose helfen.|Revisa las rutas. Los registros y volcados pueden servir para el diagnóstico.|Vérifiez les chemins. Les journaux et les rapports de plantage peuvent aider au diagnostic.
+days or older  •  *|günden eski  •  *|Tage oder älter  •  *|días o más  •  *|jours ou plus  •  *
+files|dosya|Dateien|archivos|fichiers
+Hide|Gizle|Ausblenden|Ocultar|Masquer
+View files|Dosyaları gör|Dateien|Ver archivos|Voir fichiers
+Scan limit reached.|Tarama sınırına ulaşıldı.|Suchlimit erreicht.|Límite alcanzado.|Limite atteinte.
+unavailable or linked items skipped.|erişilemeyen veya bağlantılı öğe atlandı.|nicht verfügbare oder verknüpfte Elemente übersprungen.|elementos inaccesibles o enlazados omitidos.|éléments inaccessibles ou liés ignorés.
+Delete selected|Seçilenleri sil|Auswahl löschen|Eliminar selección|Supprimer la sélection
+Permanent deletion cannot be undone.|Kalıcı silme işlemi geri alınamaz.|Endgültiges Löschen ist unwiderruflich.|La eliminación es permanente.|La suppression est définitive.
+Previous|Önceki|Zurück|Anterior|Précédent
+Next|Sonraki|Weiter|Siguiente|Suivant
+Page|Sayfa|Seite|Página|Page
+files selected  •|dosya seçildi  •|Dateien ausgewählt  •|archivos seleccionados  •|fichiers sélectionnés  •
+selected|seçili|ausgewählt|seleccionados|sélectionnés
+chosen|seçildi|ausgewählt|elegidos|choisis
+Scan failed. Check access and try again.|Tarama tamamlanamadı. Klasör erişimini kontrol edip yeniden dene.|Suche fehlgeschlagen. Zugriff prüfen und erneut versuchen.|Error de análisis. Comprueba el acceso e inténtalo de nuevo.|Échec de l’analyse. Vérifiez les accès et réessayez.
+Confirm permanent deletion|Kalıcı silmeyi onayla|Endgültiges Löschen bestätigen|Confirmar eliminación definitiva|Confirmer la suppression définitive
+) will be permanently deleted without using the Recycle Bin. Continue?|) kalıcı olarak silinecek. Geri Dönüşüm Kutusu’na gönderilmez. Devam edilsin mi?|) werden endgültig ohne Papierkorb gelöscht. Fortfahren?|) se eliminarán para siempre sin pasar por la papelera. ¿Continuar?|) seront supprimés définitivement sans passer par la corbeille. Continuer ?
+Operation interrupted.|İşlem yarıda kaldı.|Vorgang unterbrochen.|Operación interrumpida.|Opération interrompue.
+files deleted (|dosya silindi (|Dateien gelöscht (|archivos eliminados (|fichiers supprimés (
+files skipped. Scan again for current results.|dosya atlandı. Güncel sonuçlar için yeniden tarayabilirsin.|Dateien übersprungen. Erneut suchen, um die Liste zu aktualisieren.|archivos omitidos. Vuelve a analizar para actualizar.|fichiers ignorés. Relancez l’analyse pour actualiser.
+Temporary files|Geçici dosyalar|Temporäre Dateien|Temporales|Fichiers temporaires
+Old logs|Eski günlükler|Alte Protokolle|Registros antiguos|Anciens journaux
+Crash dumps|Çökme dökümleri|Absturzabbilder|Volcados de error|Rapports de plantage
+Simple|Sade|Einfach|Simple|Simple
+Advanced|Teknik|Details|Avanzado|Avancé
+Gathering live readings.|İlk canlı ölçümler hazırlanıyor.|Live-Daten werden erfasst.|Recopilando datos en vivo.|Collecte des mesures en direct.
+Waiting for data|Ölçüm bekleniyor|Warte auf Daten|Esperando datos|En attente
+Scan for files|Temizlik taraması|Dateien suchen|Buscar archivos|Analyser les fichiers
+View chart|Grafiği incele|Diagramm|Ver gráfico|Voir le graphique
+High load|Yüksek anlık kullanım|Hohe Last|Carga elevada|Charge élevée
+Starting monitor|Ölçüm başlıyor|Messung startet|Iniciando monitor|Démarrage
+Normal load|Anlık yük normal|Normale Last|Carga normal|Charge normale
+usage is high|kullanımı yüksek|stark ausgelastet|con uso elevado|très sollicité
+Last reading|Son ölçüm|Letzte Messung|Última lectura|Dernier relevé
+. Check how long the load lasted.|. Yükün ne kadar sürdüğünü inceleyebilirsin.|. Prüfe die Dauer der Last.|. Revisa cuánto duró la carga.|. Vérifiez la durée de la charge.
+is low on space|sürücüsünde alan az|hat wenig Platz|con poco espacio|manque d’espace
+free.|boş alan kaldı.|frei.|libres.|disponibles.
+System load is balanced|Sistem dengeli çalışıyor|Systemlast im Normalbereich|Carga equilibrada|Charge équilibrée
+Check the space used by temporary files.|Geçici dosyaların ne kadar yer kapladığını görebilirsin.|Prüfe den Platzbedarf temporärer Dateien.|Consulta el espacio que ocupan los archivos temporales.|Vérifiez la taille des fichiers temporaires.
+chart|grafiğini aç|Diagramm|gráfico|graphique
+logical CPUs|mantıksal işlemci|logische CPUs|CPU lógicas|processeurs logiques
+Busiest GPU engine|En yoğun GPU motoru|Aktivste GPU-Engine|Motor GPU más activo|Moteur GPU le plus actif
+total|toplam|gesamt|en total|au total
+Activity is for the busiest disk. Speed includes all disks.|En yoğun fiziksel diskin etkinlik yüzdesi. Hız tüm disklerin toplamıdır.|Aktivität des meistgenutzten Laufwerks. Tempo aller Laufwerke.|Actividad del disco más ocupado y velocidad total.|Activité du disque le plus sollicité et débit total.
+1 min|1 dk|1 Min.|1 min|1 min
+5 min|5 dk|5 Min.|5 min|5 min
+15 min|15 dk|15 Min.|15 min|15 min
+usage|kullanımı|Auslastung|en uso|utilisation
+Average|Ortalama|Mittelwert|Media|Moyenne
+Peak|En yüksek|Spitze|Máximo|Pic
+available memory|kullanılabilir bellek|freier Speicher|de memoria libre|de mémoire disponible
+Windows GPU engines|Windows GPU motorları|Windows-GPU-Engines|Motores GPU de Windows|Moteurs GPU Windows
+Busiest disk|En yoğun disk|Aktivster Datenträger|Disco más activo|Disque le plus actif
+Write|Yazma|Schreiben|Escritura|Écriture
+Network    ↓|Ağ    ↓|Netz    ↓|Red    ↓|Réseau    ↓
+Open map|Haritayı aç|Karte|Ver mapa|Voir la carte
+Storage|Depolama|Laufwerke|Espacio|Stockage
+free|boş|frei|libres|libres
+used|kullanılıyor|belegt|en uso|utilisés
+Drive information unavailable.|Sürücü bilgisi alınamadı.|Laufwerksdaten fehlen.|No hay datos del disco.|Informations disque indisponibles.
+Running apps|Çalışan uygulamalar|Aktive Apps|Aplicaciones activas|Applications actives
+Top CPU usage|İşlemciyi kullananlar|CPU-Verbrauch|Mayor uso de CPU|Utilisation CPU
+Search by process name|İşlem adında ara|Prozess suchen|Buscar proceso|Rechercher un processus
+Search|Ara|Suchen|Buscar|Chercher
+Process group|İşlem grubu|Prozessgruppe|Grupo de procesos|Groupe de processus
+CPU|İşlemci|CPU|CPU|CPU
+Memory|Bellek|RAM|Memoria|Mémoire
+I/O rate|G/Ç hızı|E/A-Rate|E/S|Débit E/S
+File, network and device transfers|Dosya, ağ ve diğer aygıt okuma ve yazmaları|Datei-, Netzwerk- und Gerätezugriffe|Transferencias de archivos, red y dispositivos|Transferts de fichiers, réseau et périphériques
+View all  →|Tümü  →|Alle  →|Ver todo  →|Tout voir  →
+Processes are grouped by name. Memory shows private working sets. I/O includes network traffic.|Erişilebilen işlemler ada göre gruplanır. Bellek sütunu, işlemlere özel fiziksel belleği gösterir. G/Ç hızına ağ trafiği de dahildir.|Prozesse sind nach Namen gruppiert. RAM zeigt den privaten Arbeitssatz. E/A enthält Netzwerkverkehr.|Procesos agrupados por nombre. Se muestra la memoria física privada. La E/S incluye el tráfico de red.|Processus regroupés par nom. La mémoire affichée est privée. Les E/S incluent le réseau.
+processes|işlem|Prozesse|procesos|processus
+No matching process.|Eşleşen işlem bulunamadı.|Keine Treffer.|Sin coincidencias.|Aucun résultat.
+GPU|Ekran kartı|GPU|GPU|GPU
+Disk|Disk|Datenträger|Disco|Disque
+Stutter you marked|İşaretlediğin takılma|Markierter Ruckler|Tirón marcado|Ralentissement signalé
+load is high|yükü yüksek|unter hoher Last|con carga elevada|en forte charge
+Sample window|Ölçüm aralığı|Zeitraum|Intervalo|Intervalle
+reached the alert level.|kullanımı uyarı eşiğine ulaştı.|hat die Warnschwelle erreicht.|alcanzó el umbral de alerta.|a atteint le seuil d’alerte.
+No measured resource reached the alert level.|Ölçülen kaynaklar yüksek yük eşiğine ulaşmadı.|Keine Warnschwelle erreicht.|Ningún recurso alcanzó el umbral.|Aucun seuil d’alerte atteint.
+reached at least|kullanımı art arda üç ölçümde|erreichte mindestens|alcanzó al menos|a atteint au moins
+for three consecutive readings.|veya üzerindeydi.|bei drei Messungen in Folge.|en tres lecturas seguidas.|sur trois relevés consécutifs.
+Largest private memory use at peak|Bellek zirvesinde en çok özel bellek kullanan uygulama|Höchster privater RAM-Verbrauch|Mayor uso de memoria privada en el pico|Mémoire privée la plus élevée au pic
+High GPU usage is common in games and rendering.|Oyun ve görüntü işleme sırasında yüksek GPU kullanımı beklenebilir.|Hohe GPU-Last ist bei Spielen und Rendering üblich.|La carga alta de GPU es normal al jugar o renderizar.|Une forte charge GPU est courante en jeu et en rendu.
+Busiest physical disk|En yoğun fiziksel disk|Aktivstes Laufwerk|Disco físico más activo|Disque physique le plus sollicité
+Top processes at peak CPU|İşlemci zirvesinde öne çıkanlar|Prozesse bei CPU-Spitzenlast|Procesos durante el pico de CPU|Processus au pic du CPU
+If a background app stays near the top, try lowering its priority in Focus mode and repeat the task.|Arka planda çalışan bir uygulama sürekli üst sıradaysa Odak modunda önceliğini düşürüp aynı işi tekrar dene.|Bleibt eine App oben, senke ihre Priorität im Fokusmodus und wiederhole den Vorgang.|Si una app en segundo plano sigue arriba, baja su prioridad en modo enfoque y repite la tarea.|Si une application reste en tête, baissez sa priorité en mode Focus puis répétez la tâche.
+Sort by memory. Close unused tabs and check the chart again.|Bellek sütununa göre sırala. Kullanmadığın sekmeleri kapattıktan sonra bellek grafiğinde düşüş olup olmadığına bak.|Nach RAM sortieren, ungenutzte Tabs schließen und das Diagramm prüfen.|Ordena por memoria, cierra pestañas que no uses y revisa el gráfico.|Triez par mémoire, fermez les onglets inutilisés et vérifiez le graphique.
+Try a lower frame rate cap or graphics quality and measure the same scene again.|Oyun takılıyorsa kare hızı sınırını veya grafik kalitesini düşürüp aynı sahnede tekrar ölç.|Bildrate oder Grafikqualität senken und dieselbe Szene erneut messen.|Reduce el límite de FPS o la calidad gráfica y vuelve a medir la misma escena.|Réduisez la limite d’images par seconde ou la qualité graphique et mesurez la même scène.
+Pause any downloads or copies and compare disk activity. I/O also includes network traffic.|Devam eden bir indirme veya kopyalama varsa duraklatıp disk etkinliğini karşılaştır. G/Ç sütununda ağ trafiği de bulunur.|Downloads oder Kopien pausieren und die Laufwerkslast vergleichen. E/A umfasst auch das Netzwerk.|Pausa las descargas o copias y compara la actividad del disco. La E/S incluye la red.|Suspendez les téléchargements ou copies et comparez le disque. Les E/S incluent le réseau.
+Brief stutters can fall between samples. Mark another one and compare the top processes.|Kısa takılmalar iki ölçüm arasına denk gelebilir. Tekrarlarsa yeniden işaretleyip aynı işlemin öne çıkıp çıkmadığını karşılaştır.|Kurze Ruckler können zwischen Messungen liegen. Markiere den nächsten und vergleiche die Prozesse.|Los tirones breves pueden pasar entre muestras. Marca otro y compara los procesos.|Les à-coups brefs peuvent survenir entre deux mesures. Signalez le suivant et comparez les processus.
+Nabız 1.3  •  Session report|Nabız 1.3  •  Oturum raporu|Nabız 1.3  •  Sitzungsbericht|Nabız 1.3  •  Informe de sesión|Nabız 1.3  •  Rapport de session
+Values show peaks up to 30 seconds before each event. Concurrent activity alone cannot identify the cause.|Değerler, olaydan önceki en fazla 30 saniyenin en yüksek ölçümleridir. Eşzamanlı yük, takılmanın nedenini tek başına göstermez.|Spitzenwerte der letzten 30 Sekunden vor dem Ereignis. Gleichzeitige Last belegt keine Ursache.|Picos de hasta 30 segundos antes del evento. La actividad simultánea no demuestra la causa.|Pics sur les 30 secondes précédant l’événement. Une activité simultanée ne prouve pas la cause.
+Startup|Başlangıç|Autostart|Inicio|Démarrage
+Manage in Windows|Windows’ta yönet|In Windows öffnen|Abrir en Windows|Gérer dans Windows
+Search apps or publishers|Uygulama veya yayıncı ara|App oder Anbieter suchen|Buscar app o editor|Rechercher une application ou un éditeur
+Unknown|Belirtilmemiş|Unbekannt|Sin datos|Inconnu
+Desktop apps are sorted by estimated install size. Open Windows to manage or uninstall them.|Masaüstü uygulamaları kurulum kayıtlarındaki tahmini boyuta göre sıralanır. Eksik kayıtları görmek veya bir programı kaldırmak için Windows’ta yönet’i seç.|Desktop-Apps nach geschätzter Größe. Verwaltung und Deinstallation erfolgen in Windows.|Aplicaciones de escritorio por tamaño estimado. Gestiona o desinstala desde Windows.|Applications de bureau par taille estimée. Ouvrez Windows pour les gérer ou les désinstaller.
+Minimize|Simge durumuna küçült|Minimieren|Minimizar|Réduire
+Resize|Boyutu değiştir|Größe ändern|Cambiar tamaño|Redimensionner
+Close|Kapat|Schließen|Cerrar|Fermer
+Nabız is already open. Select it on the taskbar.|Nabız zaten açık. Görev çubuğundan pencereye dönebilirsin.|Nabız ist bereits geöffnet. Wähle es in der Taskleiste.|Nabız ya está abierto. Selecciónalo en la barra de tareas.|Nabız est déjà ouvert. Sélectionnez-le dans la barre des tâches.
+Nabız could not start.\n|Nabız çalıştırılamadı.\n|Nabız konnte nicht starten.\n|No se pudo iniciar Nabız.\n|Impossible de démarrer Nabız.\n
+Overview|Genel bakış|Übersicht|Resumen|Vue d’ensemble
+Cleanup|Temizlik|Bereinigung|Limpieza|Nettoyage
+Focus mode|Odak modu|Fokusmodus|Modo enfoque|Mode Focus
+Applications|Uygulamalar|Anwendungen|Aplicaciones|Applications
+Event log|Olay kaydı|Ereignisse|Eventos|Événements
+About|Hakkında|Über Nabız|Acerca de|À propos
+Disk map|Disk haritası|Speicherbelegung|Mapa del disco|Carte du disque
+Duplicates|Kopya bulucu|Duplikate|Duplicados|Doublons
+Waiting for first sample|İlk örnek bekleniyor|Erste Messung steht aus|Esperando muestra|Première mesure en attente
+Wait for the file operation to finish before closing.|Dosya işlemi tamamlandıktan sonra pencereyi kapatabilirsin.|Warte vor dem Schließen auf den Dateivorgang.|Espera a que termine la operación antes de cerrar.|Attendez la fin de l’opération avant de fermer.
+Some priorities could not be restored. You may need to restart those apps. Exit anyway?|Bazı işlemlerin önceliği geri alınamadı. İlgili uygulamaları yeniden başlatmak gerekebilir. Yine de çıkılsın mı?|Einige Prioritäten konnten nicht zurückgesetzt werden. Apps ggf. neu starten. Trotzdem beenden?|Algunas prioridades no se restauraron. Puede que debas reiniciar las apps. ¿Salir?|Certaines priorités n’ont pas été rétablies. Un redémarrage des applications peut être requis. Quitter ?
+Live monitoring|Canlı izleme|Live-Messung|Monitor en vivo|Suivi en direct
+Preparing data|Veriler hazırlanıyor|Daten werden geladen|Preparando datos|Préparation
+Mark stutter|Takılmayı işaretle|Ruckler markieren|Marcar tirón|Signaler un à-coup
+Log peak readings from the last 30 seconds|Son 30 saniyedeki en yüksek değerleri olay kaydına ekle|Spitzenwerte der letzten 30 Sekunden speichern|Registrar picos de los últimos 30 segundos|Enregistrer les pics des 30 dernières secondes
+Waiting for a fresh sample. Try again in a few seconds.|Güncel ölçüm bekleniyor. Birkaç saniye sonra yeniden dene.|Neue Messung ausstehend. Versuche es gleich erneut.|Esperando una muestra. Vuelve a intentarlo en unos segundos.|En attente d’une nouvelle mesure. Réessayez dans quelques secondes.
+Open this page from Windows Settings.|Windows bu ekranı açamadı. Ayarlar uygulamasından ilgili bölümü açabilirsin.|Öffne die Seite in den Windows-Einstellungen.|Abre la página en Configuración de Windows.|Ouvrez cette page depuis les paramètres Windows.
+Choose an accessible local drive or folder.|Erişilebilir bir yerel disk veya klasör seç.|Wähle ein lokales Laufwerk oder einen Ordner.|Elige un disco o carpeta local accesible.|Sélectionnez un disque ou dossier local accessible.
+Cannot scan links, offline folders or protected locations.|Bağlantı, çevrimdışı klasör veya korunan konum taranamaz.|Links, Offline-Ordner und geschützte Orte sind ausgeschlossen.|No se pueden analizar enlaces ni carpetas sin conexión o protegidas.|Les liens et dossiers hors ligne ou protégés sont exclus.
+Cancel|İptal et|Abbrechen|Cancelar|Annuler
+Calculating sizes|Boyutlar hesaplanıyor|Größen werden berechnet|Calculando tamaños|Calcul des tailles
+Choose folder|Klasör seç|Ordner wählen|Elegir carpeta|Choisir un dossier
+Choose a drive or folder. Larger tiles represent larger items.|Taramak istediğin diski veya klasörü seç. Büyük alanlar haritada daha geniş görünür.|Wähle einen Ordner oder ein Laufwerk. Große Kacheln zeigen große Elemente.|Elige un disco o carpeta. Las áreas grandes representan elementos de mayor tamaño.|Choisissez un disque ou un dossier. Les grandes cases indiquent les éléments volumineux.
+free  /|boş  /|frei  /|libres  /|libres  /
+This scan reads file details and sizes. Links, protected and offline items may be skipped.|Tarama yalnızca boyutları ve dosya bilgilerini okur. Korumalı alanlar, çevrimdışı dosyalar ve bağlantılar atlanabilir.|Die Suche liest Dateidaten und Größen. Links, geschützte und Offline-Elemente können entfallen.|Se leen datos y tamaños. Pueden omitirse enlaces, elementos protegidos o sin conexión.|Seuls les détails et tailles sont lus. Certains liens et éléments protégés ou hors ligne peuvent être ignorés.
+Up one level|Üst klasör|Nach oben|Subir nivel|Dossier parent
+items skipped|öğe atlandı|übersprungen|omitidos|ignorés
+•   Scan limit reached|•   Tarama sınırına ulaşıldı|•   Suchlimit erreicht|•   Límite alcanzado|•   Limite atteinte
+Contents|Klasör içeriği|Inhalt|Contenido|Contenu
+Largest 100|En büyük 100|Top 100|100 mayores|Top 100
+File types|Dosya türleri|Dateitypen|Tipos de archivo|Types de fichiers
+No extension|Uzantısız|Ohne Endung|Sin extensión|Sans extension
+•   100 largest files|•   En büyük 100 dosya|•   100 größte Dateien|•   100 archivos más grandes|•   100 plus gros fichiers
+No items in this view.|Bu görünümde listelenecek içerik yok.|Keine Elemente in dieser Ansicht.|Esta vista está vacía.|Aucun élément à afficher.
+Other|Diğer|Sonstiges|Otros|Autres
+The map compares logical sizes. Compression and hard links can change the actual space used.|Harita bu görünümdeki mantıksal boyutları karşılaştırır. Sıkıştırma ve sabit bağlantılar nedeniyle diskte ayrılan alan farklı olabilir.|Die Karte zeigt logische Größen. Komprimierung und Hardlinks können den Platzbedarf ändern.|El mapa usa tamaños lógicos. La compresión y los enlaces físicos pueden alterar el espacio real.|La carte compare les tailles logiques. La compression et les liens physiques peuvent modifier l’espace utilisé.
+Move to Recycle Bin|Geri Dönüşüm Kutusu’na taşı|In den Papierkorb|Enviar a papelera|Mettre à la corbeille
+Recycle file|Dosyayı kutuya taşı|Datei verschieben|Enviar a la papelera|Déplacer le fichier
+· Move this file to the Recycle Bin?\nSpace is reclaimed when the bin is emptied.|boyutundaki bu dosya Geri Dönüşüm Kutusu’na taşınsın mı?\nAlan, kutu boşaltıldığında serbest kalır.|· Datei in den Papierkorb verschieben?\nSpeicherplatz wird beim Leeren frei.|· ¿Enviar a la papelera?\nEl espacio se libera al vaciarla.|· Mettre à la corbeille ?\nL’espace sera libéré une fois la corbeille vidée.
+Move unconfirmed. The file may have changed or be in use. Check the location and scan again.|Taşıma doğrulanamadı. Dosya değişmiş veya kullanımda olabilir. Konumu kontrol edip tekrar tara.|Verschieben unbestätigt. Datei möglicherweise geändert oder geöffnet. Pfad prüfen und erneut suchen.|No se confirmó el traslado. El archivo podría estar abierto o haber cambiado. Verifica la ruta y vuelve a analizar.|Déplacement non confirmé. Le fichier a pu changer ou être ouvert. Vérifiez son emplacement et relancez l’analyse.
+File moved to the Recycle Bin. You can restore it in Windows.|Dosya Geri Dönüşüm Kutusu’na taşındı. Gerekirse Windows’tan geri yükleyebilirsin.|Datei im Papierkorb. Du kannst sie in Windows wiederherstellen.|Archivo en la papelera. Puedes restaurarlo en Windows.|Fichier dans la corbeille. Vous pouvez le restaurer dans Windows.
+Show in folder|Konumu aç|Im Ordner zeigen|Ver en carpeta|Voir le dossier
+View only. This file may be protected, changed, linked or in use.|Bu dosya yalnızca incelenebilir. Korumalı, değişmiş, bağlantılı veya kullanımda olabilir.|Nur Ansicht. Die Datei ist eventuell geschützt, geändert, verknüpft oder geöffnet.|Solo lectura. El archivo puede estar protegido, modificado, enlazado o en uso.|Lecture seule. Ce fichier peut être protégé, modifié, lié ou ouvert.
+The file is no longer here.|Dosya artık bu konumda değil.|Datei nicht mehr vorhanden.|El archivo ya no está aquí.|Ce fichier n’est plus ici.
+Unable to open this location.|Konum açılamadı.|Ort kann nicht geöffnet werden.|No se pudo abrir la ubicación.|Impossible d’ouvrir cet emplacement.
+Select a local folder|Taranacak yerel klasörü seç|Lokalen Ordner wählen|Elige una carpeta local|Choisissez un dossier local
+Cannot read this location. Select another drive or folder.|Konum okunamadı. Erişilebilir bir yerel klasör veya sürücü seç.|Ort nicht lesbar. Anderen Ordner oder anderes Laufwerk wählen.|No se puede leer. Elige otro disco o carpeta.|Emplacement illisible. Choisissez un autre disque ou dossier.
+Start focus|Odak modunu aç|Fokus starten|Activar enfoque|Activer Focus
+Focus is on|Odak modu açık|Fokus aktiv|Enfoque activo|Focus actif
+Manage background load|Arka plan yükünü yönet|Hintergrundlast steuern|Gestiona la carga en segundo plano|Gérer la charge en arrière-plan
+processes at lower priority. Normal priority returns when you stop Focus or exit Nabız normally.|işlem için öncelik düşürüldü. Modu kapattığında veya Nabız’dan normal şekilde çıktığında eski öncelik geri yüklenir.|Prozesse mit niedrigerer Priorität. Beende den Fokusmodus oder Nabız regulär, um sie zurückzusetzen.|procesos con menor prioridad. Se restaura al desactivar el enfoque o cerrar Nabız normalmente.|processus à priorité réduite. Elle sera rétablie à la fin du mode ou à la fermeture normale de Nabız.
+Choose apps to run in the background. Nabız temporarily lowers their normal CPU priority by one level.|Oyun oynarken veya çalışırken arka planda kalacak uygulamaları seç. Nabız bu uygulamaların normal işlemci önceliğini geçici olarak bir kademe düşürür.|Wähle Hintergrund-Apps. Nabız senkt ihre normale CPU-Priorität vorübergehend um eine Stufe.|Elige apps en segundo plano. Nabız baja temporalmente un nivel su prioridad normal de CPU.|Sélectionnez les applications en arrière-plan. Nabız réduit temporairement leur priorité normale d’un niveau.
+Refresh|Yenile|Aktualisieren|Actualizar|Actualiser
+Supported running apps|Desteklenen açık uygulamalar|Aktive unterstützte Apps|Apps activas compatibles|Applications actives compatibles
+Only running processes with normal priority are affected. They may respond more slowly, including voice and streaming apps.|Yalnızca modu açtığın anda çalışan ve normal önceliğe sahip işlemler etkilenir. Seçilen uygulamalar daha yavaş yanıt verebilir. Görüşme veya yayın için kullandığın uygulamaları seçmeden önce bunu dikkate al.|Nur laufende Prozesse mit normaler Priorität sind betroffen. Auch Anruf- und Streaming-Apps können langsamer reagieren.|Afecta a procesos activos de prioridad normal. Pueden responder más despacio, incluso en llamadas o emisiones.|Seuls les processus actifs à priorité normale sont concernés. Les appels et diffusions peuvent aussi ralentir.
+Gaming settings|Oyun ayarlarını aç|Spieleinstellungen|Ajustes de juego|Paramètres de jeu
+Review Windows gaming settings.|Windows’un oyun ayarlarını incele.|Windows-Spieleinstellungen prüfen.|Revisa los ajustes de juego de Windows.|Vérifiez les paramètres de jeu Windows.
+processes)|işlem)|Prozesse)|procesos)|processus)
+Waiting for the first reading.|İlk ölçüm bekleniyor.|Warte auf erste Messung.|Esperando la primera medición.|En attente de la première mesure.
+No supported app is running. Open a browser, Discord, Steam or Spotify and refresh.|Desteklenen bir uygulama açık görünmüyor. Chrome, Brave, Firefox, Discord, Steam veya Spotify açtıktan sonra listeyi yenileyebilirsin.|Keine unterstützte App aktiv. Öffne einen Browser, Discord, Steam oder Spotify und aktualisiere die Liste.|No hay apps compatibles abiertas. Abre un navegador, Discord, Steam o Spotify y actualiza.|Aucune application compatible active. Ouvrez un navigateur, Discord, Steam ou Spotify et actualisez.
+Focus stopped. Running process priorities were checked.|Odak modu kapatıldı. Çalışmaya devam eden işlemlerin öncelikleri kontrol edildi.|Fokus beendet. Prozessprioritäten geprüft.|Enfoque desactivado. Prioridades revisadas.|Focus arrêté. Priorités des processus vérifiées.
+priorities could not be restored. Try stopping Focus again.|işlem geri yüklenemedi. Modu tekrar kapatmayı deneyebilirsin.|Prioritäten konnten nicht wiederhergestellt werden. Versuche es erneut.|prioridades sin restaurar. Vuelve a desactivar el enfoque.|priorités non rétablies. Essayez à nouveau de désactiver Focus.
+Temporarily lower CPU priority for these apps?\n\n|Şu uygulamaların normal işlemci önceliği geçici olarak düşürülsün mü?\n\n|CPU-Priorität dieser Apps vorübergehend senken?\n\n|¿Reducir temporalmente la prioridad de estas apps?\n\n|Réduire temporairement la priorité de ces applications ?\n\n
+\n\nStopping Focus restores the original priority.|\n\nModu kapatınca değişiklik geri alınır.|\n\nBeim Beenden wird die Priorität wiederhergestellt.|\n\nLa prioridad se restaura al desactivar el enfoque.|\n\nLa priorité sera rétablie à la fin du mode.
+processes temporarily set to lower priority.|işlemin önceliği geçici olarak düşürüldü.|Prozesse vorübergehend herabgestuft.|procesos con prioridad reducida temporalmente.|processus à priorité temporairement réduite.
+No eligible process with normal priority found.|Değiştirilebilecek normal öncelikli işlem bulunamadı.|Kein geeigneter Prozess mit normaler Priorität gefunden.|No se encontró ningún proceso apto con prioridad normal.|Aucun processus éligible à priorité normale.
+Inaccessible|Erişilemeyen|Nicht zugänglich|Sin acceso|Inaccessibles
+processes skipped.|işlem atlandı.|Prozesse übersprungen.|procesos omitidos.|processus ignorés.
+Apps at sign-in|Oturum açıldığında çalışanlar|Apps bei der Anmeldung|Al iniciar sesión|Applications à la connexion
+Disable rarely used apps in Windows Settings. The list refreshes when you return.|Seyrek kullandığın uygulamaların otomatik açılışını Windows Ayarları’ndan kapatabilirsin. Nabız’a döndüğünde liste yenilenir.|Deaktiviere selten genutzte Apps in Windows. Die Liste wird bei der Rückkehr aktualisiert.|Desactiva apps que usas poco en Windows. La lista se actualiza al volver.|Désactivez les applications peu utilisées dans Windows. La liste s’actualise à votre retour.
+Enabled|Etkin|Aktiviert|Activado|Activé
+Disabled|Devre dışı|Deaktiviert|Desactivado|Désactivé
+No Run entries for this account.|Bu hesapta Run kaydı bulunamadı.|Keine Run-Einträge für dieses Konto.|No hay entradas Run en esta cuenta.|Aucune entrée Run pour ce compte.
+Unable to read entries. Check Windows Settings.|Liste okunamadı. Windows Ayarları’ndan inceleyebilirsin.|Liste nicht lesbar. Prüfe die Windows-Einstellungen.|No se pudo leer la lista. Revisa la configuración de Windows.|Liste illisible. Consultez les paramètres Windows.
+Only Run entries for this account are listed. See Windows for other startup sources.|Bu liste kullanıcı hesabının Run kayıtlarıyla sınırlı. Paketli uygulamalar ve diğer başlangıç kaynakları için Windows’taki listeyi kullan.|Nur Run-Einträge dieses Kontos. Weitere Autostartquellen findest du in Windows.|Solo se muestran entradas Run de esta cuenta. Consulta otras fuentes en Windows.|Seules les entrées Run de ce compte sont listées. Consultez Windows pour les autres sources.
+Your markers and three consecutive high readings appear here. Each card shows peaks over the preceding 30 seconds. Up to 100 events are kept per session.|İşaretlediğin anlar ve art arda üç ölçümde yüksek kalan kaynaklar burada görünür. Her kart önceki 30 saniyeye kadar ölçülen en yüksek değerleri gösterir. Son 100 kayıt bu oturumda tutulur.|Hier erscheinen Markierungen und drei hohe Messungen in Folge. Jede Karte zeigt Spitzen der letzten 30 Sekunden. Bis zu 100 Ereignisse pro Sitzung.|Aquí verás tus marcas y tres lecturas altas seguidas. Cada tarjeta muestra picos de los 30 segundos anteriores. Se guardan 100 eventos por sesión.|Vos signaux et trois mesures élevées de suite apparaissent ici. Chaque carte affiche les pics des 30 dernières secondes. Jusqu’à 100 événements par session.
+No events yet|Henüz bir olay yok|Noch keine Ereignisse|Aún no hay eventos|Aucun événement
+Select Mark stutter after a slowdown to review recent measurements and top processes.|Bir yavaşlama hissettiğinde “Takılmayı işaretle” düğmesine bas. O ana yakın ölçümleri ve öne çıkan işlemleri inceleyebilirsin.|Wähle bei einer Verzögerung „Ruckler markieren“, um Messungen und aktive Prozesse zu prüfen.|Pulsa Marcar tirón tras un retraso para revisar las mediciones y los procesos principales.|Après un ralentissement, cliquez sur Signaler un à-coup pour voir les mesures et les processus principaux.
+Live chart  →|Canlı grafiği aç  →|Live-Diagramm  →|Gráfico en vivo  →|Graphique en direct  →
+Concurrent activity alone does not establish the cause. Check apps that repeatedly appear.|Eşzamanlı kullanım, takılmanın nedenini tek başına göstermez. Aynı yük tekrar ediyorsa ilgili uygulamayı kontrol et.|Gleichzeitige Aktivität belegt keine Ursache. Prüfe wiederkehrende Apps.|La actividad simultánea no demuestra la causa. Revisa las apps que se repiten.|Une activité simultanée ne prouve pas la cause. Vérifiez les applications récurrentes.
+Report saved with process names and event times.|Rapor kaydedildi. Rapor, işlem adlarını ve olay saatlerini içerir.|Bericht mit Prozessnamen und Ereigniszeiten gespeichert.|Informe guardado con procesos y horas de eventos.|Rapport enregistré avec les processus et horaires.
+Could not save the report. Choose a different location.|Rapor yazılamadı. Farklı bir konum seçip tekrar dene.|Speichern fehlgeschlagen. Anderen Ort wählen.|No se guardó el informe. Elige otra ubicación.|Enregistrement impossible. Choisissez un autre emplacement.
+Local performance monitor for Windows. Select a resource card to open its detailed chart.|Windows için yerel performans izleyicisi. Sade görünümden bir kaynak kartına tıklayarak ayrıntılı grafiğe geçebilirsin.|Lokale Leistungsanzeige für Windows. Wähle eine Karte für das Detaildiagramm.|Monitor local de Windows. Pulsa una tarjeta para ver su gráfico detallado.|Moniteur local Windows. Sélectionnez une ressource pour afficher son graphique détaillé.
+Measurements|Ölçüm ve yorumlama|Messungen|Mediciones|Mesures
+Samples every two seconds, stored for 15 minutes. Long gaps reset the chart. Missing values appear as dashes.|İki saniyede bir ölçüm alınır. Son 15 dakika bellekte tutulur. Uzun bir kesintiden sonra grafik yeniden başlar. Eksik ölçümler çizgiyle (—) gösterilir.|Alle zwei Sekunden eine Messung, 15 Minuten Verlauf. Lange Pausen setzen das Diagramm zurück. Striche zeigen fehlende Werte.|Muestras cada dos segundos durante 15 minutos. Las pausas largas reinician el gráfico. Los guiones indican datos ausentes.|Mesures toutes les deux secondes pendant 15 minutes. Une longue pause réinitialise le graphique. Les tirets indiquent des données manquantes.
+Alert thresholds|Uyarı eşikleri|Warnschwellen|Umbrales de alerta|Seuils d’alerte
+CPU 85%, memory 90%, GPU and disk 95%. Three consecutive high readings trigger an event, at most once per minute per resource. Storage alerts start below 10% free.|İşlemci %85, bellek %90, ekran kartı ve disk %95. Art arda üç yüksek ölçüm bir olay oluşturur. Aynı kaynakta yeni uyarılar arasında en az bir dakika vardır. %10’dan az boş alan depolama önerisini tetikler.|CPU 85 %, RAM 90 %, GPU und Laufwerk 95 %. Drei hohe Messungen lösen je Ressource höchstens eine Meldung pro Minute aus. Warnung unter 10 % freiem Platz.|CPU 85 %, memoria 90 %, GPU y disco 95 %. Tres mediciones altas seguidas generan como máximo un aviso por minuto y recurso. Alerta con menos del 10 % libre.|CPU 85 %, mémoire 90 %, GPU et disque 95 %. Trois mesures élevées de suite déclenchent au plus une alerte par minute et par ressource. Alerte sous 10 % d’espace libre.
+Hardware|Donanım bilgisi|Hardware|Hardware|Matériel
+Uses the first supported NVIDIA GPU and temperature sensor, otherwise the busiest Windows GPU engine. Disk activity shows the busiest disk and throughput covers all drives.|Destekleniyorsa ilk NVIDIA kartının kullanım ve sıcaklık sensörleri okunur. Diğer sistemlerde Windows’un en yoğun GPU motoru gösterilir. Disk kullanımı en yoğun fiziksel diske, aktarım hızı tüm disklere aittir.|Erste unterstützte NVIDIA-GPU mit Temperatur oder aktivste Windows-GPU-Engine. Aktivität des stärksten Laufwerks und Gesamtdurchsatz aller Laufwerke.|Primera GPU NVIDIA compatible con temperatura o motor GPU más activo de Windows. Actividad del disco más ocupado y velocidad total.|Première carte NVIDIA compatible et température, sinon moteur GPU Windows le plus actif. Activité du disque le plus sollicité et débit de tous les disques.
+Readings and events stay in memory until you close Nabız. You can export events locally. Language and folder exclusions are saved on this PC.|Ölçümler ve olaylar Nabız kapanana kadar bellekte tutulur. Raporu kaydedebilirsin. Dil ve klasör koruma tercihlerin bu bilgisayarda saklanır.|Messungen und Ereignisse bleiben bis zum Beenden im RAM. Export lokal möglich. Sprache und Ausnahmen bleiben auf diesem PC.|Medidas y eventos en memoria hasta cerrar Nabız. Puedes exportarlos. El idioma y las exclusiones se guardan en el equipo.|Mesures et événements en mémoire jusqu’à la fermeture. Export local possible. Langue et exclusions sont enregistrées sur ce PC.
+min|dk|Min.|min|min
+Now|Şimdi|Jetzt|Ahora|Maintenant
+Browsers|Tarayıcılar|Browser|Navegadores|Navigateurs
+Protected folders|Korunan klasörler|Geschützte Ordner|Carpetas protegidas|Dossiers protégés
+Protection settings could not be read. File operations are disabled.|Koruma ayarları okunamadı. Dosya işlemleri devre dışı.|Schutzliste nicht lesbar. Dateiaktionen deaktiviert.|No se leyó la protección. Acciones desactivadas.|Protection illisible. Opérations désactivées.
+{0}+ days|{0}+ gün|{0}+ Tage|{0}+ días|{0}+ jours
+Close your browser before scanning. Only old JavaScript and WebAssembly code cache files are eligible. Cookies, history and passwords are kept.|Taramadan önce tarayıcıyı kapat. Yalnızca eski JavaScript ve WebAssembly kod önbelleği taranır. Çerezler, geçmiş ve parolalar korunur.|Schließe den Browser. Nur alter JavaScript- und WebAssembly-Codecache wird geprüft. Cookies, Verlauf und Passwörter bleiben erhalten.|Cierra el navegador. Solo se revisa caché de código JavaScript y WebAssembly antigua. Se conservan cookies, historial y contraseñas.|Fermez le navigateur. Seul l’ancien cache de code JavaScript et WebAssembly est analysé. Cookies, historique et mots de passe sont conservés.
+Code cache|Kod önbelleği|Codecache|Caché de código|Cache de code
+Open browsers are skipped. Select files after reviewing the results.|Açık tarayıcılar atlanır. Sonuçları inceleyip dosya seçebilirsin.|Offene Browser werden übersprungen. Prüfe die Ergebnisse vor der Auswahl.|Se omiten navegadores abiertos. Revisa los archivos antes de elegir.|Les navigateurs ouverts sont ignorés. Vérifiez les fichiers avant de choisir.
+No local profile|Yerel profil bulunamadı|Kein lokales Profil|Sin perfil local|Aucun profil local
+Browser running · skipped|Tarayıcı açık · atlandı|Browser läuft · übersprungen|Abierto · omitido|Ouvert · ignoré
+Protect folder|Klasörü koru|Ordner schützen|Proteger carpeta|Protéger un dossier
+These folders and their subfolders are excluded from cleanup and duplicate searches. The disk map keeps them read-only. Your list is stored on this PC.|Bu klasörler ve alt klasörleri temizlik ve kopya aramalarının dışında tutulur. Disk haritasında salt okunur görünür. Liste bu bilgisayarda saklanır.|Diese Ordner und Unterordner sind von Bereinigung und Duplikatsuche ausgeschlossen. Die Karte erlaubt nur Lesezugriff. Die Liste bleibt auf diesem PC.|Se excluyen estas carpetas y subcarpetas de limpieza y búsqueda. Son de solo lectura en el mapa. La lista se guarda en el equipo.|Ces dossiers et sous-dossiers sont exclus du nettoyage et des doublons. Lecture seule sur la carte. Liste enregistrée sur ce PC.
+Remove protection|Korumayı kaldır|Schutz aufheben|Quitar protección|Retirer la protection
+Continue?|Devam edilsin mi?|Fortfahren?|¿Continuar?|Continuer ?
+No folders added|Henüz klasör eklenmedi|Keine Ordner|Sin carpetas|Aucun dossier
+Could not save settings.|Ayarlar kaydedilemedi.|Einstellungen nicht gespeichert.|No se guardaron los ajustes.|Échec de l’enregistrement.
+Checking the original again…|Korunan dosya denetleniyor…|Original wird geprüft…|Verificando el original…|Vérification de l’original…
+Checking file sizes…|Boyutlar kontrol ediliyor…|Größen werden geprüft…|Revisando tamaños…|Vérification des tailles…
+Comparing contents|İçerikler karşılaştırılıyor|Inhaltsvergleich|Comparando contenido|Comparaison du contenu
+This folder is protected.|Bu klasör koruma altında.|Dieser Ordner ist geschützt.|Carpeta protegida.|Ce dossier est protégé.
+Find copies|Kopyaları bul|Duplikate suchen|Buscar copias|Chercher
+Find identical files|Aynı içeriğe sahip dosyaları bul|Identische Dateien finden|Busca archivos idénticos|Rechercher les fichiers identiques
+All sizes|Tüm boyutlar|Alle Größen|Todos|Toutes tailles
+Choose a folder. Files of the same size are compared locally, byte by byte. Protected files, hard links and empty files are skipped.|Bir klasör seç. Aynı boyuttaki dosyalar bu cihazda bayt bayt karşılaştırılır. Korumalı dosyalar, sabit bağlantılar ve boş dosyalar atlanır.|Wähle einen Ordner. Gleich große Dateien werden lokal byteweise verglichen. Geschützte und leere Dateien sowie Hardlinks werden übersprungen.|Elige una carpeta. Se comparan localmente los archivos del mismo tamaño, byte a byte. Se omiten enlaces físicos y archivos protegidos o vacíos.|Choisissez un dossier. Les fichiers de même taille sont comparés localement octet par octet. Les fichiers protégés ou vides et les liens physiques sont ignorés.
+No matching files|Eşleşen dosya bulunamadı|Keine Treffer|Sin coincidencias|Aucune correspondance
+{0} groups · {1} in extra copies|{0} grup · Fazladan kopyalar {1}|{0} Gruppen · {1} in Kopien|{0} grupos · {1} en copias|{0} groupes · {1} de copies
+Compared {0} files · {1} skipped|{0} dosya karşılaştırıldı · {1} öğe atlandı|{0} Dateien verglichen · {1} übersprungen|{0} archivos comparados · {1} omitidos|{0} fichiers comparés · {1} ignorés
+Partial scan. Choose a smaller folder.|Kısmi tarama. Daha küçük bir klasör seç.|Teilsuche. Kleineren Ordner wählen.|Análisis parcial. Elige una carpeta menor.|Analyse partielle. Choisissez un dossier plus petit.
+Review|İncele|Prüfen|Revisar|Examiner
+{0} files · {1} each|{0} dosya · Her biri {1}|{0} Dateien · je {1}|{0} archivos · {1} cada uno|{0} fichiers · {1} chacun
+All groups|Tüm gruplar|Alle Gruppen|Todos los grupos|Tous les groupes
+Choose the file to keep. You can then move other copies to the Recycle Bin one at a time.|Önce saklayacağın dosyayı seç. Diğer kopyaları tek tek Geri Dönüşüm Kutusu’na taşıyabilirsin.|Wähle die Datei zum Behalten. Weitere Kopien kannst du einzeln in den Papierkorb verschieben.|Elige el archivo que quieres conservar. Luego envía las demás copias a la papelera de una en una.|Choisissez le fichier à garder. Déplacez ensuite les autres copies une par une vers la corbeille.
+Keeping|Korunuyor|Behalten|Conservar|Conservé
+Keep this one|Bunu koru|Behalten|Conservar|Garder
+File {0} of {1}|Dosya {0} / {1}|Datei {0} von {1}|Archivo {0} de {1}|Fichier {0} sur {1}
+Scan cancelled.|Tarama iptal edildi.|Suche abgebrochen.|Análisis cancelado.|Analyse annulée.
+Cannot read the folder. Choose another location.|Klasör okunamadı. Başka bir konum seç.|Ordner nicht lesbar. Anderen Ort wählen.|Carpeta inaccesible. Elige otra ubicación.|Dossier illisible. Choisissez un autre emplacement.
+Keep this file|Bu dosya korunacak|Diese Datei behalten|Conservar este archivo|Garder ce fichier
+Copy moved to the Recycle Bin. The original was kept.|Kopya kutuya taşındı. Seçtiğin dosya korundu.|Kopie im Papierkorb. Original behalten.|Copia en la papelera. Se conservó el original.|Copie à la corbeille. Original conservé.
+Cancelled.|İptal edildi.|Abgebrochen.|Cancelado.|Annulé.
+Could not verify both files. Scan again.|İki dosya doğrulanamadı. Yeniden tara.|Dateien nicht bestätigt. Erneut suchen.|No se verificaron ambos archivos. Repite el análisis.|Vérification impossible. Relancez l’analyse.
+Language|Dil|Sprache|Idioma|Langue
+Low disk space|Disk alanı azalıyor|Wenig Speicherplatz|Poco espacio en disco|Espace disque faible
+See what takes up space.|Nelerin yer kapladığını görebilirsin.|Prüfe die Speicherbelegung.|Revisa qué ocupa espacio.|Identifiez les fichiers volumineux.
+View disk map|Disk haritasına git|Belegung ansehen|Ver mapa del disco|Voir la carte du disque
+Scan again|Yeniden tara|Erneut suchen|Repetir análisis|Relancer
+files (|dosya (|Dateien (|archivos (|fichiers (
+Checking the system|Sistem inceleniyor|Systemprüfung|Revisando sistema|Analyse du système
+Waiting for readings|Veri bekleniyor|Warte auf Messwerte|Esperando datos|En attente
+Total read|Toplam okuma|Lesen gesamt|Lectura total|Lecture totale
+. Total read|. Toplam okuma|. Lesen gesamt|. Lectura total|. Lecture totale
+, write|, yazma|, Schreiben|, escritura|, écriture
+Installed apps|Kurulu uygulamalar|Installierte Apps|Apps instaladas|Applis installées
+apps|uygulama|Apps|apps|applications
+Scan drive|Diski tara|Laufwerk prüfen|Analizar disco|Analyser le disque
+New location|Yeni konum|Anderer Ort|Otra ubicación|Autre emplacement
+•   Scan|•   Taramada|•   Suche|•   Análisis|•   Analyse
+files   •|dosya   •|Dateien   •|archivos   •|fichiers   •
+Stop focus|Odak modunu kapat|Fokus beenden|Desactivar enfoque|Arrêter Focus
+Windows Game Mode|Windows Oyun Modu|Windows-Spielmodus|Modo de juego de Windows|Mode Jeu Windows
+Check in Windows|Windows’ta kontrol et|In Windows prüfen|Ver en Windows|Vérifier sous Windows
+Save report|Raporu kaydet|Bericht speichern|Guardar informe|Enregistrer
+Save session report|Oturum raporunu kaydet|Sitzungsbericht speichern|Guardar informe|Enregistrer le rapport
+Your data|Verilerin|Deine Daten|Tus datos|Vos données
+Text file (*.txt)|Metin dosyası (*.txt)|Textdatei (*.txt)|Archivo de texto (*.txt)|Fichier texte (*.txt)
+Maintenance|Bakım özeti|Wartung|Mantenimiento|Maintenance
+Check {0} usage first|{0} kullanımı yüksek|Zuerst prüfen · {0}|Primero revisa el uso de {0}|Priorité à vérifier · {0}
+Review space on {0}|{0} sürücüsünde boş alan az|Wenig Platz auf {0}|Queda poco espacio en {0}|Peu d’espace sur {0}
+Some readings are missing|Bazı veriler eksik|Einige Daten fehlen|Faltan algunos datos|Données incomplètes
+No sustained overload or low space|Yük ve boş alan normal|Last und Speicherplatz im Normalbereich|Carga y espacio dentro de lo normal|Charge et espace libre dans la norme
+Free space since last check  {0}|Önceki kontrole göre boş alan  {0}|Freier Platz seit letzter Prüfung  {0}|Cambio de espacio libre  {0}|Évolution de l’espace libre  {0}
+{0}  ·  {1} free of {2}  ({3})|{0}  ·  {2} içinde {1} boş  ({3})|{0}  ·  {1} von {2} frei  ({3})|{0}  ·  {1} libres de {2}  ({3})|{0}  ·  {1} libres sur {2}  ({3})
+{0}  ·  {1} consecutive high readings|{0}  ·  Art arda {1} yüksek ölçüm|{0}  ·  {1} hohe Messwerte in Folge|{0}  ·  {1} lecturas altas seguidas|{0}  ·  {1} mesures élevées consécutives
+Not enough readings for all resources|Bazı kaynaklarda yeterli ölçüm yok|Zu wenige Messwerte für einige Ressourcen|Faltan mediciones de algunos recursos|Trop peu de mesures pour certaines ressources
+No sustained high load in recent readings|Son ölçümlerde sürekli yüksek yük görülmedi|Keine anhaltend hohe Last erkannt|Sin carga alta sostenida en las últimas lecturas|Pas de charge élevée prolongée détectée
+Unavailable|Veri alınamadı|Nicht verfügbar|No disponible|Indisponible
+{0} files  ·  {1} to review|{0} dosya  ·  {1} incelenebilir|{0} Dateien  ·  {1} prüfen|{0} archivos  ·  {1} para revisar|{0} fichiers  ·  {1} à examiner
+{0} enabled  ·  {1} disabled  ·  {2} unknown|{0} etkin  ·  {1} devre dışı  ·  {2} belirsiz|{0} aktiv  ·  {1} inaktiv  ·  {2} unbekannt|{0} activos  ·  {1} inactivos  ·  {2} sin datos|{0} actifs  ·  {1} inactifs  ·  {2} inconnus
+Marked  {0}  ·  Known size  {1}|İşaretlenen  {0}  ·  Bilinen boyut  {1}|Markiert  {0}  ·  Bekannte Größe  {1}|Marcadas  {0}  ·  Tamaño conocido  {1}|Sélection  {0}  ·  Taille connue  {1}
+{0} listed  ·  {1} at least 1 GB|{0} uygulama  ·  {1} tanesi en az 1 GB|{0} Apps  ·  {1} ab 1 GB|{0} aplicaciones  ·  {1} de 1 GB o más|{0} applications  ·  {1} de 1 Go ou plus
+Try again after a few seconds.|Birkaç saniye sonra yeniden dene.|Versuche es in wenigen Sekunden erneut.|Vuelve a intentarlo en unos segundos.|Réessayez dans quelques secondes.
+Less than 10% free. Open the map to find large folders.|Boş alan %10’un altında. Büyük klasörleri haritada incele.|Unter 10 % frei. Prüfe große Ordner auf der Karte.|Menos del 10 % libre. Busca carpetas grandes en el mapa.|Moins de 10 % d’espace libre. Repérez les gros dossiers sur la carte.
+All listed drives have at least 10% free.|Listelenen sürücülerin her birinde en az %10 boş alan var.|Mindestens 10 % freier Platz auf allen angezeigten Laufwerken.|Todas las unidades indicadas tienen al menos un 10 % libre.|Chaque disque affiché dispose d’au moins 10 % d’espace libre.
+Compare the chart with what you were doing at the time.|Grafiği o sırada yaptığın işle karşılaştır.|Vergleiche den Verlauf mit deiner Aktivität zu diesem Zeitpunkt.|Compara el gráfico con lo que hacías en ese momento.|Comparez la courbe avec votre activité à ce moment-là.
+Wait for three valid readings, then refresh.|Üç geçerli ölçümden sonra yenile.|Warte auf drei gültige Messwerte und aktualisiere dann.|Espera tres lecturas válidas y actualiza.|Attendez trois mesures valides puis actualisez.
+Three consecutive high readings trigger a warning.|Art arda üç yüksek ölçüm uyarı oluşturur.|Drei hohe Messwerte in Folge lösen eine Warnung aus.|Tres mediciones altas seguidas generan un aviso.|Trois mesures élevées de suite déclenchent une alerte.
+Check folder protection and access.|Klasör korumasını ve erişim izinlerini kontrol et.|Prüfe Ordnerschutz und Zugriff.|Revisa la protección y el acceso a carpetas.|Vérifiez les protections et les droits d’accès des dossiers.
+Partial results. Some items could not be checked.|Sonuçlar eksik. Bazı öğeler kontrol edilemedi.|Teilergebnis. Einige Elemente konnten nicht geprüft werden.|Resultado parcial. Algunos elementos no se pudieron comprobar.|Résultats partiels. Certains éléments n’ont pas pu être vérifiés.
+Review logs and crash dumps before deleting anything.|Günlükleri ve hata dökümlerini silmeden önce incele.|Prüfe Protokolle und Absturzabbilder vor dem Löschen.|Revisa registros y volcados antes de borrar archivos.|Examinez les journaux et les rapports de plantage avant de les supprimer.
+Sizes are estimates. Mark apps you rarely use in the list.|Boyutlar tahminidir. Nadiren kullandığın uygulamaları listede işaretle.|Größen sind Schätzungen. Markiere selten genutzte Apps in der Liste.|Los tamaños son estimados. Marca las aplicaciones que apenas usas.|Les tailles sont estimées. Cochez les applications rarement utilisées.
+Load · last minute|Yük · son 1 dakika|Last · letzte Minute|Carga · último minuto|Charge · dernière minute
+Limit {0} · longest run {1}|Eşik {0} · en uzun seri {1}|Grenze {0} · längste Folge {1}|Umbral {0} · racha máxima {1}|Seuil {0} · série la plus longue {1}
+Read-only check. No changes made.|Sadece inceleme yapıldı. Değişiklik yok.|Nur Prüfung. Keine Änderungen.|Solo análisis. Sin cambios.|Analyse seule. Aucune modification.
+Report saved.|Rapor kaydedildi.|Bericht gespeichert.|Informe guardado.|Rapport enregistré.
+Summary|Özet|Übersicht|Resumen|Résumé
+Details|Ayrıntılar|Details|Detalles|Détails
+Review apps|Listeyi incele|Apps prüfen|Ver aplicaciones|Voir les applis
+Include app names and installed versions in the report|Rapora uygulama adlarını ve kurulu sürümleri ekle|App-Namen und installierte Versionen im Bericht anzeigen|Incluir nombres y versiones instaladas en el informe|Inclure les noms et les versions installées dans le rapport
+Refresh to compare free space with the previous check in this session.|Boş alanı bu oturumdaki önceki kontrolle karşılaştırmak için yenile ve Ayrıntılar’ı aç.|Aktualisiere und öffne die Details, um den freien Platz in dieser Sitzung zu vergleichen.|Actualiza y abre Detalles para comparar el espacio libre con el análisis anterior de esta sesión.|Actualisez et ouvrez Détails pour comparer l’espace libre au contrôle précédent de cette session.
+Tick apps you rarely use. Your choices last for this session and do not uninstall anything.|Nadiren kullandıklarını işaretle. Seçimlerin bu oturumda saklanır. Hiçbir uygulama kaldırılmaz.|Markiere selten genutzte Apps für diese Sitzung. Es wird nichts deinstalliert.|Marca las que apenas usas. La selección dura esta sesión y no desinstala nada.|Cochez les applications rarement utilisées pour cette session. Rien ne sera désinstallé.
+Marked for review  {0}|İncelemek için işaretlenen  {0}|Zur Prüfung markiert  {0}|Marcadas para revisar  {0}|À examiner  {0}
+Rarely used|Nadiren kullanıyorum|Selten genutzt|Uso poco frecuente|Utilisation rare
+Updates|Güncellemeler|Updates|Actualizaciones|Mises à jour
+Check for updates|Güncellemeleri denetle|Nach Updates suchen|Buscar actualizaciones|Vérifier les mises à jour
+Check automatically|Otomatik denetle|Automatisch prüfen|Comprobar automáticamente|Vérifier automatiquement
+Checking for updates…|Güncellemeler denetleniyor…|Updates werden gesucht…|Buscando actualizaciones…|Recherche de mises à jour…
+Update check failed. Try again later.|Sürüm bilgisi alınamadı. Daha sonra tekrar dene.|Prüfung fehlgeschlagen. Versuche es später erneut.|No se pudo comprobar. Inténtalo más tarde.|Échec de la vérification. Réessayez plus tard.
+You have the latest release.|En son sürümü kullanıyorsun.|Die aktuelle Version ist installiert.|Tienes la última versión.|La dernière version est installée.
+Nabız {0} is available|Nabız {0} hazır|Nabız {0} ist verfügbar|Nabız {0} ya está disponible|Nabız {0} est disponible
+Release notes|Sürüm notları|Versionshinweise|Notas de versión|Notes de version
+Checks GitHub on startup and every 12 hours while open. Downloads only when you choose to update.|Açılışta ve uygulama açıkken 12 saatte bir GitHub’dan sürüm bilgisi alınır. Kurulum dosyası yalnızca onayınla indirilir.|Prüft GitHub beim Start und alle 12 Stunden im Betrieb. Download nur nach Zustimmung.|Consulta GitHub al abrir y cada 12 horas mientras se usa. Descarga solo con tu permiso.|Vérifie GitHub au démarrage et toutes les 12 heures pendant l’utilisation. Téléchargement sur demande.
+Downloading and verifying Setup…|Kurulum dosyası indiriliyor ve doğrulanıyor…|Setup wird geladen und geprüft…|Descargando y verificando el instalador…|Téléchargement et vérification du programme d’installation…
+Later|Daha sonra|Später|Más tarde|Plus tard
+Update now|Şimdi güncelle|Jetzt aktualisieren|Actualizar ahora|Mettre à jour
+Finish scanning or file operations before updating.|Güncellemeden önce taramanın veya dosya işleminin bitmesini bekle.|Warte auf den Abschluss der Suche oder des Dateivorgangs.|Espera a que finalice el análisis o la operación con archivos.|Attendez la fin de l’analyse ou du traitement des fichiers.
+Download and verify {0}, then install it and restart Nabız? Unsaved session data will be lost.|{0} indirilip doğrulandıktan sonra kurulsun ve Nabız yeniden açılsın mı? Kaydedilmemiş oturum verileri kaybolacak.|{0} laden, prüfen, installieren und Nabız neu starten? Ungespeicherte Sitzungsdaten gehen verloren.|¿Descargar, verificar e instalar {0} y reiniciar Nabız? Se perderán los datos de sesión sin guardar.|Télécharger, vérifier et installer {0} puis redémarrer Nabız ? Les données de session non enregistrées seront perdues.
+Download or verification failed. Nothing was installed.|İndirme veya doğrulama başarısız. Kurulum başlatılmadı.|Abruf oder Prüfung fehlgeschlagen. Nichts installiert.|Error de descarga o verificación. No se instaló nada.|Échec du téléchargement ou de la vérification. Aucune installation.
+Could not start Setup. Download it from GitHub.|Kurulum başlatılamadı. GitHub’dan indirebilirsin.|Setup konnte nicht starten. Lade es von GitHub herunter.|No se pudo iniciar el instalador. Descárgalo de GitHub.|L’installation n’a pas démarré. Téléchargez le fichier sur GitHub.

@@ -1,0 +1,118 @@
+OK English default
+OK invalid language falls back to English
+OK basic sensors
+OK grouped process usage
+OK private working set
+OK UI language and compact layout en
+OK UI language and compact layout de
+OK UI language and compact layout es
+OK UI language and compact layout fr
+OK UI language and compact layout tr
+OK session reports in all languages
+OK low space opens map without starting scan
+OK high load opens corresponding chart
+OK care ignores brief spikes
+OK care sustained CPU load including threshold
+OK missing reading breaks load streak
+OK measurement gap breaks care streak
+OK care rejects stale samples
+OK care one-minute boundary
+OK unavailable sources are explicit
+OK temporary file enumeration cancellation
+OK ten percent free is not low
+OK drive below ten percent flagged
+OK free-space comparison matches drives
+OK changed drive capacity suppresses delta
+OK startup states and inclusive size threshold
+OK overview opens maintenance privately
+OK care reports and app name opt-in in five languages
+OK report consent checkbox
+OK maintenance opens map without full scan
+OK maintenance points to affected chart
+OK maintenance routes to startup
+OK maintenance routes to installed apps
+OK manual review survives app filtering
+OK unknown sizes excluded from known total
+OK partial scans labelled
+OK care invalidation clears consent
+OK update numerical version order
+OK update rejects equal and older versions
+OK update excludes drafts and previews
+OK strict version tags
+OK fixed update origin
+OK update requires signature and digest
+OK oversized update rejected
+OK limited HTTPS asset redirects
+OK update detached signature
+OK untrusted update signer refused
+OK changed and truncated update rejected
+OK update signature binds version
+OK automatic checks opt-out persisted
+OK five localized notices without automatic download
+OK dismiss update without installing
+OK identical bytes and different names
+OK different final byte, singletons and empty files excluded
+OK minimum duplicate size
+OK requires explicit keeper
+OK keeper cannot be recycled
+OK exclusion persistence and path boundary
+OK exclusions invalidate prior selection
+OK remove folder protection
+OK keeper locked through recycle
+OK recycle verified duplicate only
+OK duplicate restored intact
+OK modified keeper blocked before recycle
+OK duplicate scan cancellation
+OK open browser skipped
+OK code cache allowlist only
+OK cache age filters
+OK browser reopened after scan
+OK cache protection on preview and delete
+OK only selected cache fixture removed
+OK Chrome and Edge numbered profiles at 30 days
+OK skip only the running browser
+OK unreadable exclusions block cleanup
+OK disk recursive total and file count
+OK disk extension view
+OK disk largest nested file
+OK disk type filter
+OK disk partial scan is marked
+OK disk cancel
+OK disk folder blocked
+OK disk protected suffix blocked
+OK disk ordinary file accepted
+OK disk locked file blocked
+OK disk change after preview blocked
+OK disk create test hard link
+OK disk hard link blocked
+OK disk 100000 entries and 64-bit total
+OK disk top 100 on 100000 records
+OK disk top 100 and zero-byte files
+OK disk recycle disposable fixture
+OK disk repeat refused
+OK disk total refreshed only once
+OK disk restore only disposable fixture
+OK disk stale row refused after restore
+OK isolated peak filtered
+OK sustained load recorded once
+OK CPU recommendation
+OK 15 minute history bound
+OK 100 events and 30 second peak
+OK gap clears stale measurements
+OK manual memory diagnosis
+OK live window, timer, navigation, marking, scan and selection
+OK live disk scan, folder, type drill-down and non-destructive preview
+OK live care report and read-only scan
+OK care cancellation preserves last report
+OK care refresh keeps prior comparison
+OK thresholds, allowlist and opt-in
+OK care and cleanup agree on candidates
+OK care excludes protected folders without modifying files
+OK fixture exclusion cleared
+OK unselected file retained
+OK eligible fixture removed once
+OK modified file retained
+OK in-use file retained
+OK outside path rejected
+OK own test priority lowered
+OK own test priority restored
