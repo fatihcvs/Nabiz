@@ -139,7 +139,7 @@ namespace Nabiz
             var include=new CheckBox { Content=Ui.Text(L.T("Include app names in the report"),13,Ui.Muted),IsChecked=false };
             var export=Ui.Button(L.T("Save report"),delegate
             {
-                SaveText(report.Export(before,include.IsChecked==true),"Nabiz-1.5-",L.T("Save report"),L.T("Report saved."));
+                SaveText(report.Export(before,include.IsChecked==true),"Nabiz-1.6-",L.T("Save report"),L.T("Report saved."));
             },"\uE74E");
             actions.Children.Insert(0,Ui.Space(export,0,0,9));
             string accent=report.Concern>=0 ? Ui.Amber:Ui.Mint;

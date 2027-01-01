@@ -16,6 +16,8 @@
 
 <p align="center"><img src="docs/images/overview.png" width="870" alt="Nabız showing processor, memory, graphics and storage charts with sample readings" /></p>
 
+**New in 1.6** · Open **Drivers** or **Software** from the sidebar. Check for updates and select **Update** beside one item.
+
 ## Quick start
 
 1. [Download Nabiz-Setup.exe](https://github.com/fatihcvs/Nabiz/releases/latest/download/Nabiz-Setup.exe) and run it. One installer includes the app and all five languages.
@@ -81,11 +83,15 @@ For old installers, choose a downloads folder on the same screen. Review package
 
 **Installed apps → Uninstall** opens Windows Installer for a recognized MSI product with a matching name. For other programs, choose the app in Windows Settings. Windows handles removal. Return to **Leftovers** and check the exact app folder name. The read-only review looks for direct matches under local and roaming app data, Program Files and ProgramData. It skips protected paths and limits each match to 30,000 entries. Shared files or personal settings may remain.
 
-### Check for driver updates
+### Update a driver or desktop app
 
-Open **Applications → Drivers** or **Diagnostics → Hardware → Drivers**. The local list shows device names, providers, versions and driver dates reported by Windows. Use **Check drivers** to ask the configured Windows Update service for available, visible driver updates. You can use other tabs while the search runs.
+**Drivers → Check drivers** lists visible driver offers from the Windows Update service configured on this PC. The installed driver list works offline. A driver offered as optional can be older than your installed driver. Only choose a driver you need. Use **Update** on its row to request administrator approval. A separate instance checks the same offer and revision again, presents any new terms and asks Windows to download and install only that package. It will report if a restart is required. Nabız never requests an automatic restart. Beta drivers and offers identified as BIOS or firmware are left to Windows. The inventory reads the active device version when available. **Driver recovery** links to update history and Device Manager, where Windows may offer a previous driver. Nabız does not create automatic driver backups. See [Microsoft's driver guidance](https://support.microsoft.com/en-us/windows/hardware/drivers/automatically-get-recommended-and-updated-hardware-drivers).
 
-Choose **Optional updates** or **Windows Update** to review and install drivers in Windows. Windows may show a different selection. An optional offer can be older than your current driver. Nabız does not download driver packages or install them in the background. Follow [Microsoft’s driver guidance](https://support.microsoft.com/en-us/windows/hardware/drivers/automatically-get-recommended-and-updated-hardware-drivers) if you are unsure.
+**Software → Check software** uses a recent [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/) from Microsoft App Installer. It shows the installed version, available version and package ID for matching desktop apps. Save your work and close the app before selecting **Update** on a row. Nabız checks the match again, requests the exact ID and version from the winget source and checks the result. Unclear matches are skipped. A missing listing does not mean an app is current. Some upgrades require a vendor installer, license agreement or administrator approval. Open **Installed apps** to review the full desktop inventory.
+
+**Skip this version** hides the exact offer on this PC. New software versions remain visible. Use **Show skipped versions again** on the same page to clear those choices. The app stores at most 300 hashed identifiers per page under your local preferences. Skipping an offer has no effect on system update policies.
+
+The two checks are manual. They may contact Windows Update, the configured WinGet source and, when you install a package, its publisher. No driver or software package is preselected for unattended updates. A successful update adds its category, time and count to the local maintenance history without device or program names.
 
 ### Alerts and maintenance history
 
@@ -186,7 +192,7 @@ A banner appears when a newer release is available. Select **Update now** and co
 <details>
 <summary><b>Network access, update verification and privacy</b></summary>
 
-Automatic app update checks contact the public GitHub Releases API shortly after startup and every 12 hours while the app is open. Switch them off in **About**. GitHub receives normal connection metadata such as the IP address and the Nabız version in the user agent. Measurements, app lists and file paths stay on the PC. Setup and its detached signature are downloaded only after confirmation. The separate driver search contacts Windows Update only on request.
+Automatic app update checks contact the public GitHub Releases API shortly after startup and every 12 hours while the app is open. Switch them off in **About**. GitHub receives normal connection metadata such as the IP address and the Nabız version in the user agent. Nabız sends no measurements, app lists or paths to GitHub. Setup and its detached signature are downloaded only after confirmation. Driver and software scans are separate from the GitHub check.
 
 The updater accepts a newer stable version from this repository. It verifies the exact download locations, size, SHA-256 digest and an RSA signature binding the version and installer digest to the embedded release key. The detached signature protects the in-app update path. Windows publisher signing is separate.
 
@@ -221,7 +227,7 @@ Run in a local NTFS folder under your Windows profile with a functioning Recycle
 .\verify-candidate.ps1 -Runs 5
 ```
 
-Each run checks live readings and the desktop UI. File removal, restore and priority checks use disposable fixtures and the verifier process. Startup changes use an isolated registry fixture outside Windows startup locations. Tests avoid uninstalling real apps. The suite stops on a failed or skipped check or a change to the inputs. Keep the generated logs and screenshots private because they can contain real process names and paths.
+Each run checks live readings and the desktop UI. File removal, restore and priority checks use disposable fixtures and the verifier process. Startup changes use an isolated registry fixture outside Windows startup locations. Driver and software installation tests use simulated providers. Tests avoid changing real drivers and apps. To run read-only online discovery separately, use Verify.exe with --verify-drivers or --verify-software. Verify the complete installation flow on a disposable Windows test machine with a recovery plan before publishing. The suite stops on a failed or skipped check or a change to the inputs. Keep the generated logs and screenshots private because they can contain real process names and paths.
 
 Before publishing an update, exercise the live HTTPS connection and signature verification against the current public release with the new verifier. Supply a trusted local copy of the currently published installer.
 

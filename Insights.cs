@@ -112,7 +112,7 @@ namespace Nabiz
 
         public string Export()
         {
-            return L.T("Nabız 1.5  •  Session report") + Environment.NewLine +
+            return L.T("Nabız 1.6  •  Session report") + Environment.NewLine +
                 L.T("Values show peaks up to 30 seconds before each event. Concurrent activity alone cannot identify the cause.") +
                 Environment.NewLine + Environment.NewLine +
                 string.Join(Environment.NewLine + Environment.NewLine, Incidents.Select(i => i.Report()));

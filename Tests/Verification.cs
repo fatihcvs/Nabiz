@@ -81,7 +81,18 @@ namespace Nabiz
             string archive = Directory.CreateDirectory(Path.Combine(diskFixture, "Örnek")).FullName;
             string example = Path.Combine(archive, "probe.txt");
             File.WriteAllText(example, "Nabiz");
-            int step = 0;
+            int step = 0,driverClicks=0,appClicks=0;
+            driverCheck=delegate{
+                var sample=new DriverOffers{Code=2};
+                sample.Items.Add(SampleDriver());
+                return sample;
+            };
+            driverInstall=(pkg,stage)=>{driverClicks++;stage("Downloading…");Thread.Sleep(60);return InstallStatus.Cancelled;};
+            softwareCheck=DemoApps;
+            softwareInstall=(offer,stage)=>{
+                if(offer.Id!="Slate.Editor")throw new Exception("Wrong row");
+                appClicks++;stage("Installing…");return InstallStatus.Done;
+            };
             timer.Tick += delegate
             {
                 if (timeout.Elapsed.TotalSeconds > 25) throw new Exception("Timed out at step " + step);
@@ -133,6 +144,38 @@ namespace Nabiz
                     if(alerts.Limit[0]!=10)throw new Exception("Threshold selection");
                     field.SelectedIndex=0;
                     Console.WriteLine("OK live dropdown opens and saves a threshold");
+                    localDrivers=new System.Collections.Generic.List<DriverRow>();
+                    ActionButton(menu,L.T("Drivers")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    ActionButton(actions,L.T("Check drivers")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    step++;
+                    return;
+                }
+                if(step==12){
+                    if(checkingDrivers)return;
+                    var driver=ActionButton(content,L.T("Update"));
+                    driver.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    driver.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    step++;return;
+                }
+                if(step==13){
+                    if(applyingPackage)return;
+                    if(driverClicks!=1 || packageResult!=InstallStatus.Cancelled || offers.Items.Count!=1)throw new Exception("Driver receipt");
+                    Console.WriteLine("OK live one-click driver cancellation and double-click guard with fixture");
+                    ActionButton(menu,L.T("Software")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    ActionButton(actions,L.T("Check software")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    step++;return;
+                }
+                if(step==14){
+                    if(checkingSoftware)return;
+                    ActionButton(content,L.T("Update")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    step++;return;
+                }
+                if(step==15){
+                    if(applyingPackage)return;
+                    if(appClicks!=1 || software.Items.Count!=3 || packageResult!=InstallStatus.Done ||
+                        Journal.Read().First().Kind!=8 || File.ReadAllText(Preferences.FileName("activity")).Contains("Slate"))
+                        throw new Exception("Software receipt");
+                    Console.WriteLine("OK live one-click software update retains other rows and logs no name with fixture");
                     timer.Stop();
                     Window.Close();
                     if(tray!=null) throw new Exception("Tray not released");
@@ -343,10 +386,28 @@ namespace Nabiz
         {
             try
             {
+                if (args.Length==1 && args[0]=="--verify-software"){
+                    var catalog=SoftwareCatalog.Scan();
+                    Console.WriteLine("WinGet · "+catalog.Items.Count+" offers · "+catalog.Skipped+" skipped");
+                    return 0;
+                }
                 if (args.Length==1 && args[0]=="--verify-drivers"){
                     var start=Stopwatch.StartNew();
                     var offers=DriverOffers.Search();
-                    Console.WriteLine("Windows Update search status "+offers.Code+" · "+offers.Titles.Count+" driver offers · "+start.Elapsed.TotalSeconds+" s");
+                    Console.WriteLine("Windows Update search status "+offers.Code+" · "+offers.Items.Count+" driver offers · "+offers.Items.Count(x=>x.Supported)+" supported · "+start.Elapsed.TotalSeconds+" s");
+                    var candidate=offers.Items.FirstOrDefault(x=>x.Supported);
+                    if(offers.Complete && candidate!=null){
+                        bool matched=false;
+                        var second=DriverOffers.Visit(candidate.Ticket,(session,item,pkg)=>{
+                            dynamic collection=Activator.CreateInstance(Type.GetTypeFromProgID("Microsoft.Update.UpdateColl",true));
+                            try{
+                                collection.Add(item);
+                                matched=(int)collection.Count==1 && candidate.Id==pkg.Id && candidate.Revision==pkg.Revision;
+                            }finally{DriverOffers.Release((object)collection);}
+                        });
+                        if(!second.Complete || !matched)throw new Exception("No matching offer on second Windows Update check");
+                        Console.WriteLine("Read-only recheck · one matching item in WUA collection");
+                    }
                     return offers.Complete?0:1;
                 }
                 if (args.Length == 2 && args[0] == "--verify-setup") { MainWindow.VerifySetup(args[1]); return 0; }

@@ -114,7 +114,7 @@ namespace Nabiz
         }
         public string Export(RunSummary before, bool names)
         {
-            var text=new StringBuilder("Nabız 1.5   ·   "+L.T("Diagnostics")).AppendLine();
+            var text=new StringBuilder("Nabız 1.6   ·   "+L.T("Diagnostics")).AppendLine();
             text.AppendLine(Range).AppendLine(Title).AppendLine(Tip);
             if(before!=null) text.AppendLine(L.T("Before")+"    "+before.Range);
             for(int i=0;i<4;i++)

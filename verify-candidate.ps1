@@ -38,7 +38,7 @@ for ($round = 1; $round -le $Runs; $round++) {
     $lines = @(Get-Content -LiteralPath $log -Encoding utf8)
     $passed = @($lines | Where-Object { $_ -like 'OK *' })
     $required = @(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Tests\expected.txt') -Encoding utf8)
-    if ($code -ne 0 -or $passed.Count -lt 203 -or ($lines -match '^SKIP ') -or
+    if ($code -ne 0 -or $passed.Count -lt 230 -or ($lines -match '^SKIP ') -or
         (Compare-Object -ReferenceObject $required -DifferenceObject $passed) -or
         $passed -notcontains 'OK English default' -or
         $passed -notcontains 'OK invalid language falls back to English' -or
@@ -50,6 +50,12 @@ for ($round = 1; $round -le $Runs; $round++) {
         $passed -notcontains 'OK two recycled test files restored and recorded' -or
         $passed -notcontains 'OK file row delete opens preview without deleting' -or
         $passed -notcontains 'OK drivers in five languages without automatic online search' -or
+        $passed -notcontains 'OK successful software receipt requires exact installed ID and version' -or
+        $passed -notcontains 'OK driver license requires positive consent' -or
+        $passed -notcontains 'OK active Plug and Play driver version lookup by instance ID' -or
+        $passed -notcontains 'OK skip covers only one software version without storing its name' -or
+        $passed -notcontains 'OK live one-click driver cancellation and double-click guard with fixture' -or
+        $passed -notcontains 'OK live one-click software update retains other rows and logs no name with fixture' -or
         $passed -notcontains 'OK startup exact restore on fixture' -or
         $passed -notcontains 'OK only selected DirectX fixture removed' -or
         $passed -notcontains 'OK live dropdown opens and saves a threshold' -or

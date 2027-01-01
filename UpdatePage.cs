@@ -103,6 +103,7 @@ namespace Nabiz
         {
             var version = offered;
             if (closing || downloading || version == null || updateState == UpdateState.Checking) return;
+            if (applyingPackage) {Tell(L.T("Wait until the update finishes."));return;}
             if (recording != null) { Tell(L.T("Stop recording before updating.")); return; }
             if (working || scanning || inspecting || duplicateJob != null || indexing != null || careJob != null)
             {

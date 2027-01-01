@@ -15,7 +15,7 @@ namespace Nabiz
         public long Bytes;
         public long? Net;
         internal static bool Failed;
-        internal static string[] Names {get{return new[]{L.T("Cleanup"),L.T("Move to Recycle Bin"),L.T("Duplicates"),L.T("Disable at sign-in"),L.T("Restore startup"),L.T("Uninstall request"),L.T("Folder moved to the Recycle Bin.")};}}
+        internal static string[] Names {get{return new[]{L.T("Cleanup"),L.T("Move to Recycle Bin"),L.T("Duplicates"),L.T("Disable at sign-in"),L.T("Restore startup"),L.T("Uninstall request"),L.T("Folder moved to the Recycle Bin."),L.T("Driver updates"),L.T("Software updates")};}}
         internal static Dictionary<string,long> Free(IEnumerable<CleanItem> files)
         {
             try{return files.Select(x=>Path.GetPathRoot(x.Path)).Distinct(StringComparer.OrdinalIgnoreCase)
@@ -31,7 +31,7 @@ namespace Nabiz
                 foreach(var line in File.ReadLines(path).Take(100)){
                     var parts=line.Split('|');long t,bytes,net;int kind,count;
                     if(parts.Length!=5 || !long.TryParse(parts[0],out t)|| t<=0|| t>DateTime.MaxValue.Ticks ||
-                        !int.TryParse(parts[1],out kind)||kind<0||kind>=7|| !int.TryParse(parts[2],out count)||count<1||
+                        !int.TryParse(parts[1],out kind)||kind<0||kind>=9|| !int.TryParse(parts[2],out count)||count<1||
                         !long.TryParse(parts[3],out bytes)||bytes<0)continue;
                     list.Add(new Journal{Time=new DateTime(t,DateTimeKind.Utc),Kind=kind,Count=count,Bytes=bytes,
                         Net=long.TryParse(parts[4],out net)&&net!=long.MinValue?(long?)net:null});

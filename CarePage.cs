@@ -66,7 +66,7 @@ namespace Nabiz
             actions.Children.Add(Ui.Button(L.T("Save report"), delegate
             {
                 string report = data.Export(rareApps, priorCare, includeNames);
-                SaveText(report,"Nabiz-1.5-",L.T("Save report"),L.T("Report saved."));
+                SaveText(report,"Nabiz-1.6-",L.T("Save report"),L.T("Report saved."));
             }, "\uE74E"));
             actions.Children.Add(Ui.Space(Ui.Button(L.T("Refresh"), StartCare, "\uE72C", true), 10));
             bool warning = data.Concern >= 0 || data.LowSpace;
@@ -169,7 +169,7 @@ namespace Nabiz
                     if (protection.Available) BeginScan();
                     break;
                 case 3: case 4:
-                    drivers=remnants=false; installedView = id == 4;
+                    remnants=false; installedView = id == 4;
                     installedSearch = "";
                     Navigate(3);
                     break;

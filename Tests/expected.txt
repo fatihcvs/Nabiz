@@ -201,3 +201,30 @@ OK driver search filter and incomplete status
 OK drivers in five languages without automatic online search
 OK driver check failure does not claim current
 OK file row delete opens preview without deleting
+OK driver helper rejects paths and extra arguments
+OK revision binding and beta firmware removal filters
+OK stale driver never downloaded
+OK one driver downloaded and installed through fixture only
+OK busy restart hidden and non-driver protection
+OK driver download error partial failure cancellation and restart states
+OK driver license requires positive consent
+OK changed license cannot be accepted
+OK WinGet rejects duplicate clipped unknown and malformed packages
+OK WinGet unavailable differs from no matching upgrades
+OK successful software receipt requires exact installed ID and version
+OK exact one-app upgrade and second check with fixture
+OK no install after software version drift
+OK WinGet command cannot include user switches
+OK WinGet inconclusive result reboot cancellation and failure states
+OK direct driver and software navigation and localized offers in five languages
+OK partial driver result has no install action
+OK unsupported packages have a Windows fallback only
+OK missing WinGet cannot offer an install
+OK live one-click driver cancellation and double-click guard with fixture
+OK live one-click software update retains other rows and logs no name with fixture
+OK skipped driver hidden across sessions and stale click rejected
+OK driver recovery guidance and reset of skipped offers
+OK skip covers only one software version without storing its name
+OK reset software skips without losing other results
+OK missing device keeps inventory fallback
+OK active Plug and Play driver version lookup by instance ID

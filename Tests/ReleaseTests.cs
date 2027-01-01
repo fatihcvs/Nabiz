@@ -231,6 +231,7 @@ namespace Nabiz
                 LabCheck(true,"storage cleanup history alerts and accent "+lang);
             }
             FolderBasis.Store(null);Preferences.Save("activity",new string[0]);
+            new MainWindow().VerifyHub();
             clock.Stop();
         }
 
@@ -290,18 +291,18 @@ namespace Nabiz
             foreach(var i in new[]{0,2,3,4,1})
             {
                 ChangeLanguage(i);
-                drivers=remnants=false;Navigate(3);
-                offers=new DriverOffers{Code=2};offers.Titles.Add("Example · Studio Audio · 4.2.2");
+                remnants=false;Navigate(3);
+                offers=new DriverOffers{Code=2};offers.Items.Add(new DriverPackage{Title="Example · Studio Audio · 4.2.2",Group="Sound",Id=Guid.NewGuid(),Revision=1,Bytes=712832,Action=4});
                 ActionButton(content,L.T("Drivers")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Picture("drivers-"+L.Codes[i],974,734);
-                if(!drivers||ActionButton(content,L.T("Optional updates"))==null ||ActionButton(actions,L.T("Check drivers"))==null ||
+                if(page!=10||ActionButton(content,L.T("Optional updates"))==null ||ActionButton(actions,L.T("Check drivers"))==null ||
                    !Controls<TextBlock>(content).Any(x=>x.Text.Contains("4.2.2")) || checkingDrivers)throw new Exception("Driver UI "+i);
             }
             LabCheck(true,"drivers in five languages without automatic online search");
             offers=new DriverOffers{Code=3};Render(true);
             LabCheck(Controls<TextBlock>(content).Any(x=>x.Text==L.T("Check incomplete. Review Windows Update.")),
                 "driver check failure does not claim current");
-            drivers=false;offers=null;
+            offers=null;
         }
     }
 }

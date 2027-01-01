@@ -65,19 +65,18 @@ namespace Nabiz
         private string installedSearch = "";
         private void ApplicationPage()
         {
-            var tabs = Switch(new[] { L.T("Startup"), L.T("Installed apps"), L.T("Leftovers"), L.T("Drivers") }, drivers?3:remnants?2:installedView ? 1 : 0, delegate(int index)
+            var tabs = Switch(new[] { L.T("Startup"), L.T("Installed apps"), L.T("Leftovers"), L.T("Drivers") }, remnants?2:installedView ? 1 : 0, delegate(int index)
             {
                 if(index==3){ShowDrivers();return;}
-                drivers=false;
                 remnants=index==2;
                 installedView = index == 1;
                 Render(true);
             });
             tabs.HorizontalAlignment = HorizontalAlignment.Left;
             content.Children.Add(Ui.Space(tabs, 0, 0, 0, 15));
-            if(drivers){DriversPage();return;}
             if(remnants){RemnantPanel();return;}
             if (!installedView) { StartupPage(); return; }
+            actions.Children.Add(Ui.Space(Ui.Button(L.T("Updates"),delegate{Navigate(11);},"\uE895",false,true),0,0,10));
             actions.Children.Add(Ui.Button(L.T("Manage in Windows"), delegate { Launch("ms-settings:appsfeatures"); }, "\uE8A7", true));
             ShowPrograms(InstalledApp.List());
         }

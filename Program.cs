@@ -17,17 +17,21 @@ using System.Windows.Threading;
 [assembly: AssemblyTitle("Nabız")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 [assembly: AssemblyProduct("Nabız")]
-[assembly: AssemblyVersion("1.5.0.0")]
-[assembly: AssemblyFileVersion("1.5.0.0")]
-[assembly: AssemblyInformationalVersion("1.5.0")]
+[assembly: AssemblyVersion("1.6.0.0")]
+[assembly: AssemblyFileVersion("1.6.0.0")]
+[assembly: AssemblyInformationalVersion("1.6.0")]
 [assembly: DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
 namespace Nabiz
 {
     internal static class Program
     {
         [STAThread]
-        public static void Main()
+        public static void Main(string[] args)
         {
+            if(args.Length!=0 && args[0]=="--install-driver"){
+                Environment.ExitCode=DriverWorker.Run(args);
+                return;
+            }
             bool first;
             byte[] setup = null;
             using (var mutex = new Mutex(true, @"Local\NabizDesktopStable", out first))
@@ -56,9 +60,9 @@ namespace Nabiz
         private readonly ScrollViewer scroll;
         private readonly TextBlock heading, statusText, statusTime;
         private readonly StackPanel statusPanel;
-        private string[] pages { get { return new[] { L.T("Overview"), L.T("Cleanup"), L.T("Focus mode"), L.T("Applications"), L.T("Event log"), L.T("About"), L.T("Disk map"), L.T("Duplicates"), L.T("Maintenance"), L.T("Diagnostics") }; } }
+        private string[] pages { get { return new[] { L.T("Overview"), L.T("Cleanup"), L.T("Focus mode"), L.T("Applications"), L.T("Event log"), L.T("About"), L.T("Disk map"), L.T("Duplicates"), L.T("Maintenance"), L.T("Diagnostics"), L.T("Drivers"), L.T("Software") }; } }
         private readonly ProtectedFolders protection = new ProtectedFolders();
-        private readonly string[] glyphs = { "\uE80F", "\uEA99", "\uE9D9", "\uE71D", "\uE81C", "\uE946", "\uEDA2", "\uE8C8", "\uE9D5", "\uE9D2" };
+        private readonly string[] glyphs = { "\uE80F", "\uEA99", "\uE9D9", "\uE71D", "\uE81C", "\uE946", "\uEDA2", "\uE8C8", "\uE9D5", "\uE9D2", "\uE950", "\uE895" };
         private readonly History history = new History();
         private readonly FocusSession focus = new FocusSession();
         private readonly DispatcherTimer clock = new DispatcherTimer();
@@ -72,7 +76,7 @@ namespace Nabiz
         {
             using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Shell.xaml"))
                 Window = (Window)XamlReader.Load(stream);
-            Window.Title = "Nabız 1.5";
+            Window.Title = "Nabız 1.6";
             var area = SystemParameters.WorkArea;
             Window.MinWidth = Math.Min(Window.MinWidth, area.Width);
             Window.MinHeight = Math.Min(Window.MinHeight, area.Height);
@@ -107,6 +111,7 @@ namespace Nabiz
             };
             Window.Closing += delegate(object sender, System.ComponentModel.CancelEventArgs e)
             {
+                if(applyingPackage){e.Cancel=true;Tell(L.T("Wait until the update finishes."));return;}
                 if (working) { e.Cancel = true; Tell(L.T("Wait for the file operation to finish before closing.")); return; }
                 if (recording != null && PendingSetup == null && !Confirm(L.T("Recording"), L.T("Exit and discard this recording?"))) { e.Cancel = true; return; }
                 if (focus.Active && focus.Restore() > 0 && !Confirm(L.T("Focus mode"), L.T("Some priorities could not be restored. You may need to restart those apps. Exit anyway?"))) { e.Cancel = true; return; }
@@ -117,6 +122,7 @@ namespace Nabiz
                 focus.Dispose();
             };
             Window.Activated += delegate { if (page == 3 && !closing) Render(false); };
+            Window.SizeChanged += delegate { SizeNavigation(); };
             bool samplingStarted=false;
             Window.Loaded += delegate
             {
@@ -206,16 +212,21 @@ namespace Nabiz
             if (index == 4 && history.Incidents.Count > 0) label.Children.Add(Ui.Space(Ui.Text(history.Incidents.Count.ToString(), 12, Ui.Mint, true), 9));
             button.Background = active ? (Brush)new LinearGradientBrush(Ui.Brush("#1A4849").Color, Ui.Brush("#173040").Color, 15) : Ui.Brush(Ui.Clear);
             button.Padding = new Thickness(15, 0, 5, 0);
-            button.Height = 36;
+            button.Height = Window.ActualHeight>720 ? 36 : 30;
             button.HorizontalContentAlignment = HorizontalAlignment.Left;
             return Ui.Space(button, 0, 0, 0, 2);
         }
 
+        private void SizeNavigation()
+        {
+            var height=Window.ActualHeight>720?36:30;
+            foreach(var b in menu.Children.OfType<Button>().Take(11)) b.Height=height;
+        }
         private void Sidebar()
         {
             menu.Children.Clear();
             sideBottom.Children.Clear();
-            foreach (var index in new[] { 0, 9, 8, 6, 1, 7, 2, 3, 4 }) menu.Children.Add(Nav(index));
+            foreach (var index in new[] { 0, 9, 8, 6, 1, 7, 10, 11, 3, 2, 4 }) menu.Children.Add(Nav(index));
             var mark = Ui.Button(L.T("Mark stutter"), Mark, "\uE7C1");
             mark.Padding = new Thickness(5, 11, 5, 11);
             mark.ToolTip = L.T("Log peak readings from the last 30 seconds");
@@ -245,6 +256,7 @@ namespace Nabiz
             notification = null;
             if(page!=index)Transition();
             page = index;
+            if(page==10 && localDrivers==null && !readingDrivers){ scroll.ScrollToHome();ReadDrivers();return; }
             if (page == 8 && care == null && careJob == null) { StartCare(); return; }
             Render(true);
         }
@@ -270,6 +282,8 @@ namespace Nabiz
                 case 7: DuplicatePage(); break;
                 case 8: CarePage(); break;
                 case 9: LabPage(); break;
+                case 10: DriversPage();break;
+                case 11: SoftwarePage();break;
             }
             if (reset) scroll.ScrollToHome();
             if (refresh != null) refresh();
