@@ -17,6 +17,41 @@ namespace Nabiz
         public readonly bool[] Open = new bool[3], Present = new bool[3];
         private readonly Dictionary<string,int> allowed = new Dictionary<string,int>(StringComparer.OrdinalIgnoreCase);
         private readonly Func<string,bool> running;
+        internal readonly bool Smart;
+        internal static string[] SmartLabels { get {return new[]{"Windows · DirectX","Visual Studio Code","Discord"};}}
+        private static readonly string[] editors={"","Code","Discord"};
+
+        public static BrowserCache Desktop()
+        {
+            return new BrowserCache(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),IsRunning);
+        }
+        internal BrowserCache(string local,string roaming,Func<string,bool> processCheck)
+        {
+            Days=30;running=processCheck; Smart=true;
+            for(int i=0;i<3;i++)
+            {
+                string root=i==0?local:roaming;
+                if(string.IsNullOrEmpty(root))continue;
+                string path=i==0?Path.Combine(root,"D3DSCache"):Path.Combine(root,editors[i],"Code Cache");
+                try{
+                    if(!Directory.Exists(path)||!Ordinary(path,root))continue;
+                    Present[i]=true;
+                    Open[i]=i>0 && running(editors[i]);
+                    if(Open[i]) continue;
+                    if(i==0){
+                        allowed[path]=i;
+                        foreach(var sub in new DirectoryInfo(path).EnumerateDirectories().Take(2048))
+                            if(Regex.IsMatch(sub.Name,@"\A[a-fA-F0-9]{16}\z") && Ordinary(sub.FullName,root))allowed[sub.FullName]=i;
+                        continue;
+                    }
+                    foreach(var format in new[]{"js","wasm"}){
+                        var sub=Path.Combine(path,format);
+                        if(Directory.Exists(sub)&&Ordinary(sub,root))allowed[sub]=i;
+                    }
+                } catch(IOException){}catch(UnauthorizedAccessException){}
+            }
+        }
 
         public BrowserCache(int days) : this(days, Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), IsRunning) { }
 
@@ -73,12 +108,14 @@ namespace Nabiz
         }
 
         public IEnumerable<string> Folders { get { return allowed.Keys; } }
-        public bool Closed(int kind) { return !running(Processes[kind]); }
+        public bool Closed(int kind) { return Smart ? kind==0 || !running(editors[kind]) : !running(Processes[kind]); }
 
         public int Classify(string path)
         {
             int kind;
-            return allowed.TryGetValue(Path.GetDirectoryName(path), out kind) && Entry.IsMatch(Path.GetFileName(path)) ? kind : -1;
+            if(!allowed.TryGetValue(Path.GetDirectoryName(path),out kind))return -1;
+            if(Smart && kind==0) return Regex.IsMatch(Path.GetFileName(path),@"\A(?:[\w.-]+\.(?:cache|bin)|[a-f0-9-]{36}(?:_[a-z0-9_&-]+)?\.dxcache)\z",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant)?0:-1;
+            return Entry.IsMatch(Path.GetFileName(path)) ? kind : -1;
         }
     }
 }

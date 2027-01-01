@@ -11,7 +11,8 @@ namespace Nabiz
 {
     internal static class Palette
     {
-        public static bool Light = Load();
+        public static bool Light = Load(), Motion=true;
+        public static int Accent;
         internal static bool Load()
         {
             try { return File.ReadAllText(Preferences.FileName("theme")).Trim()=="light"; }
@@ -22,6 +23,11 @@ namespace Nabiz
         private static readonly Dictionary<string,string> paper = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
         static Palette()
         {
+            try{
+                var rows=File.ReadAllLines(Preferences.FileName("style"));
+                int parsed;
+                if(rows.Length==2 && int.TryParse(rows[0],out parsed) && parsed>=0 && parsed<=2){Accent=parsed;Motion=rows[1]=="on";}
+            }catch(Exception){}
             Assign("#152F46",Ui.White);
             Assign("#455E74",Ui.Muted,"#637E95");
             Assign("#556D80",Ui.Dim,"#A7C0CE");
@@ -46,6 +52,7 @@ namespace Nabiz
         internal static string Resolve(string color)
         {
             string result;
+            if(Accent!=0 && color==Ui.Mint) return Accent==1?(Light?"#155DA6":"#7CC6FF"):(Light?"#9D356C":"#FF9CC7");
             if (!Light) return color;
             if (paper.TryGetValue(color,out result)) return result;
             if (color.Length == 9 && paper.TryGetValue("#"+color.Substring(3),out result)) return color.Substring(0,3)+result.Substring(1);
@@ -75,6 +82,7 @@ namespace Nabiz
             var rail=(Border)Window.FindName("Rail");
             var body=(Grid)Window.FindName("Body");
             Window.Foreground=Ui.Brush(Ui.White);
+            Window.Resources["ListForeground"]=Window.Foreground;
             Window.Background=((Grid)Window.FindName("Root")).Background=Ui.Brush(light ? "#F3F7FB":"#0E1118");
             rail.BorderBrush=Ui.Brush(Ui.Line);
             rail.Background=new LinearGradientBrush(Ui.Brush(light?"#F7FFFD":"#172936").Color,Ui.Brush(light?"#EFF5FB":"#101522").Color,75);

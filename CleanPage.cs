@@ -14,7 +14,7 @@ namespace Nabiz
         private int cleanTab, ageIndex;
         private BrowserCache browserCache;
         private readonly int[] cacheDays = { 7, 14, 30 };
-        private string[] CategoryNames { get { return cleanTab == 1 ? BrowserCache.Names : Cleanup.Labels; } }
+        private string[] CategoryNames { get { return cleanTab == 1 ? BrowserCache.Names : cleanTab==3 ? BrowserCache.SmartLabels : Cleanup.Labels; } }
         private bool scanning;
         private int detailKind = -1, filePage;
         private const int PageSize = 30;
@@ -37,7 +37,7 @@ namespace Nabiz
         {
             if (!scanning && !working)
             {
-                var tabs = Switch(new[] { L.T("Temporary files"), L.T("Browsers"), L.T("Protected folders") }, cleanTab, delegate(int index)
+                var tabs = Switch(new[] { L.T("Temporary files"), L.T("Browsers"), L.T("Protected folders"), L.T("Smart cleanup") }, cleanTab, delegate(int index)
                 {
                     if (index != cleanTab) { SetCleanTab(index); Render(true); }
                 });
@@ -76,6 +76,18 @@ namespace Nabiz
             var hint = Ui.Paragraph(scan == null ? L.T("Review temporary files and crash dumps in your user profile, then choose what to delete.") :
                 scan.Files.Count == 0 ? L.T("No files match these rules.") :
                 L.T("Review the paths first. Logs and crash dumps can help diagnose problems."));
+            if(cleanTab==3){
+                hint.Text=L.T("Local DirectX cache and code caches of closed apps, 30+ days old. Rebuilding the cache may slow the next launch.");
+                var pick=Ui.Button(L.T("Choose folder"),delegate{
+                    if(indexing!=null){Tell(L.T("Scanning…"));return;}
+                    string dir=PickLocalFolder(); if(dir==null)return;
+                    Navigate(6);
+                    filters=new FileFilter{Installers=true,Age=1,Category=6};
+                    ReadSpace(dir,null,3,null,null);
+                },"\uE8B7");
+                content.Children.Add(Ui.Space(Ui.Box(Ui.Pair(Ui.Stack(Ui.Text(L.T("Old installers"),17,Ui.White,true),
+                    Ui.Space(Ui.Paragraph(L.T("Review packages and setup files older than 30 days in the disk map."),13),0,5)),pick),"#153139",16,14,"#2E4857"),0,0,0,14));
+            }
             if (cleanTab == 1) hint.Text = L.T("Open browsers are skipped. Select files after reviewing the results.");
             var body = Ui.Stack(headline, Ui.Space(hint, 0, 6, 0, 6));
             for (int i = 0; i < 3; i++)
@@ -88,6 +100,11 @@ namespace Nabiz
                     description = L.T("Code cache");
                     if (browserCache != null && !browserCache.Present[i]) description = L.T("No local profile");
                     if (browserCache != null && browserCache.Open[i]) description = L.T("Browser running · skipped");
+                }
+                if(cleanTab==3){
+                    description=L.F("{0}+ days",30)+" · "+(i==0?"*.dxcache, *.cache, *.bin":L.T("Code cache"));
+                    if(browserCache!=null && !browserCache.Present[i])description=L.T("No local profile");
+                    if(browserCache!=null && browserCache.Open[i])description=L.T("Running · skipped");
                 }
                 var label = Ui.Stack(Ui.Text(CategoryNames[i], 15, Ui.White, true),
                     Ui.Space(Ui.Text(description, 13, Ui.Muted), 0, 4));
@@ -186,7 +203,7 @@ namespace Nabiz
             Render(true);
             try
             {
-                var cache = cleanTab == 1 ? new BrowserCache(cacheDays[ageIndex]) : null;
+                var cache = cleanTab==3 ? BrowserCache.Desktop() : cleanTab == 1 ? new BrowserCache(cacheDays[ageIndex]) : null;
                 browserCache = cache;
                 scan = await Task.Run(() => Cleanup.Find(protection, cache));
             }
@@ -210,6 +227,7 @@ namespace Nabiz
             detailKind = -1;
             notification = null;
             Render(true);
+            var freeBefore=Journal.Free(chosen);
             var deleted = new List<CleanItem>();
             try
             {
@@ -229,7 +247,7 @@ namespace Nabiz
                 var removed = new HashSet<CleanItem>(deleted);
                 scan.Files.RemoveAll(f => removed.Contains(f));
                 foreach (var file in scan.Files) file.Selected = false;
-                if (deleted.Count > 0) { InvalidateMap(); InvalidateCare(); }
+                if (deleted.Count > 0) { Journal.Add(0,deleted.Count,deleted.Sum(x=>x.Size),freeBefore); InvalidateMap(); InvalidateCare(); }
                 notification += deleted.Count + (" " + L.T("files deleted (")) + Format.Size(deleted.Sum(f => f.Size)) + "). " +
                     (chosen.Count - deleted.Count) + (" " + L.T("files skipped. Scan again for current results."));
                 working = false;
@@ -269,7 +287,7 @@ namespace Nabiz
         {
             if (duplicateJob != null || working || scanning) return;
             if (!protection.Update(path, add)) { Tell(L.T("Could not save settings.")); return; }
-            InvalidateCare();
+            InvalidateCare(); leftovers.Clear(); basket.Clear();reviewing=false;
             scan = null;
             duplicateResult = null;
             viewedGroup = null;

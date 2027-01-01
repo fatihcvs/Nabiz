@@ -5,7 +5,7 @@
 <h1 align="center">Nabız</h1>
 <p align="center">
   Find out what slowed down your PC and where your disk space went.<br />
-  A free Windows desktop app with live charts, a disk map and cleanup tools you control.
+  Compare folders over time, spot busy apps and review files before cleaning up. Free for Windows x64.
 </p>
 <p align="center">
   <a href="https://github.com/fatihcvs/Nabiz/releases/latest/download/Nabiz-Setup.exe"><img src="https://img.shields.io/badge/Download_Setup-Windows_x64-55e4be?style=for-the-badge" alt="Download Nabız Setup for 64-bit Windows" /></a>
@@ -24,6 +24,7 @@
 4. If your PC freezes briefly, choose **Mark stutter** as soon as it responds. Open **Event log** to review the preceding 30 seconds.
 5. Open **Maintenance** to review your PC. Nothing is deleted by the check.
 6. If a drive is almost full, open **Disk map** and choose a folder or drive. Select a large rectangle to look inside.
+7. Select **Changes → Save baseline**. After a few days, scan the same location and return to **Changes** to see what grew.
 
 > [!IMPORTANT]
 > The Windows installer has no Authenticode publisher certificate. Windows may show an unknown-publisher warning. Get the installer from this repository and check the SHA-256 value on the release page before running it.
@@ -45,7 +46,52 @@ If a previous portable preview is open, save its reports and close it before swi
 
 ## Detailed guide
 
-The screenshots use example data. Select the sun or moon at the top right to switch themes. Nabız remembers your choice.
+The screenshots use example data. Select the sun or moon at the top right to switch themes. Open **About** to choose an accent color and turn page transitions on or off.
+
+### What took up space?
+
+Open **Disk map → Filters** after scanning a folder. Combine a partial filename, category, minimum size and age. Select **Search** for the 500 largest matches. The colored tiles and legend show the distribution of those results.
+
+<p align="center"><img src="docs/images/filters.png" width="870" alt="A filtered disk map with video, archive, image, document and audio totals" /></p>
+
+<details>
+<summary><b>Compare scans and review a selection</b></summary>
+
+**Changes** compares the sizes of immediate subfolders, including all their contents. Files at the current level appear as one group. The chart shows the 30 largest absolute changes. Renames can appear as a decrease and an increase. Skipped files can affect totals. A change in size alone cannot tell you which program created a file.
+
+Use **Scan again** on the Changes tab to compare against your previous view. Choose **Save baseline** to keep a reference across restarts. Saved references take priority. Up to eight locations are stored on this PC with folder paths, names, sizes and timestamps. The oldest is replaced when the limit is reached. **Clear saved scans** removes all references. Incomplete scans that hit the item limit and folders with more than 5,000 direct subfolders cannot be saved.
+
+<p align="center"><img src="docs/images/changes.png" width="870" alt="Seven-day example with 13 GB net growth across several folders" /></p>
+
+Use **Delete** beside a file or folder to open the review screen. Confirm **Move to Recycle Bin** only after checking the full path. The scan root is never eligible. Folder moves are limited to 400 total items and require every child to pass the checks. If any child is changed, protected, linked, inaccessible or in use, open the folder and review individual files instead.
+
+For a batch, tick up to 20 eligible files. Choose **Review** to check every full path and remove unwanted selections. Confirm to move them to the Windows Recycle Bin. Nabız checks each file again. A batch can partially succeed. Check the result and rescan if any files were skipped.
+
+</details>
+
+### Smart cleanup
+
+Use **Overview → Smart cleanup** to review older DirectX cache entries and code caches from closed VS Code and Discord apps. Files must have been created and last modified more than 30 days ago. Rebuilding a cache can delay the next launch. Select files carefully because this cleanup permanently deletes the chosen entries after confirmation.
+
+For old installers, choose a downloads folder on the same screen. Review packages and installer filenames at least 30 days old in the disk map. Executables are normally blocked. This specific review allows older EXE names containing “setup” or “install” and excludes names containing “unins”. A filename is only a hint. Review the full path before moving anything to the Recycle Bin.
+
+### Applications and sign-in
+
+**Applications → Startup** offers a reversible switch for supported, explicitly enabled Run entries of the current Windows user. Review the name before confirming. Running apps stay open. If the command or status has changed since you disabled it, use Windows Settings. Other startup sources are managed in Windows.
+
+**Installed apps → Uninstall** opens Windows Installer for a recognized MSI product with a matching name. For other programs, choose the app in Windows Settings. Windows handles removal. Return to **Leftovers** and check the exact app folder name. The read-only review looks for direct matches under local and roaming app data, Program Files and ProgramData. It skips protected paths and limits each match to 30,000 entries. Shared files or personal settings may remain.
+
+### Check for driver updates
+
+Open **Applications → Drivers** or **Diagnostics → Hardware → Drivers**. The local list shows device names, providers, versions and driver dates reported by Windows. Use **Check drivers** to ask the configured Windows Update service for available, visible driver updates. You can use other tabs while the search runs.
+
+Choose **Optional updates** or **Windows Update** to review and install drivers in Windows. Windows may show a different selection. An optional offer can be older than your current driver. Nabız does not download driver packages or install them in the background. Follow [Microsoft’s driver guidance](https://support.microsoft.com/en-us/windows/hardware/drivers/automatically-get-recommended-and-updated-hardware-drivers) if you are unsure.
+
+### Alerts and maintenance history
+
+Use the shortcuts on **Overview** or open **Event log**. Alerts are off by default. Choose limits for available disk space, memory use and supported CPU or GPU temperatures. A sustained crossing shows an in-app notice or a tray notification when hidden. CPU checks require LibreHardwareMonitor. Alerts work while Nabız is running.
+
+**Maintenance history** keeps the last 100 actions locally with times, counts and sizes, without filenames. Recycle Bin moves and permanent deletions have separate totals. The observed free-space change during cleanup can include other disk activity. Uninstall requests record the handoff to Windows, even if you cancel there. Use **Clear** to erase the local history.
 
 ### Diagnose a slowdown
 
@@ -95,7 +141,7 @@ Choose **Summary** for the next step or **Details** for the numbers behind it. U
 
 CPU, memory, GPU and disk activity thresholds are 85%, 90%, 95% and 95%. Missing readings and long gaps interrupt a streak. A few seconds of monitoring may be needed before a result is available.
 
-Installed sizes come from the Windows uninstall registry. The list can be incomplete. You decide which apps are rarely used. Ticking an app only adds it to the current review. Uninstalling stays in Windows Settings.
+Installed sizes come from the Windows uninstall registry. The list can be incomplete. You decide which apps are rarely used. Ticking an app only adds it to the current review.
 
 Maintenance reports leave out app names and installed versions by default. The optional checkbox adds startup names and the apps you marked, or the three largest known installations if none were marked.
 
@@ -118,7 +164,7 @@ The chart holds up to 15 minutes and the event log holds up to 100 events in mem
 
 ### Review files safely
 
-**Disk map** and **Duplicates** move eligible individual files to the Windows Recycle Bin after confirmation. **Cleanup** permanently deletes selected items after a separate confirmation. Use **Cleanup → Protected folders** to exclude important folders and their contents.
+**Disk map** and **Duplicates** move eligible files to the Windows Recycle Bin after confirmation. **Cleanup** permanently deletes selected cache and temporary files after a separate confirmation. Use **Cleanup → Protected folders** to exclude important folders and their contents.
 
 <details>
 <summary><b>Scan limits, duplicate checks and browser data</b></summary>
@@ -140,7 +186,7 @@ A banner appears when a newer release is available. Select **Update now** and co
 <details>
 <summary><b>Network access, update verification and privacy</b></summary>
 
-Automatic checks contact the public GitHub Releases API shortly after startup and every 12 hours while the app is open. Switch them off in **About**. GitHub receives normal connection metadata such as the IP address and the Nabız version in the user agent. Measurements, app lists and file paths stay on the PC. Setup and its detached signature are downloaded only after confirmation.
+Automatic app update checks contact the public GitHub Releases API shortly after startup and every 12 hours while the app is open. Switch them off in **About**. GitHub receives normal connection metadata such as the IP address and the Nabız version in the user agent. Measurements, app lists and file paths stay on the PC. Setup and its detached signature are downloaded only after confirmation. The separate driver search contacts Windows Update only on request.
 
 The updater accepts a newer stable version from this repository. It verifies the exact download locations, size, SHA-256 digest and an RSA signature binding the version and installer digest to the embedded release key. The detached signature protects the in-app update path. Windows publisher signing is separate.
 
@@ -150,7 +196,7 @@ If the check fails, retry later or use the [latest release](https://github.com/f
 
 ## Uninstall
 
-Close Nabız normally, then open **Settings → Apps → Installed apps → Nabız → Uninstall**. Preferences are kept under `%LOCALAPPDATA%\Nabiz`. Delete that folder only if you also want to remove local preferences and cached installers.
+Restore any startup entries you want enabled. Close Nabız normally, then open **Settings → Apps → Installed apps → Nabız → Uninstall**. Preferences, saved comparisons, history, startup undo records and cached installers remain under `%LOCALAPPDATA%\Nabiz`. Removing that folder also removes these records. You can still manage startup in Windows Settings.
 
 ## Build and test
 
@@ -175,7 +221,7 @@ Run in a local NTFS folder under your Windows profile with a functioning Recycle
 .\verify-candidate.ps1 -Runs 5
 ```
 
-Each run checks live readings and the desktop UI. File removal, restore and priority checks use disposable fixtures and the verifier process. The suite stops on a failed or skipped check or a change to the inputs. Keep the generated logs and screenshots private because they can contain real process names and paths.
+Each run checks live readings and the desktop UI. File removal, restore and priority checks use disposable fixtures and the verifier process. Startup changes use an isolated registry fixture outside Windows startup locations. Tests avoid uninstalling real apps. The suite stops on a failed or skipped check or a change to the inputs. Keep the generated logs and screenshots private because they can contain real process names and paths.
 
 Before publishing an update, exercise the live HTTPS connection and signature verification against the current public release with the new verifier. Supply a trusted local copy of the currently published installer.
 

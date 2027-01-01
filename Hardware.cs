@@ -62,13 +62,19 @@ namespace Nabiz
                 var matches=result.Drives.Where(d=>id.Length>0 && d.Id==id).ToArray();
                 if(matches.Length==1) matches[0].Temperature=Reading(c["Temperature"]);
             });
+            result.CpuTemperature=ReadCpu();
+            result.Time=DateTime.Now;
+            return result;
+        }
+        internal static int ReadCpu()
+        {
+            int temperature=-1;
             Query(@"root\LibreHardwareMonitor","SELECT Name,Value,Identifier FROM Sensor WHERE SensorType='Temperature'",s=>{
                 string name=Convert.ToString(s["Name"]);
                 if (name=="CPU Package" || name=="Core (Tctl/Tdie)" || name=="CPU (Tctl/Tdie)")
-                    result.CpuTemperature=Math.Max(result.CpuTemperature,Reading(s["Value"]));
+                    temperature=Math.Max(temperature,Reading(s["Value"]));
             });
-            result.Time=DateTime.Now;
-            return result;
+            return temperature;
         }
     }
 
@@ -91,6 +97,7 @@ namespace Nabiz
         {
             var button=Ui.Button(hardwareBusy?L.T("Scanning…"):L.T("Refresh"),ReadHardware,"\uE72C",true);
             button.IsEnabled=!hardwareBusy;
+            actions.Children.Add(Ui.Space(Ui.Button(L.T("Drivers"),ShowDrivers,"\uE950"),0,0,9));
             actions.Children.Add(button);
             var last=history.Latest;
             var gpu=Ui.Text("",20,Ui.Colors[2],true);

@@ -17,9 +17,9 @@ using System.Windows.Threading;
 [assembly: AssemblyTitle("Nabız")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 [assembly: AssemblyProduct("Nabız")]
-[assembly: AssemblyVersion("1.4.0.0")]
-[assembly: AssemblyFileVersion("1.4.0.0")]
-[assembly: AssemblyInformationalVersion("1.4.0")]
+[assembly: AssemblyVersion("1.5.0.0")]
+[assembly: AssemblyFileVersion("1.5.0.0")]
+[assembly: AssemblyInformationalVersion("1.5.0")]
 [assembly: DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
 namespace Nabiz
 {
@@ -72,7 +72,7 @@ namespace Nabiz
         {
             using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Shell.xaml"))
                 Window = (Window)XamlReader.Load(stream);
-            Window.Title = "Nabız 1.4";
+            Window.Title = "Nabız 1.5";
             var area = SystemParameters.WorkArea;
             Window.MinWidth = Math.Min(Window.MinWidth, area.Width);
             Window.MinHeight = Math.Min(Window.MinHeight, area.Height);
@@ -167,6 +167,7 @@ namespace Nabiz
                                     int count = history.Incidents.Count;
                                     var last = history.Incidents.FirstOrDefault();
                                     history.Add(sample);
+                                    CheckAlerts(sample);
                                     RecordPoint(sample);
                                     if (count != history.Incidents.Count || history.Incidents.FirstOrDefault() != last)
                                     {
@@ -234,7 +235,7 @@ namespace Nabiz
             history.Record(-1);
             if (recording != null) recording.Mark();
             if (page == 9 && labTab == 1 && recording != null) Render(false);
-            else Navigate(4);
+            else {eventTab=0;Navigate(4);}
         }
         internal void Navigate(int index)
         {
@@ -242,6 +243,7 @@ namespace Nabiz
             if (page == 8 && index != 8) includeNames = false;
             if (index == 9 && page != 9 && labTab == 0) CaptureRecent();
             notification = null;
+            if(page!=index)Transition();
             page = index;
             if (page == 8 && care == null && careJob == null) { StartCare(); return; }
             Render(true);
@@ -262,7 +264,7 @@ namespace Nabiz
                 case 1: CleanPage(); break;
                 case 2: FocusPage(); break;
                 case 3: ApplicationPage(); break;
-                case 4: EventsPage(); break;
+                case 4: ActivityPage(); break;
                 case 5: AboutPage(); break;
                 case 6: SpacePage(); break;
                 case 7: DuplicatePage(); break;

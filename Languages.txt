@@ -100,7 +100,7 @@ Sort by memory. Close unused tabs and check the chart again.|Bellek sütununa g�
 Try a lower frame rate cap or graphics quality and measure the same scene again.|Oyun takılıyorsa kare hızı sınırını veya grafik kalitesini düşürüp aynı sahnede tekrar ölç.|Bildrate oder Grafikqualität senken und dieselbe Szene erneut messen.|Reduce el límite de FPS o la calidad gráfica y vuelve a medir la misma escena.|Réduisez la limite d’images par seconde ou la qualité graphique et mesurez la même scène.
 Pause any downloads or copies and compare disk activity. I/O also includes network traffic.|Devam eden bir indirme veya kopyalama varsa duraklatıp disk etkinliğini karşılaştır. G/Ç sütununda ağ trafiği de bulunur.|Downloads oder Kopien pausieren und die Laufwerkslast vergleichen. E/A umfasst auch das Netzwerk.|Pausa las descargas o copias y compara la actividad del disco. La E/S incluye la red.|Suspendez les téléchargements ou copies et comparez le disque. Les E/S incluent le réseau.
 Brief stutters can fall between samples. Mark another one and compare the top processes.|Kısa takılmalar iki ölçüm arasına denk gelebilir. Tekrarlarsa yeniden işaretleyip aynı işlemin öne çıkıp çıkmadığını karşılaştır.|Kurze Ruckler können zwischen Messungen liegen. Markiere den nächsten und vergleiche die Prozesse.|Los tirones breves pueden pasar entre muestras. Marca otro y compara los procesos.|Les à-coups brefs peuvent survenir entre deux mesures. Signalez le suivant et comparez les processus.
-Nabız 1.4  •  Session report|Nabız 1.4  •  Oturum raporu|Nabız 1.4  •  Sitzungsbericht|Nabız 1.4  •  Informe de sesión|Nabız 1.4  •  Rapport de session
+Nabız 1.5  •  Session report|Nabız 1.5  •  Oturum raporu|Nabız 1.5  •  Sitzungsbericht|Nabız 1.5  •  Informe de sesión|Nabız 1.5  •  Rapport de session
 Values show peaks up to 30 seconds before each event. Concurrent activity alone cannot identify the cause.|Değerler, olaydan önceki en fazla 30 saniyenin en yüksek ölçümleridir. Eşzamanlı yük, takılmanın nedenini tek başına göstermez.|Spitzenwerte der letzten 30 Sekunden vor dem Ereignis. Gleichzeitige Last belegt keine Ursache.|Picos de hasta 30 segundos antes del evento. La actividad simultánea no demuestra la causa.|Pics sur les 30 secondes précédant l’événement. Une activité simultanée ne prouve pas la cause.
 Startup|Başlangıç|Autostart|Inicio|Démarrage
 Manage in Windows|Windows’ta yönet|In Windows öffnen|Abrir en Windows|Gérer dans Windows
@@ -359,3 +359,86 @@ Select a marker to inspect the preceding 30 seconds.|İşaretten önceki 30 sani
 Include app names in the report|Uygulama adlarını rapora ekle|App-Namen in den Bericht aufnehmen|Incluir nombres de aplicaciones en el informe|Inclure les noms des applications dans le rapport
 Compare averages|Ortalamaları karşılaştır|Durchschnittswerte vergleichen|Comparar promedios|Comparer les moyennes
 Changes are percentage points. Compare similar tasks and durations.|Farklar yüzde puanıdır. Benzer işlemleri ve süreleri karşılaştır.|Differenzen in Prozentpunkten. Vergleiche ähnliche Aufgaben und Zeiträume.|El cambio se mide en puntos porcentuales. Compara tareas y duraciones similares.|Les écarts sont en points de pourcentage. Comparez des tâches et des durées similaires.
+
+Disable at sign-in|Başlangıçta kapat|Autostart aus|Desactivar inicio|Désactiver au démarrage
+Restore startup|Başlangıcı geri al|Wiederherstellen|Restaurar inicio|Rétablir au démarrage
+Uninstall request|Kaldırma isteği|Deinstallation angefordert|Solicitud de desinstalación|Demande de désinstallation
+Maintenance history|Bakım geçmişi|Wartungsverlauf|Historial de mantenimiento|Historique d’entretien
+Alerts|Bildirimler|Hinweise|Avisos|Alertes
+Clear|Temizle|Leeren|Borrar|Effacer
+Clear local history?|Yerel geçmiş silinsin mi?|Lokalen Verlauf löschen?|¿Borrar el historial local?|Effacer l’historique local ?
+Operations|İşlemler|Vorgänge|Operaciones|Opérations
+Deleted|Silinen|Gelöscht|Eliminado|Supprimé
+Sent to bin|Kutuya taşınan|Im Papierkorb|En la papelera|Mis à la corbeille
+Last 100 actions on this PC. File sizes are logical. Free space can change for other reasons.|Bu bilgisayardaki son 100 işlem. Dosyaların mantıksal boyutu gösterilir. Boş alan başka nedenlerle de değişebilir.|Letzte 100 Aktionen auf diesem PC. Logische Dateigrößen. Der freie Platz kann sich auch aus anderen Gründen ändern.|Últimas 100 acciones en este PC. Se muestran tamaños lógicos. El espacio libre puede cambiar por otros motivos.|100 dernières opérations sur ce PC. Tailles logiques des fichiers. L’espace libre peut varier pour d’autres raisons.
+Free space change|Boş alan değişimi|Freier Platz ±|Cambio de espacio libre|Variation d’espace libre
+Smart cleanup|Akıllı temizlik|Intelligent reinigen|Limpieza inteligente|Nettoyage intelligent
+Local DirectX cache and code caches of closed apps, 30+ days old. Rebuilding the cache may slow the next launch.|30 günden eski DirectX ve kapalı uygulamaların kod önbellekleri taranır. Önbelleğin yeniden oluşması ilk açılışı yavaşlatabilir.|Lokaler DirectX-Cache und Code-Cache geschlossener Apps ab 30 Tagen. Der Neuaufbau kann den nächsten Start verzögern.|Caché de DirectX y de código de apps cerradas de más de 30 días. Regenerar la caché puede retrasar el próximo inicio.|Caches DirectX et de code d’apps fermées de plus de 30 jours. Leur reconstruction peut ralentir le prochain lancement.
+Old installers|Eski kurulum dosyaları|Alte Installationsdateien|Instaladores antiguos|Anciens programmes d’installation
+Review packages and setup files older than 30 days in the disk map.|30 günden eski paketleri ve kurulum dosyalarını disk haritasında incele.|Prüfe über 30 Tage alte Pakete und Installationsdateien in der Laufwerkskarte.|Revisa paquetes e instaladores de más de 30 días en el mapa de disco.|Examinez les paquets et installateurs de plus de 30 jours sur la carte du disque.
+Running · skipped|Çalışıyor · atlandı|Aktiv · übersprungen|En uso · omitida|En cours · ignorée
+Leftovers|Kalıntılar|Reste|Restos|Résidus
+Uninstall|Kaldır|Deinstallieren|Desinstalar|Désinstaller
+Any age|Tüm tarihler|Jedes Alter|Cualquier fecha|Toute date
+File name|Dosya adı|Dateiname|Nombre de archivo|Nom du fichier
+Largest 500 matches|En büyük 500 sonuç|500 größte Treffer|500 resultados más grandes|500 plus grands résultats
+Installer filter active. Search resets it.|Kurulum dosyası filtresi açık. Ara düğmesiyle normal aramaya geçersin.|Installationsfilter aktiv. Die Suche setzt ihn zurück.|Filtro de instaladores activo. Buscar lo restablece.|Filtre d’installation actif. Rechercher le réinitialise.
+Could not read saved data.|Kayıtlı veriler okunamadı.|Gespeicherte Daten nicht lesbar.|No se pudieron leer los datos.|Données enregistrées illisibles.
+Replace baseline|Referansı yenile|Vergleich ersetzen|Reemplazar referencia|Remplacer la référence
+Save baseline|Referans kaydet|Vergleich speichern|Guardar referencia|Garder la référence
+Clear saved scans|Kayıtlı taramaları sil|Scans löschen|Borrar análisis|Effacer les analyses
+Folder changes|Klasör değişimleri|Ordneränderungen|Cambios en carpetas|Évolution des dossiers
+Rescan the same folder to compare. Save up to eight local baselines with folder names and sizes. The oldest is replaced.|Karşılaştırmak için aynı klasörü yeniden tara. Klasör adları ve boyutları bu cihazda en çok sekiz konum için saklanır. Sınır aşılınca en eski kayıt yenilenir.|Scanne denselben Ordner erneut. Namen und Größen von bis zu acht Orten bleiben lokal gespeichert. Der älteste Eintrag wird ersetzt.|Analiza la misma carpeta otra vez. Guarda nombres y tamaños locales de hasta ocho ubicaciones. Se reemplaza la más antigua.|Réanalysez le même dossier. Les noms et tailles de huit emplacements sont conservés sur ce PC. Le plus ancien est remplacé.
+Scan incomplete or over 5,000 folders. Choose a smaller folder.|Tarama yarım kaldı veya 5.000 klasör sınırı aşıldı. Daha küçük bir klasör seç.|Scan unvollständig oder über 5.000 Ordner. Kleineren Ordner wählen.|Análisis incompleto o más de 5000 carpetas. Elige una más pequeña.|Analyse incomplète ou plus de 5 000 dossiers. Choisissez un dossier plus petit.
+Skipped items can affect this comparison.|Atlanan öğeler karşılaştırmayı etkileyebilir.|Übersprungene Elemente können den Vergleich beeinflussen.|Los elementos omitidos pueden afectar a la comparación.|Les éléments ignorés peuvent influencer la comparaison.
+No size changes|Boyutlar değişmedi|Keine Größenänderungen|Sin cambios de tamaño|Tailles inchangées
+Files in this folder|Bu klasördeki dosyalar|Dateien in diesem Ordner|Archivos en esta carpeta|Fichiers de ce dossier
+Select up to 20 files.|En fazla 20 dosya seçebilirsin.|Bis zu 20 Dateien wählen.|Elige hasta 20 archivos.|Sélectionnez jusqu’à 20 fichiers.
+Space stays in use until the bin is emptied.|Kutu boşaltılana kadar alan kullanımda kalır.|Platz wird erst beim Leeren frei.|El espacio se libera al vaciar la papelera.|L’espace sera libéré en vidant la corbeille.
+Move the reviewed files to the Recycle Bin?|İncelediğin dosyalar Geri Dönüşüm Kutusu’na taşınsın mı?|Geprüfte Dateien in den Papierkorb verschieben?|¿Mover los archivos revisados a la papelera?|Mettre les fichiers examinés à la corbeille ?
+Moved {0} · skipped {1}|{0} taşındı · {1} atlandı|{0} verschoben · {1} übersprungen|{0} movidos · {1} omitidos|{0} déplacés · {1} ignorés
+
+Alerts appear here and in the tray when hidden. Three readings trigger an alert, with a 15-minute cooldown. CPU uses two checks 30 seconds apart.|Uyarılar burada, uygulama gizliyken sistem tepsisinde görünür. Üç ardışık ölçümden sonra uyarı verilir, aynı uyarı en az 15 dakika bekler. İşlemci için 30 saniye arayla iki ölçüm gerekir.|Hinweise hier und bei ausgeblendeter App im Infobereich. Drei Messwerte lösen sie aus, dann 15 Minuten Pause. Für die CPU gelten zwei Messungen im Abstand von 30 Sekunden.|Avisos aquí y en la bandeja si la app está oculta. Tres lecturas y 15 minutos de pausa. Para la CPU, dos lecturas separadas por 30 segundos.|Alertes ici et dans la zone de notification si l’app est masquée. Trois relevés puis 15 minutes de pause. Pour le processeur, deux relevés à 30 secondes d’intervalle.
+Off|Kapalı|Aus|No|Non
+On|Açık|Ein|Sí|Oui
+Temperature alerts need sensor readings. CPU requires LibreHardwareMonitor.|Sıcaklık uyarıları için sensör verisi, işlemci için LibreHardwareMonitor gerekir.|Temperaturhinweise erfordern Sensordaten. CPU benötigt LibreHardwareMonitor.|Se necesitan sensores de temperatura. La CPU requiere LibreHardwareMonitor.|Les alertes nécessitent des capteurs de température. Le processeur nécessite LibreHardwareMonitor.
+Mint|Nane|Minze|Menta|Menthe
+Sky|Gök mavisi|Himmelblau|Celeste|Bleu ciel
+Rose|Pembe|Rosa|Rosa|Rose
+Accent color|Vurgu rengi|Akzentfarbe|Color de énfasis|Couleur d’accent
+Page transitions|Sayfa geçişleri|Seitenübergänge|Transiciones|Transitions
+Filters|Filtreler|Filter|Filtros|Filtres
+Changes|Değişimler|Änderungen|Cambios|Évolution
+Change this account’s next sign-in? Running apps stay open.|Bu hesabın sonraki oturum açılışı değiştirilsin mi? Çalışan uygulamalar açık kalacak.|Nächste Anmeldung dieses Kontos ändern? Aktive Apps bleiben geöffnet.|¿Cambiar el próximo inicio de sesión? Las apps abiertas seguirán activas.|Modifier la prochaine ouverture de session ? Les applications ouvertes le resteront.
+Setting changed or unavailable. Check Windows Settings.|Ayar değişmiş veya kullanılamıyor. Windows Ayarları’nı kontrol et.|Einstellung geändert oder nicht verfügbar. Windows-Einstellungen prüfen.|Ajuste cambiado o no disponible. Revisa Configuración de Windows.|Réglage modifié ou indisponible. Vérifiez les paramètres Windows.
+All types|Tüm türler|Alle Typen|Todos los tipos|Tous les types
+Video|Video|Videos|Vídeos|Vidéos
+Images|Görseller|Bilder|Imágenes|Images
+Audio|Ses|Audio|Audio|Audio
+Documents|Belgeler|Dokumente|Documentos|Documents
+Archives|Arşivler|Archive|Archivos comprimidos|Archives
+Installers|Kurulum dosyaları|Installationsdateien|Instaladores|Installateurs
+Restore items disabled here at any time. Manage other entries in Windows Settings.|Buradan kapattığın başlangıç öğelerini geri alabilirsin. Diğerlerini Windows Ayarları’ndan yönet.|Hier deaktivierte Einträge lassen sich wiederherstellen. Weitere Einträge in Windows verwalten.|Puedes restaurar las entradas desactivadas aquí. Gestiona las demás en Windows.|Rétablissez ici les entrées désactivées. Gérez les autres dans Windows.
+Select this app in Windows Settings and confirm there. Return here to review folders.|Windows Ayarları’nda bu uygulamayı seçip kaldırmayı onayla. Klasörleri incelemek için buraya dön.|App in Windows auswählen und dort bestätigen. Kehre zur Ordnerprüfung zurück.|Selecciona esta app y confirma en Configuración de Windows. Vuelve para revisar carpetas.|Sélectionnez l’app et confirmez dans les paramètres Windows. Revenez pour examiner les dossiers.
+Open the Windows Installer removal dialog? Return here to review folders.|Windows Installer kaldırma penceresi açılsın mı? Klasörleri incelemek için buraya dön.|Windows Installer zum Entfernen öffnen? Kehre zur Ordnerprüfung zurück.|¿Abrir el diálogo de desinstalación de Windows Installer? Vuelve para revisar carpetas.|Ouvrir la fenêtre de désinstallation de Windows Installer ? Revenez pour examiner les dossiers.
+Enter an exact app folder name.|Uygulama klasörünün tam adını yaz.|Genauen App-Ordnernamen eingeben.|Escribe el nombre exacto de la carpeta de la app.|Saisissez le nom exact du dossier de l’application.
+Still listed in Windows. Finish uninstalling first.|Uygulama hâlâ Windows listesinde. Önce kaldırmayı tamamla.|Noch in Windows gelistet. Zuerst die Deinstallation abschließen.|Aún figura en Windows. Termina la desinstalación.|L’app figure toujours dans Windows. Terminez la désinstallation.
+Checks common application folders for exact names. Matches may include personal data or shared files. Review only.|Yaygın uygulama dizinlerinde adı tam eşleşen klasörleri arar. Kişisel veya ortak dosyalar içerebilir. Yalnızca inceleme yapılır.|Sucht in üblichen App-Verzeichnissen nach exakten Namen. Treffer können persönliche oder gemeinsam genutzte Daten enthalten. Nur Ansicht.|Busca nombres exactos en carpetas habituales. Pueden contener datos personales o compartidos. Solo lectura.|Recherche les noms exacts dans les dossiers habituels. Les résultats peuvent contenir des données personnelles ou partagées. Lecture seule.
+
+Drivers|Sürücüler|Treiber|Controladores|Pilotes
+Check drivers|Sürücüleri denetle|Treiber prüfen|Buscar controladores|Vérifier les pilotes
+Driver updates|Sürücü güncellemeleri|Treiberupdates|Actualizaciones de controladores|Mises à jour des pilotes
+Installed drivers|Kurulu sürücüler|Installierte Treiber|Controladores instalados|Pilotes installés
+Optional updates|İsteğe bağlı güncellemeler|Optionale Updates|Actualizaciones opcionales|Mises à jour facultatives
+Check drivers contacts the Windows update service. Review available drivers and install them in Windows. Optional updates may be older.|Sürücüleri denetle düğmesi Windows Update hizmetine bağlanır. Sunulan sürücüleri inceleyip Windows üzerinden kurabilirsin. İsteğe bağlı sürümler daha eski olabilir.|Die Suche kontaktiert Windows Update. Prüfe und installiere angebotene Treiber in Windows. Optionale Versionen können älter sein.|La búsqueda consulta Windows Update. Revisa e instala los controladores en Windows. Los opcionales pueden ser anteriores.|La recherche contacte Windows Update. Examinez et installez les pilotes dans Windows. Les versions facultatives peuvent être plus anciennes.
+Windows is still checking. You can use other tabs.|Windows denetlemeye devam ediyor. Diğer sekmeleri kullanabilirsin.|Windows sucht noch. Andere Tabs sind verfügbar.|Windows sigue buscando. Puedes usar otras pestañas.|Windows recherche encore. Vous pouvez utiliser les autres onglets.
+Check incomplete. Review Windows Update.|Denetim tamamlanamadı. Windows Update’i kontrol et.|Prüfung unvollständig. Windows Update öffnen.|Búsqueda incompleta. Revisa Windows Update.|Recherche incomplète. Consultez Windows Update.
+Windows returned no driver offers.|Windows bu aramada sürücü güncellemesi sunmadı.|Windows bietet derzeit keine Treiber an.|Windows no ofreció controladores en esta búsqueda.|Windows n’a proposé aucun pilote.
+Available drivers · {0}|Sunulan sürücüler · {0}|Verfügbare Treiber · {0}|Controladores disponibles · {0}|Pilotes disponibles · {0}
+Delete|Sil|Löschen|Eliminar|Supprimer
+Open folder|Klasörü aç|Ordner öffnen|Abrir carpeta|Ouvrir le dossier
+Move this folder and its {0} files to the Recycle Bin?|Bu klasör ve içindeki {0} dosya Geri Dönüşüm Kutusu’na taşınsın mı?|Diesen Ordner mit {0} Dateien in den Papierkorb verschieben?|¿Mover esta carpeta y sus {0} archivos a la papelera?|Mettre ce dossier et ses {0} fichiers à la corbeille ?
+Folder moved to the Recycle Bin.|Klasör Geri Dönüşüm Kutusu’na taşındı.|Ordner in den Papierkorb verschoben.|Carpeta enviada a la papelera.|Dossier mis à la corbeille.
+Over 400 items. Open the folder and select individual files.|400 öğe sınırı aşıldı. Klasörü açıp dosyaları ayrı ayrı seç.|Über 400 Elemente. Öffne den Ordner und wähle einzelne Dateien.|Más de 400 elementos. Abre la carpeta y elige archivos individuales.|Plus de 400 éléments. Ouvrez le dossier et sélectionnez des fichiers.
+Protected location, file type or unsupported drive. Choose personal files on a fixed NTFS drive.|Konum veya dosya türü korumalı ya da sürücü desteklenmiyor. Sabit NTFS diskindeki kişisel dosyalarını seç.|Geschützter Ort oder Dateityp oder ungeeignetes Laufwerk. Persönliche Dateien auf einem lokalen NTFS-Laufwerk wählen.|Ubicación o tipo protegido, o unidad no compatible. Elige archivos personales en una unidad NTFS fija.|Emplacement ou type protégé, ou disque non pris en charge. Choisissez vos fichiers sur un disque NTFS fixe.
+Folder changed or contains unsupported items. Open it and select individual files.|Klasör değişmiş veya desteklenmeyen öğeler içeriyor. Klasörü açıp dosyaları ayrı ayrı seç.|Ordner geändert oder enthält nicht unterstützte Elemente. Öffne ihn und wähle einzelne Dateien.|La carpeta ha cambiado o tiene elementos no compatibles. Ábrela y elige archivos individuales.|Dossier modifié ou éléments non pris en charge. Ouvrez-le et sélectionnez des fichiers.

@@ -6,7 +6,7 @@ using Microsoft.Win32.SafeHandles;
 
 namespace Nabiz
 {
-    internal sealed class RecycleCandidate
+    internal sealed partial class RecycleCandidate
     {
         public readonly string PathName;
         public readonly long Size;
@@ -14,6 +14,7 @@ namespace Nabiz
         private readonly uint volume;
         private readonly ulong id;
         private ProtectedFolders protection;
+        private bool installer;
         internal FileStream OpenVerified()
         {
             if (protection != null && protection.Covers(PathName)) throw new IOException();
@@ -55,7 +56,7 @@ namespace Nabiz
             return !string.IsNullOrEmpty(root) && path.StartsWith(root.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase);
         }
 
-        private static bool Allowed(string path)
+        private static bool Allowed(string path,bool setup)
         {
             if (string.IsNullOrEmpty(path) || path.Length >= 260 || path.Length < 4 || path[1] != ':' ||
                 path[2] != '\\' || path.IndexOf(':', 2) >= 0 || Path.GetFullPath(path) != path) return false;
@@ -77,7 +78,8 @@ namespace Nabiz
             }
             switch (Path.GetExtension(path).ToUpperInvariant())
             {
-                case ".EXE": case ".SYS": case ".DLL": case ".EFI": case ".DRV": case ".OCX":
+                case ".EXE": if(!setup || !FileFilter.SetupFile(Path.GetFileName(path)))return false; break;
+                case ".SYS": case ".DLL": case ".EFI": case ".DRV": case ".OCX":
                 case ".VHD": case ".VHDX": case ".LNK": case ".INI": case ".REG": return false;
             }
             for (var parent = new DirectoryInfo(Path.GetDirectoryName(path)); parent != null && parent.Parent != null; parent = parent.Parent)
@@ -85,11 +87,11 @@ namespace Nabiz
             return true;
         }
 
-        private static RecycleCandidate Inspect(string path, long expectedSize, DateTime expectedTime)
+        private static RecycleCandidate Inspect(string path, long expectedSize, DateTime expectedTime,bool setup=false)
         {
             try
             {
-                if (!Allowed(path)) return null;
+                if (!Allowed(path,setup) || (setup && expectedTime>DateTime.UtcNow.AddDays(-30))) return null;
                 const uint readAttributesAndDelete = 0x10080;
                 using (var file = CreateFile(path, readAttributesAndDelete, 0, IntPtr.Zero, 3, 0x00200000, IntPtr.Zero))
                 {
@@ -117,14 +119,15 @@ namespace Nabiz
             return new RecycleCandidate(path, size, expectedTime, info);
         }
 
-        public static RecycleCandidate From(SpaceNode entry, ProtectedFolders rules = null)
+        public static RecycleCandidate From(SpaceNode entry, ProtectedFolders rules = null,bool setup=false)
         {
             // SpaceNode registers with its parent on construction. Avoid searching
             // the same large directory once per candidate during duplicate scans.
             if (entry == null || entry.Folder || entry.Parent == null || entry.Removed) return null;
             string path = entry.FullPath;
             if (rules != null && rules.Covers(path)) return null;
-            var found = Inspect(path, entry.Bytes, entry.Modified);
+            var found = Inspect(path, entry.Bytes, entry.Modified,setup);
+            if(found!=null) found.installer=setup;
             if (found != null) found.protection = rules;
             return found;
         }
@@ -132,7 +135,8 @@ namespace Nabiz
         internal bool Current()
         {
             if (protection != null && protection.Covers(PathName)) return false;
-            var value = Inspect(PathName, Size, modified);
+            if(directory!=null)return TreeUnchanged();
+            var value = Inspect(PathName, Size, modified,installer);
             return value != null && value.id == id && value.volume == volume;
         }
 
@@ -260,7 +264,7 @@ namespace Nabiz
                 operation.PerformOperations();
                 bool aborted;
                 operation.GetAnyOperationsAborted(out aborted);
-                return !aborted && guard.Done && !File.Exists(file.PathName);
+                return !aborted && guard.Done && !File.Exists(file.PathName) && !Directory.Exists(file.PathName);
             }
             catch (COMException) { return false; }
             catch (UnauthorizedAccessException) { return false; }

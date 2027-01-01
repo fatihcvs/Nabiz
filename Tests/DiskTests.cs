@@ -105,7 +105,7 @@ namespace Nabiz
                 string origin = entry.ExtendedProperty("System.Recycle.DeletedFrom");
                 if (!string.Equals(origin, Path.GetDirectoryName(path), StringComparison.OrdinalIgnoreCase)) continue;
                 entry.InvokeVerb("undelete");
-                for (int i = 0; i < 50 && !File.Exists(path); i++) Thread.Sleep(100);
+                for (int i = 0; i < 50 && !File.Exists(path) && !Directory.Exists(path); i++) Thread.Sleep(100);
                 return;
             }
         }

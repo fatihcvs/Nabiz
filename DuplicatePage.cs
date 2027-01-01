@@ -188,6 +188,7 @@ namespace Nabiz
                 working = false;
                 if (done)
                 {
+                    Journal.Add(2,1,file.Size);
                     group.Copies.Remove(file);
                     if (group.Copies.Count < 2) { duplicateResult.Groups.Remove(group); viewedGroup = null; }
                     InvalidateMap();
@@ -202,6 +203,7 @@ namespace Nabiz
         private void InvalidateMap()
         {
             if (indexing != null) indexing.Cancel();
+            basket.Clear(); reviewing=false;lastMap=null;filters=new FileFilter();
             space = null;
             currentFolder = selectedFile = null;
             entries.Clear();

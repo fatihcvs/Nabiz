@@ -36,7 +36,28 @@ namespace Nabiz
                 Ui.Place(bottom, Applications(false), 0);
                 Ui.Place(bottom, Storage(), 2);
                 content.Children.Add(bottom);
+                var shortcuts=Ui.Columns(-1,12,-1,12,-1);
+                Ui.Place(shortcuts,Shortcut(L.T("Smart cleanup"),"\uEA99",Ui.Mint,delegate{
+                    if(scanning){Navigate(1);return;} SetCleanTab(3);Navigate(1);
+                }),0);
+                Ui.Place(shortcuts,Shortcut(L.T("Maintenance history"),"\uE81C",Ui.Colors[2],delegate{eventTab=1;Navigate(4);}),2);
+                Ui.Place(shortcuts,Shortcut(L.T("Alerts"),"\uEA8F",Ui.Amber,delegate{eventTab=2;Navigate(4);}),4);
+                content.Children.Add(Ui.Space(shortcuts,0,14));
             }
+        }
+
+        private static Button Shortcut(string title,string symbol,string color,Action click)
+        {
+            var b=Ui.Button(title,click);
+            b.Background=Ui.Brush(Ui.CardColor);
+            b.BorderBrush=Ui.Brush(Ui.Line);
+            b.HorizontalContentAlignment=HorizontalAlignment.Stretch;
+            var row=Ui.Columns(29,-1,18);
+            Ui.Place(row,Ui.Icon(symbol,16,color),0);
+            Ui.Place(row,Ui.Text(title,14,Ui.White,true),1);
+            Ui.Place(row,Ui.Icon("\uE76C",12,Ui.Dim),2);
+            b.Padding=new Thickness(14,11,8,11);b.ToolTip=title;b.Content=row;
+            return b;
         }
 
         private void Summary()

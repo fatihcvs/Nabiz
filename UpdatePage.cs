@@ -104,7 +104,7 @@ namespace Nabiz
             var version = offered;
             if (closing || downloading || version == null || updateState == UpdateState.Checking) return;
             if (recording != null) { Tell(L.T("Stop recording before updating.")); return; }
-            if (working || scanning || duplicateJob != null || indexing != null || careJob != null)
+            if (working || scanning || inspecting || duplicateJob != null || indexing != null || careJob != null)
             {
                 Tell(L.T("Finish scanning or file operations before updating."));
                 return;

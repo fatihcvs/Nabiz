@@ -88,7 +88,8 @@ namespace Nabiz
             if(completed.Interrupted) content.Children.Add(Ui.Space(Ui.Paragraph(L.T("Recording stopped after a gap in readings."),13,Ui.Amber),0,0,0,10));
             if(completed.Marks.Count>0)
             {
-                var choices=new ComboBox { MinWidth=205, MaxDropDownHeight=240, Padding=new Thickness(8,5,8,5), FontSize=14 };
+                var choices=new ComboBox { MinWidth=220, MaxDropDownHeight=240, Padding=new Thickness(8,5,8,5), FontSize=14,
+                    Foreground=Ui.Brush(Ui.White),Background=Ui.Brush("#10151D"),BorderBrush=Ui.Brush(Ui.Line) };
                 choices.Items.Add(L.T("Full recording"));
                 foreach(var mark in completed.Marks) choices.Items.Add(L.T("Stutter marked")+" · "+completed.Points[mark].Time.ToLocalTime().ToString("HH:mm:ss"));
                 choices.SelectedIndex=selectedMark+1;
@@ -138,7 +139,7 @@ namespace Nabiz
             var include=new CheckBox { Content=Ui.Text(L.T("Include app names in the report"),13,Ui.Muted),IsChecked=false };
             var export=Ui.Button(L.T("Save report"),delegate
             {
-                SaveText(report.Export(before,include.IsChecked==true),"Nabiz-1.4-",L.T("Save report"),L.T("Report saved."));
+                SaveText(report.Export(before,include.IsChecked==true),"Nabiz-1.5-",L.T("Save report"),L.T("Report saved."));
             },"\uE74E");
             actions.Children.Insert(0,Ui.Space(export,0,0,9));
             string accent=report.Concern>=0 ? Ui.Amber:Ui.Mint;

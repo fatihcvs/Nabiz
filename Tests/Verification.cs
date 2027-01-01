@@ -114,6 +114,25 @@ namespace Nabiz
                     ActionButton(actions,L.T("Stop recording")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     if(recording!=null || completed==null || completed.Points.Count<3) throw new Exception("Live stop failed");
                     Console.WriteLine("OK restore from tray and finish live recording");
+                    Navigate(0);
+                    ActionButton(actions,L.T("Simple")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    ActionButton(content,L.T("Alerts")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Window.UpdateLayout();
+                    step++;
+                    return;
+                }
+                if (step == 11)
+                {
+                    var field=Controls<ComboBox>(content).First();
+                    field.IsDropDownOpen=true;
+                    Window.UpdateLayout();
+                    var popup=(System.Windows.Controls.Primitives.Popup)field.Template.FindName("PART_Popup",field);
+                    if(!popup.IsOpen || !popup.Child.IsVisible)throw new Exception("Threshold popup");
+                    field.SelectedIndex=2;
+                    field.IsDropDownOpen=false;
+                    if(alerts.Limit[0]!=10)throw new Exception("Threshold selection");
+                    field.SelectedIndex=0;
+                    Console.WriteLine("OK live dropdown opens and saves a threshold");
                     timer.Stop();
                     Window.Close();
                     if(tray!=null) throw new Exception("Tray not released");
@@ -324,11 +343,21 @@ namespace Nabiz
         {
             try
             {
+                if (args.Length==1 && args[0]=="--verify-drivers"){
+                    var start=Stopwatch.StartNew();
+                    var offers=DriverOffers.Search();
+                    Console.WriteLine("Windows Update search status "+offers.Code+" · "+offers.Titles.Count+" driver offers · "+start.Elapsed.TotalSeconds+" s");
+                    return offers.Complete?0:1;
+                }
                 if (args.Length == 2 && args[0] == "--verify-setup") { MainWindow.VerifySetup(args[1]); return 0; }
                 if (args.Length == 2 && args[0] == "--verify-public") { MainWindow.VerifyPublished(args[1]); return 0; }
                 if (args.Length == 2 && args[0] == "--verify-feed") { MainWindow.VerifyFeed(args[1]); return 0; }
                 Preferences.DirectoryName = Path.Combine(Environment.CurrentDirectory, "test-config");
                 var app = new Application();
+                if(args.Length==1 && args[0]=="--verify-tools"){
+                    new MainWindow().VerifyRelease15();
+                    return 0;
+                }
                 if (!File.Exists(Preferences.FileName("language"))) Check(L.Index == 0, "English default");
                 if (!Preferences.Save("language", new[] { "xx" })) throw new Exception("Test language");
                 L.Load();
@@ -361,6 +390,7 @@ namespace Nabiz
                 MaintenanceTests.Run(ui);
                 DiskTests.Run(ui);
                 TestHistory();
+                new MainWindow().VerifyRelease15();
                 new MainWindow().VerifyLiveWindow(app);
                 TestCleanup();
                 TestFocus();

@@ -9,7 +9,7 @@ namespace Nabiz
 {
     internal sealed class InstalledApp
     {
-        public string Name, Publisher, Version;
+        public string Name, Publisher, Version, Msi;
         public long Bytes;
         public string Key { get { return Name + "\0" + Publisher + "\0" + Version; } }
 
@@ -41,7 +41,7 @@ namespace Nabiz
                                     InstalledApp previous;
                                     long bytes = kb > 0 ? kb * 1024 : -1;
                                     if (apps.TryGetValue(id, out previous) && previous.Bytes >= bytes) continue;
-                                    apps[id] = new InstalledApp { Name = name, Publisher = publisher, Version = version, Bytes = bytes };
+                                    apps[id] = new InstalledApp { Msi=Convert.ToString(entry.GetValue("WindowsInstaller"))=="1"?child:null, Name = name, Publisher = publisher, Version = version, Bytes = bytes };
                                 }
                             }
                             catch (UnauthorizedAccessException) { }
@@ -65,13 +65,18 @@ namespace Nabiz
         private string installedSearch = "";
         private void ApplicationPage()
         {
-            var tabs = Switch(new[] { L.T("Startup"), L.T("Installed apps") }, installedView ? 1 : 0, delegate(int index)
+            var tabs = Switch(new[] { L.T("Startup"), L.T("Installed apps"), L.T("Leftovers"), L.T("Drivers") }, drivers?3:remnants?2:installedView ? 1 : 0, delegate(int index)
             {
+                if(index==3){ShowDrivers();return;}
+                drivers=false;
+                remnants=index==2;
                 installedView = index == 1;
                 Render(true);
             });
             tabs.HorizontalAlignment = HorizontalAlignment.Left;
             content.Children.Add(Ui.Space(tabs, 0, 0, 0, 15));
+            if(drivers){DriversPage();return;}
+            if(remnants){RemnantPanel();return;}
             if (!installedView) { StartupPage(); return; }
             actions.Children.Add(Ui.Button(L.T("Manage in Windows"), delegate { Launch("ms-settings:appsfeatures"); }, "\uE8A7", true));
             ShowPrograms(InstalledApp.List());
@@ -115,7 +120,9 @@ namespace Nabiz
                     var entry = Ui.Columns(33, -1, 0);
                     Ui.Place(entry, check, 0);
                     Ui.Place(entry, Ui.Space(row,0,0,14), 1);
-                    Ui.Place(entry, stats, 2);
+                    var uninstall=Ui.Button(L.T("Uninstall"),delegate{Uninstall(program);},"",false,true);
+                    uninstall.IsEnabled=!inspecting;
+                    Ui.Place(entry, Ui.Inline(stats,Ui.Space(uninstall,14)), 2);
                     list.Children.Add(entry);
                 }
             };

@@ -38,13 +38,24 @@ for ($round = 1; $round -le $Runs; $round++) {
     $lines = @(Get-Content -LiteralPath $log -Encoding utf8)
     $passed = @($lines | Where-Object { $_ -like 'OK *' })
     $required = @(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Tests\expected.txt') -Encoding utf8)
-    if ($code -ne 0 -or $passed.Count -lt 144 -or ($lines -match '^SKIP ') -or
+    if ($code -ne 0 -or $passed.Count -lt 203 -or ($lines -match '^SKIP ') -or
         (Compare-Object -ReferenceObject $required -DifferenceObject $passed) -or
         $passed -notcontains 'OK English default' -or
         $passed -notcontains 'OK invalid language falls back to English' -or
         @($passed | Where-Object { $_ -match '^OK UI language and compact layout (en|tr|de|es|fr)$' } | Sort-Object -Unique).Count -ne 5 -or
         $passed -notcontains 'OK session reports in all languages' -or
         $passed -notcontains 'OK recording export defaults to private' -or
+        $passed -notcontains 'OK folder and nested file restored intact' -or
+        $passed -notcontains 'OK new file after folder review vetoes recycle' -or
+        $passed -notcontains 'OK two recycled test files restored and recorded' -or
+        $passed -notcontains 'OK file row delete opens preview without deleting' -or
+        $passed -notcontains 'OK drivers in five languages without automatic online search' -or
+        $passed -notcontains 'OK startup exact restore on fixture' -or
+        $passed -notcontains 'OK only selected DirectX fixture removed' -or
+        $passed -notcontains 'OK live dropdown opens and saves a threshold' -or
+        $passed -notcontains 'OK folder baseline round trip' -or
+        $passed -notcontains 'OK exact leftover review is read only' -or
+        @($passed | Where-Object { $_ -match '^OK storage cleanup history alerts and accent (en|tr|de|es|fr)$' } | Sort-Object -Unique).Count -ne 5 -or
         $passed -notcontains 'OK comparison deltas and missing sensors' -or
         $passed -notcontains 'OK live recording and stutter marker while hidden' -or
         $passed -notcontains 'OK restore from tray and finish live recording' -or

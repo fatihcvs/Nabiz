@@ -112,7 +112,7 @@ namespace Nabiz
 
         public string Export()
         {
-            return L.T("Nabız 1.4  •  Session report") + Environment.NewLine +
+            return L.T("Nabız 1.5  •  Session report") + Environment.NewLine +
                 L.T("Values show peaks up to 30 seconds before each event. Concurrent activity alone cannot identify the cause.") +
                 Environment.NewLine + Environment.NewLine +
                 string.Join(Environment.NewLine + Environment.NewLine, Incidents.Select(i => i.Report()));
@@ -123,6 +123,7 @@ namespace Nabiz
     {
         public string Name;
         public bool? Enabled;
+        internal StartupControl Control;
         public static List<StartupItem> Read()
         {
             var result = new List<StartupItem>();
@@ -140,7 +141,7 @@ namespace Nabiz
                         if (bytes[0] == 2 || bytes[0] == 6) enabled = true;
                         if (bytes[0] == 3 || bytes[0] == 7) enabled = false;
                     }
-                    result.Add(new StartupItem { Name = name, Enabled = enabled });
+                    result.Add(new StartupItem { Name = name, Enabled = enabled, Control=StartupControl.Read(run,status,name) });
                 }
             }
             return result;

@@ -142,3 +142,62 @@ OK in-use file retained
 OK outside path rejected
 OK own test priority lowered
 OK own test priority restored
+OK home opens smart cleanup without scanning
+OK home opens local maintenance history
+OK home opens alert settings
+OK startup fixture disables flag without touching command
+OK reject startup restore for changed command
+OK startup exact restore on fixture
+OK startup external disable preserved
+OK unknown startup format preserved
+OK security app not offered a toggle
+OK smart cache allowlist age and open app
+OK reopened editor preserved
+OK smart cache rechecks exclusions
+OK only selected DirectX fixture removed
+OK uninstall review rejects paths and arbitrary arguments
+OK listed app blocks leftover review
+OK exact leftover review is read only
+OK protected leftover ignored
+OK live smart scan starts with no selections
+OK installer filter restricts executable review
+OK multi-selection requires review before recycle
+OK batch skips modified file and preserves unselected files
+OK two recycled test files restored and recorded
+OK alert defaults validation and persistence
+OK disk alert counts drives independently
+OK memory alert rejects gaps
+OK notification cooldown
+OK temperature checks reject sentinel readings
+OK display persistent in-app notification
+OK notification opens thresholds
+OK local maintenance history excludes paths
+OK maintenance history rotates at one hundred
+OK combined case-insensitive age size and type filter
+OK filter returns five hundred largest matches
+OK filter cancellation
+OK folder growth shrink new and missing directories
+OK comparison location and loose files
+OK baseline rotation and clear
+OK folder baseline round trip
+OK storage cleanup history alerts and accent en
+OK storage cleanup history alerts and accent de
+OK storage cleanup history alerts and accent es
+OK storage cleanup history alerts and accent fr
+OK storage cleanup history alerts and accent tr
+OK live dropdown opens and saves a threshold
+OK scan root never recycled
+OK protected descendant blocks folder recycle
+OK ordinary folder eligible
+OK locked child vetoes directory recycle
+OK changed child vetoes directory recycle
+OK blocked child type vetoes directory recycle
+OK new file after folder review vetoes recycle
+OK visible folder delete opens review only
+OK folder recycle disposable fixture
+OK folder and nested file restored intact
+OK read-only local driver inventory and search
+OK driver search filter and incomplete status
+OK drivers in five languages without automatic online search
+OK driver check failure does not claim current
+OK file row delete opens preview without deleting

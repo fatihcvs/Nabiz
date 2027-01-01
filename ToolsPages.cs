@@ -82,7 +82,7 @@ namespace Nabiz
         {
             actions.Children.Add(Ui.Button(L.T("Manage in Windows"), delegate { Launch("ms-settings:startupapps"); }, "\uE8A7", true));
             var list = Ui.Stack(Ui.Text(L.T("Apps at sign-in"), 19, Ui.White, true),
-                Ui.Space(Ui.Paragraph(L.T("Disable rarely used apps in Windows Settings. The list refreshes when you return.")), 0, 7));
+                Ui.Space(Ui.Paragraph(L.T("Restore items disabled here at any time. Manage other entries in Windows Settings.")), 0, 7));
             try
             {
                 var entries = StartupItem.Read();
@@ -93,7 +93,10 @@ namespace Nabiz
                         item.Enabled == true ? Ui.Mint : Ui.Muted);
                     var app = Ui.Text(item.Name, 15, Ui.White, true);
                     app.ToolTip = item.Name;
-                    list.Children.Add(Ui.Pair(app, badge));
+                    var buttons=Ui.Inline(badge);
+                    if(item.Control!=null)
+                        buttons.Children.Add(Ui.Space(Ui.Button(item.Control.Restore?L.T("Restore startup"):L.T("Disable at sign-in"),delegate{ChangeStartup(item);}),10));
+                    list.Children.Add(Ui.Pair(app,buttons));
                 }
                 if (entries.Count == 0) list.Children.Add(Ui.Space(Ui.Paragraph(L.T("No Run entries for this account.")), 0, 20));
             }
@@ -163,6 +166,7 @@ namespace Nabiz
         private void AboutPage()
         {
             UpdatePanel();
+            StylePage();
             var body = Ui.Stack(Ui.Pair(Ui.Text("Nabız", 23, Ui.White, true), Ui.Badge(Updates.Current.ToString(3), Ui.Mint)),
                 Ui.Space(Ui.Paragraph(L.T("Local performance monitor for Windows. Select a resource card to open its detailed chart.")), 0, 9));
             Action<string, string> section = delegate(string name, string detail)
