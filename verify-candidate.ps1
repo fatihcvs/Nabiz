@@ -38,7 +38,7 @@ for ($round = 1; $round -le $Runs; $round++) {
     $lines = @(Get-Content -LiteralPath $log -Encoding utf8)
     $passed = @($lines | Where-Object { $_ -like 'OK *' })
     $required = @(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Tests\expected.txt') -Encoding utf8)
-    if ($code -ne 0 -or $passed.Count -lt 118 -or ($lines -match '^SKIP ') -or
+    if ($code -ne 0 -or $passed.Count -lt 119 -or ($lines -match '^SKIP ') -or
         (Compare-Object -ReferenceObject $required -DifferenceObject $passed) -or
         $passed -notcontains 'OK English default' -or
         $passed -notcontains 'OK invalid language falls back to English' -or

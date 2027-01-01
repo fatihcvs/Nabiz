@@ -305,6 +305,7 @@ namespace Nabiz
             {
                 if (args.Length == 2 && args[0] == "--verify-setup") { MainWindow.VerifySetup(args[1]); return 0; }
                 if (args.Length == 2 && args[0] == "--verify-public") { MainWindow.VerifyPublished(args[1]); return 0; }
+                if (args.Length == 2 && args[0] == "--verify-feed") { MainWindow.VerifyFeed(args[1]); return 0; }
                 Preferences.DirectoryName = Path.Combine(Environment.CurrentDirectory, "test-config");
                 var app = new Application();
                 if (!File.Exists(Preferences.FileName("language"))) Check(L.Index == 0, "English default");

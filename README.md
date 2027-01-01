@@ -101,6 +101,8 @@ The chart holds up to 15 minutes and the event log holds up to 100 events in mem
 
 ## Updates
 
+If you installed 1.3.0, [run the latest Setup once](https://github.com/fatihcvs/Nabiz/releases/latest/download/Nabiz-Setup.exe) to get the update connection fix in 1.3.1.
+
 A banner appears when a newer release is available. Select **Update now** and confirm to download, verify, install and reopen Nabız. Save any reports first. Choose **Later** to keep working. Go to **About → Check for updates** to check again.
 
 <details>
@@ -142,6 +144,12 @@ Run in a local NTFS folder under your Windows profile with a functioning Recycle
 ```
 
 Each run checks live readings and the desktop UI. File removal, restore and priority checks use disposable fixtures and the verifier process. The suite stops on a failed or skipped check or a change to the inputs. Keep the generated logs and screenshots private because they can contain real process names and paths.
+
+Before publishing an update, exercise the live HTTPS connection and signature verification against the current public release with the new verifier. Supply a trusted local copy of the currently published installer.
+
+~~~powershell
+.\checks\YOUR-RUN-DIRECTORY\bin\Verify.exe --verify-feed .\previous\Nabiz-Setup.exe
+~~~
 
 With Inno Setup 6 installed, pass the evidence directory printed by the verifier.
 

@@ -57,8 +57,15 @@ namespace Nabiz
             UpdateAssert(Updates.Check(Updates.Current) == null, "public check reports current version");
         }
 
+        internal static void VerifyFeed(string previousPackage)
+        {
+            var published = Updates.Check(new Version(1,2,0));
+            UpdateAssert(published != null && Hash(published.Download()) == Hash(File.ReadAllBytes(previousPackage)), "live TLS and signed GitHub download");
+        }
+
         public void VerifyUpdates()
         {
+            UpdateAssert((int)System.Net.ServicePointManager.SecurityProtocol == 0, "updater uses Windows TLS defaults");
             byte[] data = Encoding.UTF8.GetBytes("Nabiz inert setup test");
             string tag = "v1.10.0";
             byte[] metadata = Metadata(tag,data);

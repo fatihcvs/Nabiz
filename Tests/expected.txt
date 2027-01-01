@@ -35,6 +35,7 @@ OK manual review survives app filtering
 OK unknown sizes excluded from known total
 OK partial scans labelled
 OK care invalidation clears consent
+OK updater uses Windows TLS defaults
 OK update numerical version order
 OK update rejects equal and older versions
 OK update excludes drafts and previews
