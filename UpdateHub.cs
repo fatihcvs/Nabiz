@@ -15,7 +15,7 @@ namespace Nabiz
         private Func<SoftwareOffer,Action<string>,InstallStatus> softwareInstall=SoftwareCatalog.Install;
         private SoftwareCatalog software;
         private bool applyingPackage, checkingSoftware, softwareError;
-        private bool packageBusy {get{return applyingPackage || checkingDrivers || checkingSoftware || downloading;}}
+        private bool packageBusy {get{return applyingPackage || checkingDrivers || checkingSoftware || downloading || vaultBusy;}}
         private string packageName, packageStage;
         private InstallStatus? packageResult;
         private int packagePage;
@@ -56,12 +56,13 @@ namespace Nabiz
                 software.Items.Count(x=>!excluded.Contains(SkippedOffers.Key(x)))):0;
             var scanButton=Ui.Button(scanning?L.T("Scanning…"):driver?L.T("Check drivers"):L.T("Check software"),
                 driver?(Action)FindDrivers:FindSoftware,"\uE721",true);
-            scanButton.IsEnabled=!packageBusy;
+            scanButton.IsEnabled=!packageBusy && preview==null;
             actions.Children.Add(scanButton);
 
             var source=driver?"Windows Update":"WinGet";
             string title=driver?L.T("Driver updates"):L.T("Software updates");
             var header=Ui.Stack(Ui.Pair(Ui.Text(title,19,Ui.White,true),Ui.Badge(source,Ui.Mint)));
+            DrawQueueControls(driver,header);
             string note=driver?L.T("Optional drivers can be older. Update only if needed. Windows may ask for administrator approval."):
                 L.T("Save your work and close the app first. WinGet checks supported apps. The installer may ask for approval.");
             header.Children.Add(Ui.Space(Ui.Paragraph(note,13),0,7));
@@ -91,15 +92,17 @@ namespace Nabiz
                     },"\uE8A7",false,true);
                     var log=Ui.Button(L.T("Update history"),delegate{Launch("ms-settings:windowsupdate-history");},"\uE81C",false,true);
                     header.Children.Add(Ui.Space(Ui.Inline(manager,Ui.Space(log,12)),0,6));
+                    DrawVault(header);
                 }
             }else{
                 var installed=Ui.Button(L.T("Installed apps"),delegate{remnants=false;installedView=true;Navigate(3);},"\uE71D",false,true);
                 var historyButton=Ui.Button(L.T("Maintenance history"),delegate{eventTab=1;Navigate(4);},"\uE81C",false,true);
                 header.Children.Add(Ui.Space(Ui.Inline(installed,Ui.Space(historyButton,12)),0,8));
             }
+            HistoryControls(header);
             if(excluded.Count>0){
                 var reset=Ui.Button(L.F("Show skipped versions again · {0}",excluded.Count),delegate{SetSkipped(driver,null);},"\uE7A7",false,true);
-                reset.IsEnabled=!packageBusy;reset.HorizontalAlignment=HorizontalAlignment.Left;
+                reset.IsEnabled=!packageBusy && preview==null;reset.HorizontalAlignment=HorizontalAlignment.Left;
                 header.Children.Add(Ui.Space(reset,0,7));
             }
             if(error)header.Children.Add(Ui.Space(Ui.Paragraph(driver?L.T("Check incomplete. Review Windows Update."):
@@ -110,12 +113,13 @@ namespace Nabiz
                     total>0?L.T("All listed versions were skipped."):driver?L.T("Windows returned no driver offers."):L.T("No matching WinGet updates.");
                 header.Children.Add(Ui.Rule());
                 header.Children.Add(Ui.Pair(Ui.Paragraph(label,15,Ui.Mint),Ui.Text(stamp,13,Ui.Muted)));
+                if(driver && count>0)header.Children.Add(Ui.Paragraph(L.F("Eligible for the queue · {0}",EligibleUpdates(true).Count),13,Ui.Muted));
                 if(!driver && software.Skipped>0)header.Children.Add(Ui.Space(Ui.Paragraph(L.F("Unclear matches skipped · {0}",software.Skipped),13,Ui.Amber),0,5));
             }
             var box=Ui.Box(header,"#153139",18,15,"#2E4857");
             box.Background=new LinearGradientBrush(Ui.Brush("#153139").Color,Ui.Brush("#1A2A44").Color,16);
             content.Children.Add(Ui.Space(box,0,0,0,14));
-            if(!checkedOnce || error || count==0)return;
+            if(!checkedOnce || error || count==0 || preview!=null)return;
             var rows=Ui.Stack();
             if(driver)foreach(var offer in offers.Items){
                 var item=offer;
@@ -130,7 +134,18 @@ namespace Nabiz
                     Ui.Place(grid,Ui.Badge(L.T("Optional"),Ui.Amber),0);Ui.Place(grid,Ui.Space(details,9),1);
                     line.Children.Add(grid);
                 }else line.Children.Add(details);
-                AddPackage(rows,item.Title,line,item.Supported,delegate{ApplyPackage(item,null);},true,item.Ticket);
+                if(item.Device!=null){
+                    var d=item.Device;
+                    var current=string.Join("   ·   ",new[]{d.Provider,d.Date.Year>1900?d.Date.ToString("d",L.Culture):null}.Where(s=>!string.IsNullOrEmpty(s)));
+                    line.Children.Add(Ui.Space(Ui.Paragraph(d.Version+"  →  "+(item.Target.Length==0?"—":item.Target)+"    "+current,13,Ui.Mint),0,5));
+                }
+                if(!item.Eligible){
+                    string reason=item.Device==null?L.T("No unique device match."):
+                        !DriverMatch.Exportable(item.Device)?L.T("This driver cannot be backed up."):
+                        !DriverMatch.Newer(item.Device,item.Target,item.Date)?L.T("Older, equal or unknown version."):L.T("Check in Windows");
+                    line.Children.Add(Ui.Space(Ui.Paragraph(reason,13,Ui.Amber),0,5));
+                }
+                AddPackage(rows,item.Title,line,item.Eligible,delegate{ApplyPackage(item,null);},true,item.Ticket);
             }
             else foreach(var offer in software.Items){
                 var item=offer;
@@ -167,51 +182,14 @@ namespace Nabiz
             rows.Children.Add(grid);
         }
 
-        private async void ApplyPackage(DriverPackage driver,SoftwareOffer app)
-        {
-            if(packageBusy || closing || working || (driver==null)==(app==null))return;
-            if(driver!=null?skippedDrivers.Contains(driver.Ticket):skippedApps.Contains(SkippedOffers.Key(app)))return;
-            if(driver!=null && (page!=10 || !driver.Supported || offers==null || !offers.Complete || !offers.Items.Contains(driver)))return;
-            if(app!=null && (page!=11 || !app.Valid || software==null || !software.Items.Contains(app)))return;
-            packagePage=page;packageResult=null;applyingPackage=true;
-            packageName=driver!=null?driver.Title:app.Name;
-            packageStage="Checking the offer again…";
-            Render(true);
-            IProgress<string> progress=new Progress<string>(stage=>{
-                if(!applyingPackage || closing)return;
-                packageStage=stage;
-                if(page==10 || page==11)Render(false);
-            });
-            try{
-                packageResult=await Task.Run(()=>driver!=null?driverInstall(driver,progress.Report):softwareInstall(app,progress.Report));
-            }catch(Exception){packageResult=InstallStatus.Failed;}
-            finally{
-                applyingPackage=false;
-                if(packageResult==InstallStatus.Done || packageResult==InstallStatus.Restart){
-                    Journal.Add(driver!=null?7:8,1);
-                    if(driver!=null)localDrivers=null;
-                }
-                if(packageResult==InstallStatus.Done){
-                    if(driver!=null){
-                        offers.Items.RemoveAll(p=>p.Id==driver.Id);
-                        if(offers.Items.Count==0)offers=null;
-                    }else{
-                        software.Items.Remove(app);
-                        if(software.Items.Count==0)software=null;
-                    }
-                }else if(packageResult!=InstallStatus.Cancelled && packageResult!=InstallStatus.Denied){
-                    if(driver!=null)offers=null;else software=null;
-                }
-                if(!closing && page==10 && localDrivers==null && !readingDrivers)ReadDrivers();
-                else if(!closing && (page==10 || page==11))Render(true);
-            }
-        }
-
         private static string ResultText(InstallStatus result)
         {
             switch(result)
             {
                 case InstallStatus.Done:return L.T("Update installed.");
+                case InstallStatus.BackupFailed:return L.T("Backup failed or could not be verified. Installation stopped.");
+                case InstallStatus.BackupDenied:return L.T("No permission to save the backup. Installation stopped.");
+                case InstallStatus.NoSpace:return L.T("Not enough space for the backup. Installation stopped.");
                 case InstallStatus.Restart:return L.T("Installed. Restart Windows to finish.");
                 case InstallStatus.Cancelled:return L.T("Cancelled.");
                 case InstallStatus.Busy:return L.T("Another installation is in progress.");

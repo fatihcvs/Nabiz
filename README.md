@@ -16,7 +16,7 @@
 
 <p align="center"><img src="docs/images/overview.png" width="870" alt="Nabız showing processor, memory, graphics and storage charts with sample readings" /></p>
 
-**New in 1.6** · Open **Drivers** or **Software** from the sidebar. Check for updates and select **Update** beside one item.
+**New in 1.7** · Open **Drivers** or **Software**, check for updates and choose **Update all** to review the queue. You can also update a single item.
 
 ## Quick start
 
@@ -85,13 +85,24 @@ For old installers, choose a downloads folder on the same screen. Review package
 
 ### Update a driver or desktop app
 
-**Drivers → Check drivers** lists visible driver offers from the Windows Update service configured on this PC. The installed driver list works offline. A driver offered as optional can be older than your installed driver. Only choose a driver you need. Use **Update** on its row to request administrator approval. A separate instance checks the same offer and revision again, presents any new terms and asks Windows to download and install only that package. It will report if a restart is required. Nabız never requests an automatic restart. Beta drivers and offers identified as BIOS or firmware are left to Windows. The inventory reads the active device version when available. **Driver recovery** links to update history and Device Manager, where Windows may offer a previous driver. Nabız does not create automatic driver backups. See [Microsoft's driver guidance](https://support.microsoft.com/en-us/windows/hardware/drivers/automatically-get-recommended-and-updated-hardware-drivers).
+**Drivers → Check drivers** lists visible driver offers from the Windows Update service configured on this PC. The installed driver list works offline. A driver offered as optional can be older than your installed driver. Only choose a driver you need. Use **Update** on its row to request administrator approval. A separate instance checks the same offer and revision again, presents any new terms and asks Windows to download and install only that package. It will report if a restart is required. Nabız never requests an automatic restart. Beta drivers and offers identified as BIOS or firmware are left to Windows. The inventory reads the active device version when available. **Driver recovery** links to update history and Device Manager, where Windows may offer a previous driver. Nabız exports and verifies the current driver before starting an in-app driver update. If backup fails, installation stops. See [Microsoft's driver guidance](https://support.microsoft.com/en-us/windows/hardware/drivers/automatically-get-recommended-and-updated-hardware-drivers).
 
 **Software → Check software** uses a recent [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/) from Microsoft App Installer. It shows the installed version, available version and package ID for matching desktop apps. Save your work and close the app before selecting **Update** on a row. Nabız checks the match again, requests the exact ID and version from the winget source and checks the result. Unclear matches are skipped. A missing listing does not mean an app is current. Some upgrades require a vendor installer, license agreement or administrator approval. Open **Installed apps** to review the full desktop inventory.
 
 **Skip this version** hides the exact offer on this PC. New software versions remain visible. Use **Show skipped versions again** on the same page to clear those choices. The app stores at most 300 hashed identifiers per page under your local preferences. Skipping an offer has no effect on system update policies.
 
 The two checks are manual. They may contact Windows Update, the configured WinGet source and, when you install a package, its publisher. No driver or software package is preselected for unattended updates. A successful update adds its category, time and count to the local maintenance history without device or program names.
+
+### Review a queue and recover a driver
+
+**Update all** prepares an editable list of eligible offers. Deselect anything you want to keep, then choose **Start updates** or **Back up and update**. Packages run one at a time. Stop after the current item, or let the queue stop on the first failure, cancellation, uncertain result or restart request. Windows may request approval more than once. Remaining offers can be checked again.
+
+Nabız matches driver offers against hardware and compatible IDs and checks the active device instance. Missing or ambiguous matches, built-in drivers without an exportable package, older or equal versions and unclear version numbers stay out of the queue. Competing offers for the same device also stay out of the queue.
+
+- Choose **Back up driver** in the installed list to make a local copy of an eligible package. Automatic and manual exports check free space, file count, file hashes and catalog signatures. Nabız protects the driver backup directory from its cleanup actions.
+- In **Driver recovery**, manage backups or choose **Restore in Windows** for an earlier version on the same device. Nabız checks the stored package and current device before opening Device Manager. Confirm the rollback in Windows, then return and select **Check restored version** to read the active version and device error code. Windows decides which previous driver is available. Restoring is never automatic.
+- Backups stay under `%LOCALAPPDATA%\Nabiz\DriverBackups`. Each includes the package, a hashed device identifier, its display name, version, timestamp and verification data. Use **Manage backups** to review them in Explorer. Keep the whole backup folder together.
+- **Detailed history** is off by default. Enable it on either updates page to keep up to 100 results on this PC, including device or app names, versions, timestamps and restart requests. Clearing that history leaves the backups intact.
 
 ### Alerts and maintenance history
 

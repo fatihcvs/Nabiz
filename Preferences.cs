@@ -115,6 +115,7 @@ namespace Nabiz
         public bool Covers(string path)
         {
             if (!Available) return true;
+            if(DriverVault.Protects(path))return true;
             foreach (var prefix in paths)
                 if (path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ||
                     string.Equals(path.TrimEnd('\\'), prefix.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) return true;

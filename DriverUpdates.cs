@@ -17,14 +17,18 @@ namespace Nabiz
     internal enum InstallStatus
     {
         Failed=30, Done, Restart, Cancelled, Changed, Busy, RestartFirst, DownloadFailed,
-        License, WindowsOnly, CheckFailed, Denied, VerifyAgain
+        License, WindowsOnly, CheckFailed, Denied, VerifyAgain, BackupFailed, NoSpace, BackupDenied
     }
 
     internal class DriverPackage
     {
         public Guid Id;
         public int Revision, Action;
-        public string Title, Group, Model, Provider, License;
+        public string Title, Group, Model, Provider, License, Hardware;
+        internal DriverRow Device;
+        internal string Target{get{return DriverMatch.Target(Title);}}
+        internal bool Eligible{get{return Supported && !string.IsNullOrEmpty(Hardware) && DriverMatch.Exportable(Device) &&
+            DriverMatch.Newer(Device,Target,Date);}}
         public DateTime Date;
         public long Bytes;
         public bool Beta, LicenseNeeded;
@@ -45,7 +49,8 @@ namespace Nabiz
             get
             {
                 var data=string.Join("\n",Id.ToString("D"),Revision.ToString(CultureInfo.InvariantCulture),
-                    Action.ToString(CultureInfo.InvariantCulture),Title,Group,Model,Provider,LicenseNeeded?License:"");
+                    Action.ToString(CultureInfo.InvariantCulture),Title,Group,Model,Provider,LicenseNeeded?License:"",Hardware,
+                    Device==null?"":string.Join("\n",Device.Instance,Device.Inf,Device.Version));
                 using(var sha=SHA256.Create())
                     return BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(data))).Replace("-","");
             }
@@ -60,6 +65,7 @@ namespace Nabiz
                     Bytes=Convert.ToInt64(update.MaxDownloadSize),LicenseNeeded=!(bool)update.EulaAccepted};
                 try{
                     result.Group=(string)update.DriverClass;
+                    result.Hardware=(string)update.DriverHardwareID;
                     result.Model=(string)update.DriverModel;
                     result.Provider=(string)update.DriverProvider;
                     result.Date=(DateTime)update.DriverVerDate;
@@ -97,14 +103,17 @@ namespace Nabiz
                 if(offers.Code!=2 && offers.Code!=3)return offers;
                 items=result.Updates;
                 int count=(int)items.Count;
+                List<DriverMatch> devices=new List<DriverMatch>();
+                if(count>0)try{devices=DriverMatch.Inventory();}catch(System.Management.ManagementException){}
                 for(int i=0;i<count;i++)
                 {
                     dynamic item=items[i];
                     try{
                         DriverPackage package=DriverPackage.Read(item);
                         if(package==null)continue;
+                        package.Device=DriverMatch.Unique(package.Hardware,devices,DeviceProperties.Refresh);
                         offers.Items.Add(package);
-                        if(install!=null && offers.Complete && package.Supported && package.Ticket==ticket){
+                        if(install!=null && offers.Complete && package.Eligible && package.Ticket==ticket){
                             install((object)session,(object)item,package);
                             break;
                         }
@@ -129,7 +138,14 @@ namespace Nabiz
         }
         public static InstallStatus Request(DriverPackage driver,Action<string> stage)
         {
-            if(!driver.Supported)return InstallStatus.WindowsOnly;
+            if(!driver.Eligible)return InstallStatus.WindowsOnly;
+            stage("Backing up and verifying…");
+            try{
+                DriverVault.Export(driver.Device);
+            }catch(UnauthorizedAccessException){return InstallStatus.BackupDenied;}
+            catch(System.IO.IOException ex){return ex.Message=="Space"?InstallStatus.NoSpace:InstallStatus.BackupFailed;}
+            catch(Exception){return InstallStatus.BackupFailed;}
+            stage("Checking the offer again…");
             var nonce=Guid.NewGuid();
             var name=SessionName(nonce,driver.Ticket);
             var path=Assembly.GetExecutingAssembly().Location;
@@ -149,7 +165,19 @@ namespace Nabiz
                         if(download.WaitOne(0))stage("Downloading…");
                         if(install.WaitOne(0))stage("Installing…");
                     }
-                    if(Enum.IsDefined(typeof(InstallStatus),child.ExitCode))return (InstallStatus)child.ExitCode;
+                    if(Enum.IsDefined(typeof(InstallStatus),child.ExitCode)){
+                        var status=(InstallStatus)child.ExitCode;
+                        if(status==InstallStatus.Done){
+                            stage("Checking the result…");
+                            for(int i=0;i<5;i++){
+                                var current=DriverMatch.Active(driver.Device.Instance);
+                                if(current!=null && current.Problem==0 && DriverMatch.Same(current.Version,driver.Target))return status;
+                                Thread.Sleep(400);
+                            }
+                            return InstallStatus.VerifyAgain;
+                        }
+                        return status;
+                    }
                     return InstallStatus.Failed;
                 }
             }catch(System.ComponentModel.Win32Exception ex){return ex.NativeErrorCode==1223?InstallStatus.Cancelled:InstallStatus.Denied;}
@@ -173,6 +201,9 @@ namespace Nabiz
                     try{
                         var status=InstallStatus.Changed;
                         var scan=DriverOffers.Visit(args[2],(session,item,package)=>{
+                            if(!DriverVault.Unchanged(package.Device,DriverMatch.Active(package.Device.Instance))){
+                                status=InstallStatus.Changed;return;
+                            }
                             status=Apply(session,item,package,args[2],()=>download.Set(),()=>install.Set(),CreateCollection,ReviewTerms);
                         });
                         return (int)(scan.Complete?status:InstallStatus.CheckFailed);

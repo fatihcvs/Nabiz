@@ -38,7 +38,7 @@ for ($round = 1; $round -le $Runs; $round++) {
     $lines = @(Get-Content -LiteralPath $log -Encoding utf8)
     $passed = @($lines | Where-Object { $_ -like 'OK *' })
     $required = @(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Tests\expected.txt') -Encoding utf8)
-    if ($code -ne 0 -or $passed.Count -lt 230 -or ($lines -match '^SKIP ') -or
+    if ($code -ne 0 -or $passed.Count -lt 255 -or ($lines -match '^SKIP ') -or
         (Compare-Object -ReferenceObject $required -DifferenceObject $passed) -or
         $passed -notcontains 'OK English default' -or
         $passed -notcontains 'OK invalid language falls back to English' -or
@@ -52,6 +52,11 @@ for ($round = 1; $round -le $Runs; $round++) {
         $passed -notcontains 'OK drivers in five languages without automatic online search' -or
         $passed -notcontains 'OK successful software receipt requires exact installed ID and version' -or
         $passed -notcontains 'OK driver license requires positive consent' -or
+        $passed -notcontains 'OK recovery only offered for same device and earlier driver' -or
+        $passed -notcontains 'OK driver backup failure preserves pending offers and stops queue' -or
+        $passed -notcontains 'OK four selected apps processed exactly once' -or
+        $passed -notcontains 'OK two distinct driver fixtures processed sequentially' -or
+        $passed -notcontains 'OK clearing update history leaves backups intact' -or
         $passed -notcontains 'OK active Plug and Play driver version lookup by instance ID' -or
         $passed -notcontains 'OK skip covers only one software version without storing its name' -or
         $passed -notcontains 'OK live one-click driver cancellation and double-click guard with fixture' -or

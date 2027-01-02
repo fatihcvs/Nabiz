@@ -10,7 +10,8 @@ namespace Nabiz
 {
     internal sealed class DriverRow
     {
-        internal string Name, Provider, Version, Group;
+        internal string Name, Provider, Version, Group,Inf,Instance;
+        internal int Problem=-1;
         internal DateTime Date;
         internal static List<DriverRow> Inventory()
         {
@@ -29,7 +30,7 @@ namespace Nabiz
                 DeviceProperties.Refresh(Convert.ToString(entry["DeviceID"]),row);
                 if(row.Version.Length!=0)result.Add(row);
             }
-            return result.GroupBy(d=>new{d.Name,d.Provider,d.Version,d.Group}).Select(g=>g.First())
+            return result.GroupBy(d=>new{d.Name,d.Provider,d.Version,d.Group,d.Instance}).Select(g=>g.First())
                 .OrderBy(d=>d.Provider=="Microsoft").ThenBy(d=>d.Name).ToList();
         }
         internal bool Matches(string term)
@@ -111,8 +112,14 @@ namespace Nabiz
                 {
                     var name=Ui.Text(row.Name,14,Ui.White,true);name.ToolTip=name.Text;
                     var version=Ui.Text(row.Version,14,Ui.Mint,true);
-                    var line=Ui.Pair(Ui.Stack(name,Ui.Space(Ui.Text(row.Provider+"   ·   "+row.Group,13,Ui.Muted),0,4)),
-                        Ui.Stack(version,Ui.Space(Ui.Text(row.Date==DateTime.MinValue?"—":row.Date.ToString("d",L.Culture),13,Ui.Muted),0,4)));
+                    var details=Ui.Stack(version,Ui.Space(Ui.Text(row.Date==DateTime.MinValue?"—":row.Date.ToString("d",L.Culture),13,Ui.Muted),0,4));
+                    var tools=Ui.Inline(details);
+                    if(DriverMatch.Exportable(row)){
+                        var backup=Ui.Button(L.T("Back up driver"),delegate{SaveDriver(row);},"\uE74E",false,true);
+                        backup.IsEnabled=!packageBusy && preview==null;
+                        tools.Children.Add(Ui.Space(backup,14));
+                    }
+                    var line=Ui.Pair(Ui.Stack(name,Ui.Space(Ui.Text(row.Provider+"   ·   "+row.Group,13,Ui.Muted),0,4)),tools);
                     body.Children.Add(Ui.Rule());body.Children.Add(line);
                 }
             };

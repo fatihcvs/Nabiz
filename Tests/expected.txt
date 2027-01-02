@@ -228,3 +228,28 @@ OK skip covers only one software version without storing its name
 OK reset software skips without losing other results
 OK missing device keeps inventory fallback
 OK active Plug and Play driver version lookup by instance ID
+OK hardware ID exact match independent of device name
+OK ambiguous absent and unavailable device IDs fail closed
+OK review bound to the device instance
+OK older unknown and equal normalized versions excluded
+OK built-in and unclear package excluded
+OK device error disables unattended selection
+OK backup space reserve enforced
+OK recovery only offered for same device and earlier driver
+OK backup protection respects path boundaries
+OK multiple offers for one device never auto-selected
+OK review and cancel both queues in five languages without installing
+OK empty recovery center has no rollback action
+OK driver backup failure preserves pending offers and stops queue
+OK denied backup permission halts queue before next driver
+OK two distinct driver fixtures processed sequentially
+OK detailed history off by default
+OK skipped software excluded from batch
+OK empty selection cannot start
+OK second application failure stops batch and leaves remaining apps
+OK local history records version pair timestamp and restart
+OK clearing update history leaves backups intact
+OK stop finishes the active installer and never starts the next
+OK mandatory restart stops batch and invalidates stale offers
+OK four selected apps processed exactly once
+OK disabling detailed history stops new records

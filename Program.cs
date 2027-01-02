@@ -17,9 +17,9 @@ using System.Windows.Threading;
 [assembly: AssemblyTitle("Nabız")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 [assembly: AssemblyProduct("Nabız")]
-[assembly: AssemblyVersion("1.6.0.0")]
-[assembly: AssemblyFileVersion("1.6.0.0")]
-[assembly: AssemblyInformationalVersion("1.6.0")]
+[assembly: AssemblyVersion("1.7.0.0")]
+[assembly: AssemblyFileVersion("1.7.0.0")]
+[assembly: AssemblyInformationalVersion("1.7.0")]
 [assembly: DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
 namespace Nabiz
 {
@@ -76,7 +76,7 @@ namespace Nabiz
         {
             using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Shell.xaml"))
                 Window = (Window)XamlReader.Load(stream);
-            Window.Title = "Nabız 1.6";
+            Window.Title = "Nabız 1.7";
             var area = SystemParameters.WorkArea;
             Window.MinWidth = Math.Min(Window.MinWidth, area.Width);
             Window.MinHeight = Math.Min(Window.MinHeight, area.Height);
@@ -111,7 +111,7 @@ namespace Nabiz
             };
             Window.Closing += delegate(object sender, System.ComponentModel.CancelEventArgs e)
             {
-                if(applyingPackage){e.Cancel=true;Tell(L.T("Wait until the update finishes."));return;}
+                if(applyingPackage || vaultBusy){e.Cancel=true;Tell(L.T("Wait until the update finishes."));return;}
                 if (working) { e.Cancel = true; Tell(L.T("Wait for the file operation to finish before closing.")); return; }
                 if (recording != null && PendingSetup == null && !Confirm(L.T("Recording"), L.T("Exit and discard this recording?"))) { e.Cancel = true; return; }
                 if (focus.Active && focus.Restore() > 0 && !Confirm(L.T("Focus mode"), L.T("Some priorities could not be restored. You may need to restart those apps. Exit anyway?"))) { e.Cancel = true; return; }
@@ -254,7 +254,7 @@ namespace Nabiz
             if (page == 8 && index != 8) includeNames = false;
             if (index == 9 && page != 9 && labTab == 0) CaptureRecent();
             notification = null;
-            if(page!=index)Transition();
+            if(page!=index){preview=null;Transition();}
             page = index;
             if(page==10 && localDrivers==null && !readingDrivers){ scroll.ScrollToHome();ReadDrivers();return; }
             if (page == 8 && care == null && careJob == null) { StartCare(); return; }

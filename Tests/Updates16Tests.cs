@@ -25,10 +25,15 @@ namespace Nabiz
 
     internal partial class MainWindow
     {
+        private static DriverRow TestDevice(string id,string version)
+        {
+            return new DriverRow{Name=id,Group="Audio",Instance="Example\\"+id,Provider="Example",Inf="oem91.inf",Version=version,
+                Problem=0,Date=new DateTime(2026,8,10)};
+        }
         private static DriverPackage SampleDriver()
         {
             return new DriverPackage{Id=Guid.NewGuid(),Revision=2,Action=4,Title="Sonora · Studio Audio · 4.2.2",
-                Provider="Sonora",Model="Studio Audio",Group="Audio",Date=new DateTime(2026,11,20),Bytes=4211150};
+                Hardware="Example.Audio",Device=TestDevice("Audio", "4.2.1"),Provider="Sonora",Model="Studio Audio",Group="Audio",Date=new DateTime(2026,11,20),Bytes=4211150};
         }
         private const string TableHead="Name               Id      Version     Available\n-----------------------------------------\n";
         private static SoftwareCatalog DemoApps()
@@ -125,7 +130,7 @@ namespace Nabiz
             };
             offers=new DriverOffers{Code=2};offers.Items.Add(SampleDriver());
             offers.Items.Add(new DriverPackage{Id=Guid.NewGuid(),Action=4,Revision=2,Title="Atlas · Network · 8.1.0",
-                Group="Network",Date=new DateTime(2026,11,16),Bytes=9240154});
+                Group="Network",Hardware="Example.Network",Device=TestDevice("Network","8.0.1"),Date=new DateTime(2026,11,16),Bytes=9240154});
             software=DemoApps();
             foreach(int i in new[]{0,2,3,4,1}){
                 ChangeLanguage(i);

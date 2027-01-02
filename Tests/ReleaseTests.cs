@@ -232,6 +232,7 @@ namespace Nabiz
             }
             FolderBasis.Store(null);Preferences.Save("activity",new string[0]);
             new MainWindow().VerifyHub();
+            new MainWindow().Verify17();
             clock.Stop();
         }
 

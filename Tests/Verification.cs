@@ -87,6 +87,7 @@ namespace Nabiz
                 sample.Items.Add(SampleDriver());
                 return sample;
             };
+            confirmBackup=()=>true;
             driverInstall=(pkg,stage)=>{driverClicks++;stage("Downloading…");Thread.Sleep(60);return InstallStatus.Cancelled;};
             softwareCheck=DemoApps;
             softwareInstall=(offer,stage)=>{
@@ -386,6 +387,11 @@ namespace Nabiz
         {
             try
             {
+                if (args.Length==2 && args[0]=="--verify-backup"){
+                    Preferences.DirectoryName=Directory.CreateDirectory(Path.Combine(Environment.CurrentDirectory,"backup-test-"+Guid.NewGuid().ToString("N"))).FullName;
+                    MainWindow.VerifyLiveBackup(args[1]);
+                    return 0;
+                }
                 if (args.Length==1 && args[0]=="--verify-software"){
                     var catalog=SoftwareCatalog.Scan();
                     Console.WriteLine("WinGet · "+catalog.Items.Count+" offers · "+catalog.Skipped+" skipped");
@@ -395,7 +401,8 @@ namespace Nabiz
                     var start=Stopwatch.StartNew();
                     var offers=DriverOffers.Search();
                     Console.WriteLine("Windows Update search status "+offers.Code+" · "+offers.Items.Count+" driver offers · "+offers.Items.Count(x=>x.Supported)+" supported · "+start.Elapsed.TotalSeconds+" s");
-                    var candidate=offers.Items.FirstOrDefault(x=>x.Supported);
+                    Console.WriteLine("Matched devices "+offers.Items.Count(x=>x.Device!=null)+" eligible for backup "+offers.Items.Count(x=>x.Eligible));
+                    var candidate=offers.Items.FirstOrDefault(x=>x.Eligible);
                     if(offers.Complete && candidate!=null){
                         bool matched=false;
                         var second=DriverOffers.Visit(candidate.Ticket,(session,item,pkg)=>{

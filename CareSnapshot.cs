@@ -188,7 +188,7 @@ namespace Nabiz
 
         public string Export(ISet<string> flags, CareSnapshot previous, bool names)
         {
-            var output = new StringBuilder("Nabız 1.6   ·   " + L.T("Maintenance") + "   ·   " + Stamp);
+            var output = new StringBuilder("Nabız 1.7   ·   " + L.T("Maintenance") + "   ·   " + Stamp);
             output.AppendLine().AppendLine(Headline);
             output.AppendLine(L.T("Read-only check. No changes made."));
             string[] labels = Titles(), values = Overview(flags), advice = Guidance();

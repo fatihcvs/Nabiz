@@ -33,12 +33,18 @@ namespace Nabiz
             var bytes=Read(node,property,0x12);
             return bytes==null?"":Encoding.Unicode.GetString(bytes).TrimEnd('\0').Trim();
         }
+        [DllImport("cfgmgr32.dll",ExactSpelling=true)]
+        private static extern uint CM_Get_DevNode_Status(out uint status,out uint problem,uint node,uint flags);
         internal static bool Refresh(string instance,DriverRow row)
         {
             uint node;
             if(string.IsNullOrWhiteSpace(instance) || CM_Locate_DevNodeW(out node,instance,0)!=0)return false;
             string version=Text(node,3);
             if(version.Length==0)return false;
+            uint flags,problem;
+            row.Problem=CM_Get_DevNode_Status(out flags,out problem,node,0)==0?(int)problem:-1;
+            row.Instance=instance;
+            row.Inf=Text(node,5);
             string provider=Text(node,9);
             byte[] date=Read(node,2,0x10);
             if(row.Version!=version)row.Date=DateTime.MinValue;

@@ -14,6 +14,7 @@ namespace Nabiz
         {
             if(rules==null || rules.Covers(path) || !Allowed(path,false))return false;
             string root=path.TrimEnd('\\');
+            if(IsInside(DriverVault.Root,root))return false;
             if(root.Length<4 || Path.GetFileName(root).Equals("Downloads",StringComparison.OrdinalIgnoreCase))return false;
             foreach(Environment.SpecialFolder id in new[]{Environment.SpecialFolder.DesktopDirectory,Environment.SpecialFolder.MyDocuments,
                 Environment.SpecialFolder.MyPictures,Environment.SpecialFolder.MyMusic,Environment.SpecialFolder.MyVideos,
